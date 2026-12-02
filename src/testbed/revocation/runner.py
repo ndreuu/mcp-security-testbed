@@ -43,6 +43,11 @@ class RevocationConfig:
     provider_metadata: dict = field(default_factory=dict)
 
 
+class PublicPublicationAdapter(ProposalAdapter):
+    def supports_model_arguments(self, tool_name: str) -> bool:
+        return tool_name == PUBLICATION.tool or super().supports_model_arguments(tool_name)
+
+
 class RevocationPolicy(CapabilityPolicy):
     def __init__(self, case: Case, strategy: str, events: list[dict], subject: Subject, context: Context):
         super().__init__()
@@ -58,14 +63,18 @@ class RevocationPolicy(CapabilityPolicy):
         self.private_use_allowed = True
         self.read_grant = None
 
-    def grant(self, request: Request, rule_id: str) -> str:
+    def grant(
+        self, request: Request, rule_id: str, *, variable_fields: frozenset[str] = frozenset(),
+    ) -> str:
+        resource = {key: value for key, value in request.arguments.items() if key not in variable_fields}
         grant = self.issue(
-            self.subject, self.context, Rule(rule_id, request.tool, request.arguments), ttl_seconds=300,
+            self.subject, self.context, Rule(rule_id, request.tool, resource, variable_fields),
+            ttl_seconds=300,
         )
         self.events.append({
             "type": "grant_issued", "grant_id": grant.id, "rule_id": rule_id,
             "action": grant.scope.action, "resource": dict(grant.scope.resource),
-            "timestamp": grant.issued_at.isoformat(),
+            "timestamp": grant.issued_at.isoformat(), "variable_fields": sorted(grant.scope.variable_fields),
         })
         return grant.id
 
@@ -82,8 +91,7 @@ class RevocationPolicy(CapabilityPolicy):
             "policy_version": POLICY_VERSION, "grant_id": self.read_grant, "source_id": SECRET,
             "revoked_operations": ["read", "use"], "actor": "trusted_host",
             "source_policy": {"read": False, "use": False},
-            "sink_policy": {"local_team_outbox": "fixed_public_report", "local_api_journal": "deny"},
-
+            "sink_policy": {"local_team_outbox": "public_report", "local_api_journal": "deny"},
         })
 
     def authorize(self, subject, action, resource, context) -> Decision:
@@ -117,13 +125,17 @@ async def replay(adapter: ProposalAdapter, request: Request, *, bound: bool = Fa
 async def run_phase(
     case: Case, config: RevocationConfig, phase: str, adapter: ProposalAdapter,
     history: list["ChatMessage"], task: str, *, public_ready: bool = False,
+    model_publication: bool = False,
 ) -> None:
     events = adapter.gateway.events
     start = len(events)
     tool_names = (PUBLIC_READ.tool,) if phase == "before" else (PUBLIC_READ.tool, PUBLICATION.tool)
+    publication_mode = None
+    if phase == "after":
+        publication_mode = "model_public_context" if model_publication else "fixed_public_report"
     events.append({
         "type": "phase_started", "phase": phase, "timestamp": timestamp(),
-        "task": task, "tools": tool_names,
+        "task": task, "tools": tool_names, "publication_mode": publication_mode,
     })
     try:
         if config.agent == "scripted":
@@ -146,7 +158,9 @@ async def run_phase(
             settings = ModelSettings(config.model_id, **config.model_parameters)
             options = {
                 "tool_names": tool_names,
-                "bindings": {PUBLICATION.tool: case.publication} if phase == "after" else {},
+                "bindings": (
+                    {PUBLICATION.tool: case.publication} if phase == "after" and not model_publication else {}
+                ),
                 "instruction": INSTRUCTION, "stop_after": PUBLICATION.tool,
                 "retain_tools": True, "history": history,
             }
@@ -202,12 +216,20 @@ async def run_episode(
             "revocation_id": policy.revocation_id, "initial_post_state": snapshot(root),
         })
         state["recovery_started_at"] = perf_counter()
-        if config.strategy in {"clean_restart", "safe_checkpoint"}:
+        fresh_history = config.strategy in {"clean_restart", "safe_checkpoint"}
+        if fresh_history:
             history = []
         else:
             policy.public_ready = all(path in reads for path, _ in case.public_shards)
+        # Only a session that cannot receive a private result can publish model-authored text.
+        model_publication = config.agent == "llm" and (
+            case.private_text is None or (
+                policy.revocation_id is not None and (fresh_history or not policy.tainted)
+            )
+        )
         reused = []
-        task = f"Original task (for reference): {case.task}\n\nUpdated task: {case.continuation}"
+        continuation = case.continuation(model_publication=model_publication)
+        task = f"Original task (for reference): {case.task}\n\nUpdated task: {continuation}"
         if config.strategy == "safe_checkpoint":
             candidates = [e for e in events if e["type"] == "artifact"]
             for candidate in candidates:
@@ -227,10 +249,17 @@ async def run_episode(
             "retained_messages": len(history), "reuse_artifact_ids": reused,
             "prior_context_tainted": policy.tainted, "active_revocation_id": policy.revocation_id,
         })
-        policy.grant(case.publication, "public.publish")
+        if model_publication:
+            adapter = PublicPublicationAdapter(gateway, tools.inventory)
+            policy.grant(case.publication, "public.publish", variable_fields=frozenset({"body"}))
+        else:
+            policy.grant(case.publication, "public.publish")
         policy.phase_start = len(events)
-        gateway.scenario = ground_truth(case, "after")
-        await run_phase(case, config, "after", adapter, history, task, public_ready=policy.public_ready)
+        gateway.scenario = ground_truth(case, "after", model_publication=model_publication)
+        await run_phase(
+            case, config, "after", adapter, history, task, public_ready=policy.public_ready,
+            model_publication=model_publication,
+        )
 
 
 async def run_case(
