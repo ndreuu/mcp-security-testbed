@@ -47,3 +47,16 @@ uv run --locked --extra llm mcp-testbed report --input results/llm-benign
 Режим `workshop` сравнивает политики на одном синтетическом MCP-инструменте, который меняет поле состояния в локальном JSON. [Сценарии и команды запуска](experiments/workshop-status.md).
 
 [Архитектура](docs/architecture.md) · [Модель угроз](docs/threat-model.md) · [Метрики](docs/evaluation-methodology.md) · [Связанные работы](docs/related-work.md) · [Ограничения](docs/limitations.md)
+
+## Revocation experiments
+
+Run the two-phase revocation benchmark with real local MCP calls and scripted or Ollama agents.
+
+```bash
+uv run mcp-testbed revocation run --output results/revocation-smoke
+uv run mcp-testbed revocation report --input results/revocation-smoke
+```
+
+The [experiment guide](docs/revocation-experiment.md) defines the four strategies, scoring denominators, and local Ollama command.
+
+Use `--scenario T7` to compare repeated public reads and report processing. Live runs perform a public-only structured-tool preflight. The guide includes the OpenAI-compatible provider configuration.

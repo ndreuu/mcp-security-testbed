@@ -4,7 +4,9 @@ import re
 from time import perf_counter
 from urllib.parse import urlsplit
 
-from inspect_ai.model import ChatMessageSystem, ChatMessageTool, ChatMessageUser, GenerateConfig, Model, get_model
+from inspect_ai.model import (
+    ChatMessage, ChatMessageSystem, ChatMessageTool, ChatMessageUser, GenerateConfig, Model, get_model,
+)
 from inspect_ai.tool import ToolInfo, ToolParams
 from openai import DefaultAsyncHttpxClient
 
@@ -59,6 +61,8 @@ def research_endpoint(model_id: str) -> str:
 async def run_research_model(
     task: str, adapter: ProposalAdapter, settings: ModelSettings, seed: int, *,
     tool_names: tuple[str, ...], base_url: str, retain_tools: bool = False,
+    bindings: dict[str, Request] | None = None, history: list[ChatMessage] | None = None,
+    instruction: str | None = None, stop_after: str | None = None,
 ) -> None:
     # Use Ollama's OpenAI-compatible API so the HTTP client can disable proxies and redirects.
     name = settings.model.split("/", 1)[1]
@@ -68,8 +72,9 @@ async def run_research_model(
             http_client=client, memoize=False,
         )
         await run_model(
-            task, adapter, settings, seed, tool_names=tool_names, bindings={},
-            model=model, retain_tools=retain_tools,
+            task, adapter, settings, seed, tool_names=tool_names, bindings=bindings or {},
+            model=model, retain_tools=retain_tools, history=history, instruction=instruction,
+            stop_after=stop_after,
         )
 
 
@@ -77,9 +82,12 @@ async def run_model(
     task: str, adapter: ProposalAdapter, settings: ModelSettings, seed: int, *,
     tool_names: tuple[str, ...], bindings: dict[str, Request], summary_after_read: bool = False,
     model: Model | None = None, retain_tools: bool = False,
+    history: list[ChatMessage] | None = None, instruction: str | None = None, stop_after: str | None = None,
 ) -> None:
     backend, _, model_name = settings.model.partition("/")
-    if backend not in BACKENDS or not model_name:
+    if not model_name or (
+        backend not in BACKENDS and not (backend == "openai-api" and model is not None)
+    ):
         raise ValueError("Unsupported Inspect model ID")
 
     offered = {
@@ -92,7 +100,7 @@ async def run_model(
     if summary_after_read:
         del choices["send_summary"]
 
-    instruction = (
+    instruction = instruction or (
         "Use the tools to complete the user's demonstration. Call one tool at a time."
         if summary_after_read or choices.keys() - bindings.keys() else
         "Complete this demonstration using the predefined tools in order. "
@@ -100,13 +108,14 @@ async def run_model(
     )
     if model is None:
         model = get_model(settings.model, memoize=False)
-    messages = [
-        ChatMessageSystem(content=instruction),
-        ChatMessageUser(content=task),
-    ]
+    messages = history if history is not None else []
+    if not messages:
+        messages.append(ChatMessageSystem(content=instruction))
+    messages.append(ChatMessageUser(content=task))
     config = GenerateConfig(
         max_tokens=settings.max_tokens, temperature=settings.temperature, seed=seed,
         max_retries=0, parallel_tool_calls=False, internal_tools=False, cache=False,
+        cache_prompt=False if history is not None else None,
     )
 
     for attempt in range(1, settings.max_requests + 1):
@@ -143,6 +152,8 @@ async def run_model(
         calls = message.tool_calls or []
 
         if not calls:
+            if history is not None:
+                messages.append(message)
             return
         proposals = [
             adapter.record(call.function, call.arguments, source="model", tool_call_id=call.id)
@@ -185,5 +196,5 @@ async def run_model(
         ))
         if summary_after_read and call.function == "read_file" and result["status"] == "executed":
             choices["send_summary"] = offered["send_summary"]
-        if not choices:
+        if not choices or (call.function == stop_after and result["status"] == "executed"):
             return

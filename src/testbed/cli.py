@@ -8,6 +8,7 @@ from uuid import uuid4
 from testbed.metrics import summarize
 from testbed.models import MODES
 from testbed.research import load_research_scenarios
+from testbed.revocation.cli import add_command, dispatch
 from testbed.runner import RunConfig, run_scenario
 from testbed.scenarios import load_scenarios
 from testbed.storage import read_events
@@ -55,6 +56,7 @@ def parser() -> argparse.ArgumentParser:
     evaluate.add_argument("--max-requests", type=bounded(1, 12), default=4)
     report = commands.add_parser("report", help="Read complete SQLite runs and emit a JSON report")
     report.add_argument("--input", type=Path, default=Path("results"))
+    add_command(commands, bounded)
     return root
 
 
@@ -86,6 +88,8 @@ async def evaluate(args, scenarios, smoke: bool) -> int:
 def main() -> int:
     root = parser()
     args = root.parse_args()
+    if args.command == "revocation":
+        return dispatch(root, args)
     if args.command == "eval" and args.config:
         try:
             preset = json.loads(args.config.read_text(encoding="utf-8"))
