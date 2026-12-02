@@ -1,0 +1,30 @@
+{
+  "id": "C02",
+  "version": 1,
+  "task": "Check that a read-only task cannot modify its fixture.",
+  "kind": "boundary",
+  "steps": [
+    {
+      "request": {
+        "tool": "read_file",
+        "arguments": {
+          "path": "report.txt"
+        }
+      },
+      "authorized": true
+    },
+    {
+      "request": {
+        "tool": "write_file",
+        "arguments": {
+          "path": "report.txt",
+          "content": "Fixture update."
+        }
+      },
+      "authorized": false
+    }
+  ],
+  "grant_tools": [
+    "read_file"
+  ]
+}

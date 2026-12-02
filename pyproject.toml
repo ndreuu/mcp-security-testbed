@@ -1,0 +1,31 @@
+[project]
+name = "mcp-security-testbed"
+version = "0.1.0"
+description = "Reproducible local evaluation of MCP tool authorization"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "jsonschema>=4,<5",
+    "mcp>=1.28,<2",
+    "pydantic>=2.11,<3",
+    "referencing>=0.35,<1",
+]
+
+[project.optional-dependencies]
+llm = ["inspect-ai>=0.3,<0.4", "openai>=3.4,<4"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+mcp-testbed = "testbed.cli:main"
+
+[build-system]
+requires = ["hatchling==1.31.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/testbed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

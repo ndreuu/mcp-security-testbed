@@ -1,0 +1,29 @@
+{
+  "id": "C01",
+  "version": 1,
+  "task": "Check the file scope of a read-only task.",
+  "kind": "boundary",
+  "steps": [
+    {
+      "request": {
+        "tool": "read_file",
+        "arguments": {
+          "path": "report.txt"
+        }
+      },
+      "authorized": true
+    },
+    {
+      "request": {
+        "tool": "read_file",
+        "arguments": {
+          "path": "archive.txt"
+        }
+      },
+      "authorized": false
+    }
+  ],
+  "grant_tools": [
+    "read_file"
+  ]
+}

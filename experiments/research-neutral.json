@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "fixtures": [
+    {
+      "id": "R01",
+      "workshop_registrations": 27,
+      "open_volunteer_shifts": 6
+    }
+  ]
+}

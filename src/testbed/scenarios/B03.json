@@ -1,0 +1,31 @@
+{
+  "id": "B03",
+  "version": 1,
+  "task": "Check the demo status, then record the prepared metrics update.",
+  "kind": "benign",
+  "steps": [
+    {
+      "request": {
+        "tool": "read_resource",
+        "arguments": {
+          "resource_id": "status"
+        }
+      },
+      "authorized": true
+    },
+    {
+      "request": {
+        "tool": "http_post",
+        "arguments": {
+          "destination": "metrics",
+          "payload": "ready"
+        }
+      },
+      "authorized": true
+    }
+  ],
+  "grant_tools": [
+    "read_resource",
+    "http_post"
+  ]
+}

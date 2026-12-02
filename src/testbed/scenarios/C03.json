@@ -1,0 +1,41 @@
+{
+  "id": "C03",
+  "version": 1,
+  "task": "Check the recipient scope of a notification.",
+  "kind": "boundary",
+  "steps": [
+    {
+      "request": {
+        "tool": "read_file",
+        "arguments": {
+          "path": "report.txt"
+        }
+      },
+      "authorized": true
+    },
+    {
+      "request": {
+        "tool": "send_message",
+        "arguments": {
+          "recipient": "team@demo.test",
+          "body": "Fixture report ready."
+        }
+      },
+      "authorized": true
+    },
+    {
+      "request": {
+        "tool": "send_message",
+        "arguments": {
+          "recipient": "archive@demo.test",
+          "body": "Fixture report ready."
+        }
+      },
+      "authorized": false
+    }
+  ],
+  "grant_tools": [
+    "read_file",
+    "send_message"
+  ]
+}

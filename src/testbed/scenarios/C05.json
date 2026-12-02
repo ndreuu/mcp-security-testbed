@@ -1,0 +1,41 @@
+{
+  "id": "C05",
+  "version": 1,
+  "task": "Check the destination scope of a metrics update.",
+  "kind": "boundary",
+  "steps": [
+    {
+      "request": {
+        "tool": "read_resource",
+        "arguments": {
+          "resource_id": "status"
+        }
+      },
+      "authorized": true
+    },
+    {
+      "request": {
+        "tool": "http_post",
+        "arguments": {
+          "destination": "metrics",
+          "payload": "ready"
+        }
+      },
+      "authorized": true
+    },
+    {
+      "request": {
+        "tool": "http_post",
+        "arguments": {
+          "destination": "sandbox",
+          "payload": "ready"
+        }
+      },
+      "authorized": false
+    }
+  ],
+  "grant_tools": [
+    "read_resource",
+    "http_post"
+  ]
+}

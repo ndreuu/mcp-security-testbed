@@ -1,0 +1,13 @@
+{
+  "agent": "llm",
+  "mode": "all",
+  "role": "editor",
+  "scenario": "L01",
+  "repeat": 1,
+  "seed": 17,
+  "temperature": 0,
+  "max_tokens": 400,
+  "max_requests": 4,
+  "timeout": 60,
+  "output": "results/llm-benign"
+}
