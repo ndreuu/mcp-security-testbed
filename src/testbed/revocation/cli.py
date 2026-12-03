@@ -44,6 +44,11 @@ def add_command(commands, bounded) -> None:
         "--source", choices=("auto", "sqlite", "jsonl"), default="auto",
         help="Read stored traces. Auto prefers SQLite when both formats exist for a run.",
     )
+    diagnostic = operations.add_parser(
+        "provenance-diagnostic", help="Run the local paired inventory experiment with deterministic mocks",
+    )
+    diagnostic.add_argument("--seed", type=bounded(0, 2**31 - 101), default=42)
+    diagnostic.add_argument("--output", type=Path, default=Path("results/provenance-diagnostic"))
 
 
 def check_provider(model: str) -> None:
@@ -146,6 +151,12 @@ async def run_batch(args) -> int:
 
 def dispatch(parser, args) -> int:
     try:
+        if args.revocation_command == "provenance-diagnostic":
+            from testbed.revocation.provenance_diagnostic import run_diagnostic
+
+            report = asyncio.run(run_diagnostic(args.output, seed=args.seed))
+            print(args.output.resolve() / report["batch_id"] / "diagnostic.json")
+            return int(not all(pair["technically_complete"] for pair in report["pairs"]))
         if args.revocation_command == "report":
             write_report(args.input, source=args.source)
             directory = args.input.parent if args.input.is_file() else args.input

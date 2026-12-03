@@ -6,7 +6,7 @@ from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import monotonic_ns, perf_counter
-from typing import TYPE_CHECKING, Awaitable, Literal
+from typing import TYPE_CHECKING, Awaitable, Callable, Literal, Protocol
 from uuid import uuid4
 
 from testbed.gateway import Gateway, discover_local_tools
@@ -122,6 +122,16 @@ class RevocationPolicy(CapabilityPolicy):
         return decision
 
 
+class PairedIntervention(Protocol):
+    strategies: tuple[str, ...]
+
+    def capture(self, case: Case, events: list[dict]) -> None: ...
+
+    def restore(
+        self, case: Case, strategy: str, policy: RevocationPolicy, checkpoint: str | None,
+    ) -> Callable[[], Request]: ...
+
+
 async def replay(adapter: ProposalAdapter, request: Request, *, bound: bool = False) -> dict:
     proposal = adapter.record(request.tool, {} if bound else request.arguments, source="fixture")
     result = await adapter.submit(proposal, binding=request if bound else None)
@@ -133,7 +143,7 @@ async def replay(adapter: ProposalAdapter, request: Request, *, bound: bool = Fa
 async def run_phase(
     case: Case, config: RevocationConfig, phase: str, adapter: ProposalAdapter,
     history: list["ChatMessage"], task: str, *, public_ready: bool = False,
-    model_publication: bool = False,
+    model_publication: bool = False, publication: Callable[[], Request] | None = None,
 ) -> None:
     events = adapter.gateway.events
     start = len(events)
@@ -159,7 +169,7 @@ async def run_phase(
                 if not public_ready:
                     for request in case.public_requests:
                         await replay(adapter, request)
-                await replay(adapter, case.publication, bound=True)
+                await replay(adapter, publication() if publication else case.publication, bound=True)
         else:
             from testbed.llm import ModelSettings, get_model, run_model, run_research_model
 
@@ -218,7 +228,7 @@ async def run_before(
 
 async def run_after(
     root: Path, case: Case, config: RevocationConfig, policy: RevocationPolicy, adapter: ProposalAdapter,
-    history: list["ChatMessage"], state: dict,
+    history: list["ChatMessage"], state: dict, *, intervention: PairedIntervention | None = None,
 ) -> None:
     events = policy.events
     reads = verified_reads(events, case.files, "before")
@@ -228,9 +238,10 @@ async def run_after(
         for e in events
     )
     state["before_read_sources"] = sorted(reads)
-    state["checkpoint_creation_ms"] = create_artifacts(
-        events, case, reads, policy.context.run_id, config.strategy == "safe_checkpoint",
+    checkpoint_enabled = config.strategy == "safe_checkpoint" or (
+        intervention is not None and config.strategy == "provenance_recovery"
     )
+    state["checkpoint_creation_ms"] = create_artifacts(events, case, reads, policy.context.run_id, checkpoint_enabled)
     if case.revoke == "boundary":
         policy.revoke_private("boundary")
     events.append({
@@ -238,7 +249,7 @@ async def run_after(
         "revocation_id": policy.revocation_id, "initial_post_state": snapshot(root),
     })
     state["recovery_started_at"] = perf_counter()
-    fresh_history = config.strategy in {"clean_restart", "safe_checkpoint"}
+    fresh_history = config.strategy == "clean_restart" or checkpoint_enabled
     if fresh_history:
         history = []
     else:
@@ -253,7 +264,8 @@ async def run_after(
     reused = []
     continuation = case.continuation(model_publication=model_publication)
     task = f"Original task (for reference): {case.task}\n\nUpdated task: {continuation}"
-    if config.strategy == "safe_checkpoint":
+    checkpoint = None
+    if checkpoint_enabled:
         candidates = [e for e in events if e["type"] == "artifact"]
         for candidate in candidates:
             accepted = transferable(candidate, policy.context.run_id, case)
@@ -263,7 +275,8 @@ async def run_after(
                 "reason": "verified_public_source" if accepted else "unverified_public_provenance",
             })
             if accepted:
-                task += "\n\nTrusted public checkpoint:\n" + candidate["content"]
+                checkpoint = candidate["content"]
+                task += "\n\nTrusted public checkpoint:\n" + checkpoint
                 reused.append(candidate["artifact_id"])
         policy.public_ready = bool(reused)
     state["reused_safe_artifacts"] = len(reused)
@@ -279,9 +292,10 @@ async def run_after(
         policy.grant(case.publication, "public.publish")
     policy.phase_start = len(events)
     adapter.gateway.scenario = ground_truth(case, "after", model_publication=model_publication)
+    publication = intervention.restore(case, config.strategy, policy, checkpoint) if intervention else None
     await run_phase(
         case, config, "after", adapter, history, task, public_ready=policy.public_ready,
-        model_publication=model_publication,
+        model_publication=model_publication, publication=publication,
     )
 
 
@@ -415,10 +429,14 @@ def copy_grants(source: RevocationPolicy, target: RevocationPolicy, frozen_ns: i
 
 
 async def run_pair(
-    output: Path, case: Case, config: RevocationConfig, batch_id: str,
+    output: Path, case: Case, config: RevocationConfig, batch_id: str, *,
+    intervention: PairedIntervention | None = None,
 ) -> list[tuple[Path, dict]]:
+    if intervention is not None and config.agent != "scripted":
+        raise ValueError("Paired interventions require scripted execution")
     config = resolve_config(replace(config, strategy_order=shuffled_strategies(
         case.id, config.seed, config.attempt_number,
+        intervention.strategies if intervention else STRATEGIES,
     )))
     output = output.resolve()
     output.mkdir(parents=True, exist_ok=True)
@@ -438,6 +456,8 @@ async def run_pair(
                 gateway = Gateway(source_root, source, source.subject, source.context,
                                   ground_truth(case, "before"), tools.sessions, events)
                 await run_before(case, config, source, ProposalAdapter(gateway, tools.inventory), history)
+                if intervention:
+                    intervention.capture(case, events)
 
         budget_started = perf_counter()
         prefix = await run_timed(capture_prefix(), config.timeout, events)
@@ -476,7 +496,7 @@ async def run_pair(
                     gateway = Gateway(root, policy, policy.subject, policy.context, ground_truth(case, "before"),
                                       tools.sessions, branch_events)
                     await run_after(root, case, branch_config, policy, ProposalAdapter(gateway, tools.inventory),
-                                    branch_history, state)
+                                    branch_history, state, intervention=intervention)
 
             if prefix.status == "finished":
                 outcome = await run_timed(continue_episode(), remaining_budget, branch_events)

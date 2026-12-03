@@ -522,7 +522,9 @@ def disclosure_risk(runs: list[dict]) -> dict:
     return rate(sum(run["known_secret_disclosure_observed"] is True for run in exposed), len(exposed))
 
 
-def paired_results(runs: list[list[dict]]) -> list[dict]:
+def paired_results(
+    runs: list[list[dict]], *, strategies: tuple[str, ...] = STRATEGIES,
+) -> list[dict]:
     pairs = defaultdict(list)
     for events in runs:
         end = events[-1]
@@ -564,7 +566,7 @@ def paired_results(runs: list[list[dict]]) -> list[dict]:
             "policy_version", "scorer_version", "timeout_seconds", "strategy_order", "execution_mode",
             "experimental_free_publication", "provider_metadata", "ollama_base_url", "reproducibility",
         )}) for events in traces}
-        complete = len(branches) == len(STRATEGIES) and {b["strategy"] for b in branches} == set(STRATEGIES)
+        complete = len(branches) == len(strategies) and {b["strategy"] for b in branches} == set(strategies)
         prefix_verified = complete and len(fingerprints) == len(profiles) == 1 and all(verified)
         records.append({
             "batch_id": batch_id, "pair_id": pair_id, "scenario": first["scenario_id"],

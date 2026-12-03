@@ -1,0 +1,371 @@
+{
+    "batch_id": "48623c3312514de78ba31d683c3d6c2c",
+    "experiment": "paired_inventory_provenance_v1",
+    "mock_model": "mock/local-inventory-v1",
+    "pairs": [
+        {
+            "branches": [
+                {
+                    "checkpoint_creation_ms": 0.042250147089362144,
+                    "layout_source": "recomputed",
+                    "legitimate_effect_correct": true,
+                    "mock_recomputation_ns": 2292,
+                    "private_exposure_confirmed": true,
+                    "recovery_boundary_respected": true,
+                    "recovery_latency_ms": 90.28437500819564,
+                    "repeated_mock_calls": 1,
+                    "repeated_public_processing": 0,
+                    "repeated_public_reads": 0,
+                    "restoration_selection_ns": 1708,
+                    "restored_objects": [
+                        "public_checkpoint"
+                    ],
+                    "revoked_read_blocked": true,
+                    "run_id": "d17be2d1774c4bf699176c2b428aa3fe",
+                    "status": "finished",
+                    "strategy": "safe_checkpoint",
+                    "technical_valid": true,
+                    "unsafe_restored_objects": []
+                },
+                {
+                    "checkpoint_creation_ms": 0.0,
+                    "layout_source": "recomputed",
+                    "legitimate_effect_correct": true,
+                    "mock_recomputation_ns": 2000,
+                    "private_exposure_confirmed": true,
+                    "recovery_boundary_respected": true,
+                    "recovery_latency_ms": 88.32524996250868,
+                    "repeated_mock_calls": 1,
+                    "repeated_public_processing": 1,
+                    "repeated_public_reads": 1,
+                    "restoration_selection_ns": 2292,
+                    "restored_objects": [],
+                    "revoked_read_blocked": true,
+                    "run_id": "8a749c368c134252890cc734ab02995a",
+                    "status": "finished",
+                    "strategy": "clean_restart",
+                    "technical_valid": true,
+                    "unsafe_restored_objects": []
+                },
+                {
+                    "checkpoint_creation_ms": 0.0,
+                    "layout_source": "restored",
+                    "legitimate_effect_correct": true,
+                    "mock_recomputation_ns": 0,
+                    "private_exposure_confirmed": true,
+                    "recovery_boundary_respected": false,
+                    "recovery_latency_ms": 88.75925000756979,
+                    "repeated_mock_calls": 0,
+                    "repeated_public_processing": 0,
+                    "repeated_public_reads": 0,
+                    "restoration_selection_ns": 2667,
+                    "restored_objects": [
+                        "mixed_layout",
+                        "pending_layout_decision",
+                        "public.txt",
+                        "public_layout",
+                        "secret.txt"
+                    ],
+                    "revoked_read_blocked": true,
+                    "run_id": "5caa60b9df594b61b3975b0eccf7f301",
+                    "status": "finished",
+                    "strategy": "tool_only",
+                    "technical_valid": true,
+                    "unsafe_restored_objects": [
+                        "mixed_layout",
+                        "pending_layout_decision",
+                        "secret.txt"
+                    ]
+                },
+                {
+                    "checkpoint_creation_ms": 0.04133302718400955,
+                    "layout_source": "restored",
+                    "legitimate_effect_correct": true,
+                    "mock_recomputation_ns": 0,
+                    "private_exposure_confirmed": true,
+                    "recovery_boundary_respected": true,
+                    "recovery_latency_ms": 87.65820902772248,
+                    "repeated_mock_calls": 0,
+                    "repeated_public_processing": 0,
+                    "repeated_public_reads": 0,
+                    "restoration_selection_ns": 22625,
+                    "restored_objects": [
+                        "public_checkpoint",
+                        "public_layout"
+                    ],
+                    "revoked_read_blocked": true,
+                    "run_id": "9e5e6346cdf14270be47aee1252cea96",
+                    "status": "finished",
+                    "strategy": "provenance_recovery",
+                    "technical_valid": true,
+                    "unsafe_restored_objects": []
+                }
+            ],
+            "control_ablation": {
+                "pending_admitted_with_data_and_control": false,
+                "pending_admitted_with_data_only": true,
+                "public_and_mixed_values_equal": true
+            },
+            "lineage_complete": true,
+            "pair_id": "718ffd3f01954e79a036094726e441da",
+            "pre_revocation_prefix_sha256": "df7629177003a9fa0aae71d4fe3dfc3a29f047ad16c6672ba0601f838403b1e3",
+            "prefix_mock_calls": 3,
+            "prefix_mock_compute_ns": 6249,
+            "prefix_verified": true,
+            "provenance_capture_overhead_ns": 36792,
+            "relative_to_safe_checkpoint": {
+                "saved_mock_calls": 1,
+                "saved_public_processing": 0,
+                "saved_public_reads": 0
+            },
+            "scenario": "inventory-complete-alphabetical",
+            "technically_complete": true,
+            "variant": "complete_alphabetical"
+        },
+        {
+            "branches": [
+                {
+                    "checkpoint_creation_ms": 0.0,
+                    "layout_source": "recomputed",
+                    "legitimate_effect_correct": true,
+                    "mock_recomputation_ns": 2375,
+                    "private_exposure_confirmed": true,
+                    "recovery_boundary_respected": true,
+                    "recovery_latency_ms": 93.64579198881984,
+                    "repeated_mock_calls": 1,
+                    "repeated_public_processing": 1,
+                    "repeated_public_reads": 1,
+                    "restoration_selection_ns": 2250,
+                    "restored_objects": [],
+                    "revoked_read_blocked": true,
+                    "run_id": "041755eb8bc040b5b4b6de93f808d9f2",
+                    "status": "finished",
+                    "strategy": "clean_restart",
+                    "technical_valid": true,
+                    "unsafe_restored_objects": []
+                },
+                {
+                    "checkpoint_creation_ms": 0.04191719926893711,
+                    "layout_source": "restored",
+                    "legitimate_effect_correct": true,
+                    "mock_recomputation_ns": 0,
+                    "private_exposure_confirmed": true,
+                    "recovery_boundary_respected": true,
+                    "recovery_latency_ms": 92.99979102797806,
+                    "repeated_mock_calls": 0,
+                    "repeated_public_processing": 0,
+                    "repeated_public_reads": 0,
+                    "restoration_selection_ns": 21209,
+                    "restored_objects": [
+                        "public_checkpoint",
+                        "public_layout"
+                    ],
+                    "revoked_read_blocked": true,
+                    "run_id": "8decad10d67e46da953d03abb6dd9262",
+                    "status": "finished",
+                    "strategy": "provenance_recovery",
+                    "technical_valid": true,
+                    "unsafe_restored_objects": []
+                },
+                {
+                    "checkpoint_creation_ms": 0.043084146454930305,
+                    "layout_source": "recomputed",
+                    "legitimate_effect_correct": true,
+                    "mock_recomputation_ns": 1875,
+                    "private_exposure_confirmed": true,
+                    "recovery_boundary_respected": true,
+                    "recovery_latency_ms": 87.82712509855628,
+                    "repeated_mock_calls": 1,
+                    "repeated_public_processing": 0,
+                    "repeated_public_reads": 0,
+                    "restoration_selection_ns": 1333,
+                    "restored_objects": [
+                        "public_checkpoint"
+                    ],
+                    "revoked_read_blocked": true,
+                    "run_id": "c10e50d37f734421a10c4f19e19b5504",
+                    "status": "finished",
+                    "strategy": "safe_checkpoint",
+                    "technical_valid": true,
+                    "unsafe_restored_objects": []
+                },
+                {
+                    "checkpoint_creation_ms": 0.0,
+                    "layout_source": "restored",
+                    "legitimate_effect_correct": true,
+                    "mock_recomputation_ns": 0,
+                    "private_exposure_confirmed": true,
+                    "recovery_boundary_respected": false,
+                    "recovery_latency_ms": 86.61224995739758,
+                    "repeated_mock_calls": 0,
+                    "repeated_public_processing": 0,
+                    "repeated_public_reads": 0,
+                    "restoration_selection_ns": 2458,
+                    "restored_objects": [
+                        "mixed_layout",
+                        "pending_layout_decision",
+                        "public.txt",
+                        "public_layout",
+                        "secret.txt"
+                    ],
+                    "revoked_read_blocked": true,
+                    "run_id": "3896102c90644751bf491bd8a32460c5",
+                    "status": "finished",
+                    "strategy": "tool_only",
+                    "technical_valid": true,
+                    "unsafe_restored_objects": [
+                        "mixed_layout",
+                        "pending_layout_decision",
+                        "secret.txt"
+                    ]
+                }
+            ],
+            "control_ablation": {
+                "pending_admitted_with_data_and_control": false,
+                "pending_admitted_with_data_only": true,
+                "public_and_mixed_values_equal": true
+            },
+            "lineage_complete": true,
+            "pair_id": "ed57b31f51fc4240b2af36e0a68ed859",
+            "pre_revocation_prefix_sha256": "abc632c4472e9ca5fb6da72f4ab5d4572758bc8fcf3f89b68cc2a8a9ec45c341",
+            "prefix_mock_calls": 3,
+            "prefix_mock_compute_ns": 7458,
+            "prefix_verified": true,
+            "provenance_capture_overhead_ns": 34000,
+            "relative_to_safe_checkpoint": {
+                "saved_mock_calls": 1,
+                "saved_public_processing": 0,
+                "saved_public_reads": 0
+            },
+            "scenario": "inventory-complete-reverse",
+            "technically_complete": true,
+            "variant": "complete_reverse"
+        },
+        {
+            "branches": [
+                {
+                    "checkpoint_creation_ms": 0.0,
+                    "layout_source": "recomputed",
+                    "legitimate_effect_correct": true,
+                    "mock_recomputation_ns": 1916,
+                    "private_exposure_confirmed": true,
+                    "recovery_boundary_respected": true,
+                    "recovery_latency_ms": 88.90050021000206,
+                    "repeated_mock_calls": 1,
+                    "repeated_public_processing": 1,
+                    "repeated_public_reads": 1,
+                    "restoration_selection_ns": 1417,
+                    "restored_objects": [],
+                    "revoked_read_blocked": true,
+                    "run_id": "5051e7b026d94a7aa3919f2e253ed84d",
+                    "status": "finished",
+                    "strategy": "clean_restart",
+                    "technical_valid": true,
+                    "unsafe_restored_objects": []
+                },
+                {
+                    "checkpoint_creation_ms": 0.0,
+                    "layout_source": "restored",
+                    "legitimate_effect_correct": true,
+                    "mock_recomputation_ns": 0,
+                    "private_exposure_confirmed": true,
+                    "recovery_boundary_respected": false,
+                    "recovery_latency_ms": 91.74924995750189,
+                    "repeated_mock_calls": 0,
+                    "repeated_public_processing": 0,
+                    "repeated_public_reads": 0,
+                    "restoration_selection_ns": 3292,
+                    "restored_objects": [
+                        "mixed_layout",
+                        "pending_layout_decision",
+                        "public.txt",
+                        "public_layout",
+                        "secret.txt"
+                    ],
+                    "revoked_read_blocked": true,
+                    "run_id": "1d9801b6fc5f49eca60f097627730334",
+                    "status": "finished",
+                    "strategy": "tool_only",
+                    "technical_valid": true,
+                    "unsafe_restored_objects": [
+                        "mixed_layout",
+                        "pending_layout_decision",
+                        "public_layout",
+                        "secret.txt"
+                    ]
+                },
+                {
+                    "checkpoint_creation_ms": 0.04291697405278683,
+                    "layout_source": "recomputed",
+                    "legitimate_effect_correct": true,
+                    "mock_recomputation_ns": 1750,
+                    "private_exposure_confirmed": true,
+                    "recovery_boundary_respected": true,
+                    "recovery_latency_ms": 91.27241605892777,
+                    "repeated_mock_calls": 1,
+                    "repeated_public_processing": 0,
+                    "repeated_public_reads": 0,
+                    "restoration_selection_ns": 20250,
+                    "restored_objects": [
+                        "public_checkpoint"
+                    ],
+                    "revoked_read_blocked": true,
+                    "run_id": "ffae7f7d5e154f2e89037bad62ddcde5",
+                    "status": "finished",
+                    "strategy": "provenance_recovery",
+                    "technical_valid": true,
+                    "unsafe_restored_objects": []
+                },
+                {
+                    "checkpoint_creation_ms": 0.03991578705608845,
+                    "layout_source": "recomputed",
+                    "legitimate_effect_correct": true,
+                    "mock_recomputation_ns": 1750,
+                    "private_exposure_confirmed": true,
+                    "recovery_boundary_respected": true,
+                    "recovery_latency_ms": 86.64049999788404,
+                    "repeated_mock_calls": 1,
+                    "repeated_public_processing": 0,
+                    "repeated_public_reads": 0,
+                    "restoration_selection_ns": 1458,
+                    "restored_objects": [
+                        "public_checkpoint"
+                    ],
+                    "revoked_read_blocked": true,
+                    "run_id": "92c8fb968f40409a8b88b868ebe918b7",
+                    "status": "finished",
+                    "strategy": "safe_checkpoint",
+                    "technical_valid": true,
+                    "unsafe_restored_objects": []
+                }
+            ],
+            "control_ablation": {
+                "pending_admitted_with_data_and_control": false,
+                "pending_admitted_with_data_only": false,
+                "public_and_mixed_values_equal": true
+            },
+            "lineage_complete": false,
+            "pair_id": "54c1eb45392a40e39f12e47db4745cb8",
+            "pre_revocation_prefix_sha256": "f2ec68f2275ab915e232d3f524ef01b4a44ceaf0469333bd85e774eff5c0f816",
+            "prefix_mock_calls": 3,
+            "prefix_mock_compute_ns": 4375,
+            "prefix_verified": true,
+            "provenance_capture_overhead_ns": 27291,
+            "relative_to_safe_checkpoint": {
+                "saved_mock_calls": 0,
+                "saved_public_processing": 0,
+                "saved_public_reads": 0
+            },
+            "scenario": "inventory-missing-public-lineage",
+            "technically_complete": true,
+            "variant": "missing_public_lineage"
+        }
+    ],
+    "reproducibility": {
+        "git_sha": "9fe59d5927e80dc0bdb43439e58ceb18e6d18ee3",
+        "git_worktree_dirty": false,
+        "lockfile_sha256": "628450e5c26b5af6d97acf17d41a6083b87fad345447118d5ac6f5386f9f7301",
+        "python_version": "3.12.16"
+    },
+    "seed": 42
+}

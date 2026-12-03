@@ -32,8 +32,10 @@ def reproducibility() -> dict:
     }
 
 
-def shuffled_strategies(scenario: str, seed: int, attempt: int) -> tuple[str, ...]:
-    order = list(STRATEGIES)
+def shuffled_strategies(
+    scenario: str, seed: int, attempt: int, strategies: tuple[str, ...] = STRATEGIES,
+) -> tuple[str, ...]:
+    order = list(strategies)
     Random(encode({"scenario": scenario, "seed": seed, "attempt": attempt})).shuffle(order)
     return tuple(order)
 
