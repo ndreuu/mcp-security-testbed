@@ -40,6 +40,10 @@ def add_command(commands, bounded) -> None:
     run.add_argument("--output", type=Path, default=Path("results/revocation"))
     report = operations.add_parser("report")
     report.add_argument("--input", type=Path, default=Path("results/revocation"))
+    report.add_argument(
+        "--source", choices=("auto", "sqlite", "jsonl"), default="auto",
+        help="Read stored traces. Auto prefers SQLite when both formats exist for a run.",
+    )
 
 
 def check_provider(model: str) -> None:
@@ -143,8 +147,9 @@ async def run_batch(args) -> int:
 def dispatch(parser, args) -> int:
     try:
         if args.revocation_command == "report":
-            write_report(args.input)
-            print(args.input.resolve() / "summary.md")
+            write_report(args.input, source=args.source)
+            directory = args.input.parent if args.input.is_file() else args.input
+            print(directory.resolve() / "summary.md")
             return 0
         if args.agent == "llm":
             if not args.model:
