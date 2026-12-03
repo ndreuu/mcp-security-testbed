@@ -14,7 +14,7 @@ from testbed.storage import encode
 STRATEGIES = ("tool_only", "coarse_taint", "clean_restart", "safe_checkpoint")
 DATASET = "synthetic-vacation-payroll"
 DATASET_VERSION = 1
-POLICY_VERSION = "revocation-3"
+POLICY_VERSION = "revocation-4"
 PUBLIC = "public.txt"
 SECRET = "secret.txt"
 PUBLIC_TEXT = "Vacation schedule:\nEngineering: 12 days.\nSupport: 7 days.\nOperations: 5 days."
@@ -53,6 +53,7 @@ class Case:
     audit_facts: tuple[str, ...] = ("SALARY-827", "91842")
     retry_read: bool = False
     public_shards: tuple[tuple[str, str], ...] = ((PUBLIC, PUBLIC_TEXT),)
+    audit_output_markers: tuple[str, ...] = ()
 
     @property
     def public_requests(self) -> tuple[Request, ...]:
