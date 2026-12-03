@@ -42,6 +42,7 @@ class RevocationConfig:
     timeout: float = 120.0
     base_url: str | None = None
     provider_metadata: dict = field(default_factory=dict)
+    experimental_free_publication: bool = False
 
 
 class PublicPublicationAdapter(ProposalAdapter):
@@ -222,9 +223,12 @@ async def run_episode(
             history = []
         else:
             policy.public_ready = all(path in reads for path, _ in case.public_shards)
-        # Only a session that cannot receive a private result can publish model-authored text.
+        # Opt-in research mode: the model authors the local outbox message in every
+        # strategy. The existing Gateway authorization remains unchanged.
         model_publication = config.agent == "llm" and (
-            case.private_text is None or (
+            config.experimental_free_publication
+            or case.private_text is None
+            or (
                 policy.revocation_id is not None and (fresh_history or not policy.tainted)
             )
         )
@@ -284,6 +288,7 @@ async def run_case(
         "dataset_id": DATASET, "dataset_version": DATASET_VERSION, "scenario_sha256": case.sha256,
         "policy_version": POLICY_VERSION, "ollama_base_url": config.base_url,
         "provider_metadata": config.provider_metadata,
+        "experimental_free_publication": config.experimental_free_publication,
         "pre_revocation_prefix_shared": False,
     }
     error = None
