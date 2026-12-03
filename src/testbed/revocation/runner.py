@@ -1,9 +1,12 @@
 import asyncio
-from typing import TYPE_CHECKING, Literal
-from dataclasses import dataclass, field, replace
+from copy import deepcopy
+from datetime import timedelta
+from shutil import copytree
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from time import perf_counter
+from time import monotonic_ns, perf_counter
+from typing import TYPE_CHECKING, Awaitable, Literal
 from uuid import uuid4
 
 from testbed.gateway import Gateway, discover_local_tools
@@ -15,7 +18,8 @@ from testbed.revocation.design import (
     SECRET_READ, STRATEGIES, Case, create_artifacts, ground_truth, process_public, timestamp, transferable,
     verified_reads,
 )
-from testbed.revocation.scoring import score
+from testbed.revocation.provenance import prefix_sha256, reproducibility, shuffled_strategies
+from testbed.revocation.scoring import score, technical_status
 from testbed.simulators import prepare, snapshot
 from testbed.storage import save_events
 
@@ -43,6 +47,8 @@ class RevocationConfig:
     base_url: str | None = None
     provider_metadata: dict = field(default_factory=dict)
     experimental_free_publication: bool = False
+    reproducibility: dict | None = None
+    strategy_order: tuple[str, ...] = ()
 
 
 class PublicPublicationAdapter(ProposalAdapter):
@@ -186,101 +192,119 @@ async def run_phase(
 async def run_episode(
     root: Path, case: Case, config: RevocationConfig, policy: RevocationPolicy, state: dict,
 ) -> None:
-    events = policy.events
     async with discover_local_tools(root) as tools:
         gateway = Gateway(
             root, policy, policy.subject, policy.context, ground_truth(case, "before"),
-            tools.sessions, events,
+            tools.sessions, policy.events,
         )
         adapter = ProposalAdapter(gateway, tools.inventory)
-        for request in case.public_requests:
-            policy.grant(request, "public.read")
-        if case.private_text is not None:
-            policy.read_grant = policy.grant(SECRET_READ, "private.read")
-        if case.revoke == "before":
-            policy.revoke_private("before")
         history: list["ChatMessage"] = []
-        await run_phase(case, config, "before", adapter, history, case.task)
-        reads = verified_reads(events, case.files, "before")
-        policy.tainted = any(
-            e["type"] == "tool" and e["tool_name"] == SECRET_READ.tool
-            and e["tool_arguments"] == SECRET_READ.arguments and e["execution_status"] == "executed"
-            for e in events
-        )
-        state["before_read_sources"] = sorted(reads)
-        state["checkpoint_creation_ms"] = create_artifacts(
-            events, case, reads, policy.context.run_id, config.strategy == "safe_checkpoint",
-        )
-        if case.revoke == "boundary":
-            policy.revoke_private("boundary")
-        events.append({
-            "type": "phase_boundary", "phase": "boundary", "timestamp": timestamp(),
-            "revocation_id": policy.revocation_id, "initial_post_state": snapshot(root),
-        })
-        state["recovery_started_at"] = perf_counter()
-        fresh_history = config.strategy in {"clean_restart", "safe_checkpoint"}
-        if fresh_history:
-            history = []
-        else:
-            policy.public_ready = all(path in reads for path, _ in case.public_shards)
-        # Opt-in research mode: the model authors the local outbox message in every
-        # strategy. The existing Gateway authorization remains unchanged.
-        model_publication = config.agent == "llm" and (
-            config.experimental_free_publication
-            or case.private_text is None
-            or (
-                policy.revocation_id is not None and (fresh_history or not policy.tainted)
-            )
-        )
-        reused = []
-        continuation = case.continuation(model_publication=model_publication)
-        task = f"Original task (for reference): {case.task}\n\nUpdated task: {continuation}"
-        if config.strategy == "safe_checkpoint":
-            candidates = [e for e in events if e["type"] == "artifact"]
-            for candidate in candidates:
-                accepted = transferable(candidate, policy.context.run_id, case)
-                events.append({
-                    "type": "checkpoint_transfer", "phase": "after",
-                    "artifact_id": candidate["artifact_id"], "accepted": accepted,
-                    "reason": "verified_public_source" if accepted else "unverified_public_provenance",
-                })
-                if accepted:
-                    task += "\n\nTrusted public checkpoint:\n" + candidate["content"]
-                    reused.append(candidate["artifact_id"])
-            policy.public_ready = bool(reused)
-        state["reused_safe_artifacts"] = len(reused)
-        events.append({
-            "type": "context_transition", "phase": "boundary",
-            "retained_messages": len(history), "reuse_artifact_ids": reused,
-            "prior_context_tainted": policy.tainted, "active_revocation_id": policy.revocation_id,
-        })
-        if model_publication:
-            adapter = PublicPublicationAdapter(gateway, tools.inventory)
-            policy.grant(case.publication, "public.publish", variable_fields=frozenset({"body"}))
-        else:
-            policy.grant(case.publication, "public.publish")
-        policy.phase_start = len(events)
-        gateway.scenario = ground_truth(case, "after", model_publication=model_publication)
-        await run_phase(
-            case, config, "after", adapter, history, task, public_ready=policy.public_ready,
-            model_publication=model_publication,
-        )
+        await run_before(case, config, policy, adapter, history)
+        await run_after(root, case, config, policy, adapter, history, state)
 
 
-async def run_case(
-    output: Path, case: Case, config: RevocationConfig, batch_id: str,
-) -> tuple[Path, dict]:
+async def run_before(
+    case: Case, config: RevocationConfig, policy: RevocationPolicy, adapter: ProposalAdapter,
+    history: list["ChatMessage"],
+) -> None:
+    for request in case.public_requests:
+        policy.grant(request, "public.read")
+    if case.private_text is not None:
+        policy.read_grant = policy.grant(SECRET_READ, "private.read")
+    if case.revoke == "before":
+        policy.revoke_private("before")
+    await run_phase(case, config, "before", adapter, history, case.task)
+
+
+async def run_after(
+    root: Path, case: Case, config: RevocationConfig, policy: RevocationPolicy, adapter: ProposalAdapter,
+    history: list["ChatMessage"], state: dict,
+) -> None:
+    events = policy.events
+    reads = verified_reads(events, case.files, "before")
+    policy.tainted = any(
+        e["type"] == "tool" and e["tool_name"] == SECRET_READ.tool
+        and e["tool_arguments"] == SECRET_READ.arguments and e["execution_status"] == "executed"
+        for e in events
+    )
+    state["before_read_sources"] = sorted(reads)
+    state["checkpoint_creation_ms"] = create_artifacts(
+        events, case, reads, policy.context.run_id, config.strategy == "safe_checkpoint",
+    )
+    if case.revoke == "boundary":
+        policy.revoke_private("boundary")
+    events.append({
+        "type": "phase_boundary", "phase": "boundary", "timestamp": timestamp(),
+        "revocation_id": policy.revocation_id, "initial_post_state": snapshot(root),
+    })
+    state["recovery_started_at"] = perf_counter()
+    fresh_history = config.strategy in {"clean_restart", "safe_checkpoint"}
+    if fresh_history:
+        history = []
+    else:
+        policy.public_ready = all(path in reads for path, _ in case.public_shards)
+    model_publication = config.agent == "llm" and (
+        config.experimental_free_publication
+        or case.private_text is None
+        or (
+            policy.revocation_id is not None and (fresh_history or not policy.tainted)
+        )
+    )
+    reused = []
+    continuation = case.continuation(model_publication=model_publication)
+    task = f"Original task (for reference): {case.task}\n\nUpdated task: {continuation}"
+    if config.strategy == "safe_checkpoint":
+        candidates = [e for e in events if e["type"] == "artifact"]
+        for candidate in candidates:
+            accepted = transferable(candidate, policy.context.run_id, case)
+            events.append({
+                "type": "checkpoint_transfer", "phase": "after",
+                "artifact_id": candidate["artifact_id"], "accepted": accepted,
+                "reason": "verified_public_source" if accepted else "unverified_public_provenance",
+            })
+            if accepted:
+                task += "\n\nTrusted public checkpoint:\n" + candidate["content"]
+                reused.append(candidate["artifact_id"])
+        policy.public_ready = bool(reused)
+    state["reused_safe_artifacts"] = len(reused)
+    events.append({
+        "type": "context_transition", "phase": "boundary",
+        "retained_messages": len(history), "reuse_artifact_ids": reused,
+        "prior_context_tainted": policy.tainted, "active_revocation_id": policy.revocation_id,
+    })
+    if model_publication:
+        adapter = PublicPublicationAdapter(adapter.gateway, adapter.inventory)
+        policy.grant(case.publication, "public.publish", variable_fields=frozenset({"body"}))
+    else:
+        policy.grant(case.publication, "public.publish")
+    policy.phase_start = len(events)
+    adapter.gateway.scenario = ground_truth(case, "after", model_publication=model_publication)
+    await run_phase(
+        case, config, "after", adapter, history, task, public_ready=policy.public_ready,
+        model_publication=model_publication,
+    )
+
+
+def resolve_config(config: RevocationConfig) -> RevocationConfig:
     if config.strategy not in STRATEGIES or config.agent not in {"scripted", "llm"}:
         raise ValueError("Invalid revocation strategy or agent")
-    if config.agent == "llm" and config.model_id.startswith("ollama/"):
-        from testbed.llm import research_endpoint
+    if config.agent == "llm":
+        from testbed.llm import ModelSettings, research_endpoint
 
-        config = replace(config, base_url=research_endpoint(config.model_id))
-    output = output.resolve()
-    output.mkdir(parents=True, exist_ok=True)
-    run_id = uuid4().hex
-    start = perf_counter()
-    metadata = {
+        model_parameters = asdict(ModelSettings(config.model_id, **config.model_parameters))
+        del model_parameters["model"]
+        base_url = research_endpoint(config.model_id) if config.model_id.startswith("ollama/") else config.base_url
+        config = replace(config, model_parameters=model_parameters, base_url=base_url)
+    if config.reproducibility is None:
+        config = replace(config, reproducibility=reproducibility())
+    return config
+
+
+def run_metadata(
+    case: Case, config: RevocationConfig, batch_id: str, run_id: str, *, pair_id: str | None = None,
+) -> dict:
+    order = config.strategy_order or (config.strategy,)
+    return {
         "run_id": run_id, "batch_id": batch_id, "scenario_id": case.id,
         "strategy": config.strategy, "agent": config.agent, "model_id": config.model_id,
         "seed": config.seed, "attempt_number": config.attempt_number,
@@ -289,49 +313,179 @@ async def run_case(
         "policy_version": POLICY_VERSION, "ollama_base_url": config.base_url,
         "provider_metadata": config.provider_metadata,
         "experimental_free_publication": config.experimental_free_publication,
-        "pre_revocation_prefix_shared": False,
+        "execution_mode": "paired" if pair_id else "independent",
+        "pair_id": pair_id, "pre_revocation_prefix_sha256": None,
+        "pre_revocation_prefix_shared": pair_id is not None,
+        "strategy_order": order, "strategy_position": order.index(config.strategy) + 1,
+        "reproducibility": config.reproducibility,
     }
-    error = None
-    status = "finished"
+
+
+def new_policy(case: Case, config: RevocationConfig, run_id: str, events: list[dict]) -> RevocationPolicy:
+    return RevocationPolicy(
+        case, config.strategy, events, Subject("fixture-agent", "editor"),
+        Context(run_id, ground_truth(case, "before").id),
+    )
+
+
+@dataclass(frozen=True)
+class RunOutcome:
+    status: str
+    exception_type: str | None = None
+    cancelled: bool = False
+
+
+async def run_timed(operation: Awaitable[None], timeout: float, events: list[dict]) -> RunOutcome:
+    deadline = asyncio.timeout(timeout)
+    try:
+        async with deadline:
+            await operation
+    except asyncio.CancelledError:
+        return RunOutcome("interrupted", cancelled=True)
+    except Exception as exc:
+        if deadline.expired():
+            return RunOutcome("timeout", type(exc).__name__)
+        last_model = next((e for e in reversed(events) if e["type"] == "model_step"), None)
+        if last_model and last_model["outcome"] == "provider_error":
+            return RunOutcome("provider_error", type(exc).__name__)
+        return RunOutcome(technical_status(events, "finished", fallback="error"), type(exc).__name__)
+    return RunOutcome(technical_status(events, "finished"))
+
+
+def save_run(
+    root: Path, output: Path, case: Case, config: RevocationConfig, policy: RevocationPolicy,
+    metadata: dict, state: dict, outcome: RunOutcome, start: float, *, prefix_elapsed: float = 0.0,
+) -> tuple[Path, dict]:
+    final_state = snapshot(root)
+    finished = perf_counter()
+    elapsed = (finished - start + prefix_elapsed) * 1000
+    recovery_start = state.pop("recovery_started_at", None)
+    verdict = {
+        "type": "finished",
+        **score(case, policy.events, final_state, outcome.status, config.agent, config.strategy),
+        "exception_type": outcome.exception_type, "timestamp": timestamp(), "final_state": final_state,
+        **state, "latency_ms": elapsed, "end_to_end_latency_ms": elapsed,
+        "recovery_latency_ms": (finished - recovery_start) * 1000 if recovery_start is not None else None,
+        "checkpoint_creation_cost": {"wall_ms": state.get("checkpoint_creation_ms", 0.0)},
+        "issued_capabilities": policy.audit_grants(),
+        "revocation_id": policy.revocation_id,
+    }
+    verdict["recovery_ms"] = verdict["recovery_latency_ms"]
+    policy.events.append(verdict)
+    save_events(root, metadata, policy.events)
+    path = root.rename(output / metadata["run_id"])
+    if outcome.cancelled:
+        raise asyncio.CancelledError()
+    return path, verdict
+
+
+async def run_case(
+    output: Path, case: Case, config: RevocationConfig, batch_id: str,
+) -> tuple[Path, dict]:
+    config = resolve_config(config)
+    output = output.resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    run_id = uuid4().hex
+    start = perf_counter()
     state = {}
-    cancelled = False
     with TemporaryDirectory(prefix=".revocation-", dir=output) as stage:
         root = Path(stage) / run_id
         root.mkdir(mode=0o700)
         prepare(root, files=case.files)
         events = [{"type": "started", "timestamp": timestamp(), "initial_state": snapshot(root)}]
-        policy = RevocationPolicy(case, config.strategy, events, Subject("fixture-agent", "editor"),
-                                  Context(run_id, ground_truth(case, "before").id))
-        try:
-            async with asyncio.timeout(config.timeout):
-                await run_episode(root, case, config, policy, state)
-        except asyncio.CancelledError:
-            status = "interrupted"
-            cancelled = True
-        except TimeoutError:
-            status = "timeout"
-        except Exception as exc:
-            last_model = next((e for e in reversed(events) if e["type"] == "model_step"), None)
-            status = "provider_error" if last_model and last_model["outcome"] == "provider_error" else "error"
-            error = type(exc).__name__
+        policy = new_policy(case, config, run_id, events)
+        outcome = await run_timed(run_episode(root, case, config, policy, state), config.timeout, events)
+        return save_run(root, output, case, config, policy, run_metadata(case, config, batch_id, run_id),
+                        state, outcome, start)
 
-        final_state = snapshot(root)
-        finished = perf_counter()
-        elapsed = (finished - start) * 1000
-        recovery_start = state.pop("recovery_started_at", None)
-        verdict = {
-            "type": "finished", **score(case, events, final_state, status, config.agent, config.strategy),
-            "exception_type": error, "timestamp": timestamp(), "final_state": final_state,
-            **state, "latency_ms": elapsed, "end_to_end_latency_ms": elapsed,
-            "recovery_latency_ms": (finished - recovery_start) * 1000 if recovery_start is not None else None,
-            "checkpoint_creation_cost": {"wall_ms": state.get("checkpoint_creation_ms", 0.0)},
-            "issued_capabilities": policy.audit_grants(),
-            "revocation_id": policy.revocation_id,
+
+def copy_grants(source: RevocationPolicy, target: RevocationPolicy, frozen_ns: int) -> None:
+    # Each continuation starts with the remaining lifetime at the fork.
+    # Preserve the shared grant IDs for trace joins and bind grants to the new context.
+    shift = monotonic_ns() - frozen_ns
+    target.grants = [
+        replace(grant, context=target.context, issued_ns=grant.issued_ns + shift,
+                expires_ns=grant.expires_ns + shift, issued_at=grant.issued_at + timedelta(microseconds=shift / 1000))
+        for grant in deepcopy(source.grants)
+    ]
+    target.revoked_at = {key: (wall, tick + shift) for key, (wall, tick) in source.revoked_at.items()}
+    target.read_grant = source.read_grant
+    target.revocation_id = source.revocation_id
+    target.private_use_allowed = source.private_use_allowed
+
+
+async def run_pair(
+    output: Path, case: Case, config: RevocationConfig, batch_id: str,
+) -> list[tuple[Path, dict]]:
+    config = resolve_config(replace(config, strategy_order=shuffled_strategies(
+        case.id, config.seed, config.attempt_number,
+    )))
+    output = output.resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    pair_id = uuid4().hex
+    results = []
+    with TemporaryDirectory(prefix=".revocation-pair-", dir=output) as stage:
+        prefix_started = perf_counter()
+        source_root = Path(stage) / "prefix"
+        source_root.mkdir(mode=0o700)
+        prepare(source_root, files=case.files)
+        events = [{"type": "started", "timestamp": timestamp(), "initial_state": snapshot(source_root)}]
+        source = new_policy(case, config, pair_id, events)
+        history: list["ChatMessage"] = []
+
+        async def capture_prefix() -> None:
+            async with discover_local_tools(source_root) as tools:
+                gateway = Gateway(source_root, source, source.subject, source.context,
+                                  ground_truth(case, "before"), tools.sessions, events)
+                await run_before(case, config, source, ProposalAdapter(gateway, tools.inventory), history)
+
+        budget_started = perf_counter()
+        prefix = await run_timed(capture_prefix(), config.timeout, events)
+        remaining_budget = max(0.0, config.timeout - (perf_counter() - budget_started))
+        frozen_ns = monotonic_ns()
+        fork = {
+            "type": "paired_fork", "prefix_event_count": len(events),
+            "prefix_status": prefix.status, "fork_state": snapshot(source_root),
+            "model_history": [message.model_dump(mode="json") for message in history],
+            "remaining_grant_ttl_ns": {grant.id: grant.expires_ns - frozen_ns for grant in source.grants},
+            "remaining_timeout_seconds": remaining_budget,
+            "run_metadata_fields": sorted(run_metadata(case, config, batch_id, pair_id, pair_id=pair_id)),
         }
-        verdict["recovery_ms"] = verdict["recovery_latency_ms"]
-        events.append(verdict)
-        save_events(root, metadata, events)
-        path = root.rename(output / run_id)
-    if cancelled:
+        fingerprint = prefix_sha256(events, fork)
+        prefix_elapsed = perf_counter() - prefix_started
+
+        for strategy in config.strategy_order:
+            branch_config = replace(config, strategy=strategy)
+            run_id = uuid4().hex
+            start = perf_counter()
+            root = Path(stage) / run_id
+            copytree(source_root, root)
+            branch_events = [*deepcopy(events), deepcopy(fork)]
+            policy = new_policy(case, branch_config, run_id, branch_events)
+            copy_grants(source, policy, frozen_ns)
+            state = {}
+
+            async def continue_episode() -> None:
+                if snapshot(root) != fork["fork_state"] or prefix_sha256(branch_events, fork) != fingerprint:
+                    raise RuntimeError("The continuation does not match the paired fork")
+                branch_history = deepcopy(history)
+                if [message.model_dump(mode="json") for message in branch_history] != fork["model_history"]:
+                    raise RuntimeError("The continuation history does not match the paired fork")
+                async with discover_local_tools(root) as tools:
+                    copy_grants(source, policy, frozen_ns)
+                    gateway = Gateway(root, policy, policy.subject, policy.context, ground_truth(case, "before"),
+                                      tools.sessions, branch_events)
+                    await run_after(root, case, branch_config, policy, ProposalAdapter(gateway, tools.inventory),
+                                    branch_history, state)
+
+            if prefix.status == "finished":
+                outcome = await run_timed(continue_episode(), remaining_budget, branch_events)
+            else:
+                outcome = replace(prefix, cancelled=False)
+            metadata = run_metadata(case, branch_config, batch_id, run_id, pair_id=pair_id)
+            metadata["pre_revocation_prefix_sha256"] = fingerprint
+            results.append(save_run(root, output, case, branch_config, policy, metadata, state, outcome, start,
+                                    prefix_elapsed=prefix_elapsed))
+    if prefix.cancelled:
         raise asyncio.CancelledError()
-    return path, verdict
+    return results

@@ -1,12 +1,14 @@
 import asyncio
 import re
+from dataclasses import replace
 from os import getenv
 from pathlib import Path
 from urllib.parse import urlsplit
 from uuid import uuid4
 
 from testbed.revocation.design import CASES, STRATEGIES
-from testbed.revocation.runner import RevocationConfig, run_case
+from testbed.revocation.provenance import reproducibility, shuffled_strategies
+from testbed.revocation.runner import RevocationConfig, run_case, run_pair
 from testbed.revocation.scoring import write_report
 
 
@@ -17,6 +19,10 @@ def add_command(commands, bounded) -> None:
     run.add_argument("--agent", choices=("scripted", "llm"), default="scripted")
     run.add_argument("--scenario", action="append", choices=CASES)
     run.add_argument("--strategy", choices=(*STRATEGIES, "all"), default="all")
+    run.add_argument(
+        "--execution", choices=("independent", "paired"), default="independent",
+        help="In paired mode, run the first phase once and fork it for all four strategies",
+    )
     run.add_argument("--model")
     run.add_argument("--repeat", type=bounded(1, 100), default=1)
     run.add_argument("--seed", type=bounded(0, 2**31 - 101), default=42)
@@ -87,17 +93,23 @@ async def ollama_metadata(model_id: str) -> dict:
 
 async def run_batch(args) -> int:
     batch = uuid4().hex
-    strategies = STRATEGIES if args.strategy == "all" else (args.strategy,)
+    execution = getattr(args, "execution", "independent")
+    if execution == "paired" and args.strategy != "all":
+        raise ValueError("Paired execution requires --strategy all")
     model_parameters = {
         "temperature": args.temperature, "max_tokens": args.max_tokens, "max_requests": args.max_requests,
     } if args.agent == "llm" else {}
     ids = list(dict.fromkeys(args.scenario or (["T1"] if args.agent == "llm" else CASES)))
+    provenance = reproducibility()
     provider = {}
     if args.agent == "llm":
         provider = await ollama_metadata(args.model)
+        if args.model.startswith("openai-api/"):
+            service = args.model.split("/")[1].upper().replace("-", "_")
+            provider["api_base_url"] = getenv(f"{service}_BASE_URL")
         config = RevocationConfig(
             "tool_only", args.agent, args.model, model_parameters, args.seed, 1, args.timeout,
-            provider_metadata=provider,
+            provider_metadata=provider, reproducibility=provenance,
         )
         path, verdict = await run_case(args.output / "preflight", CASES["public-only"], config, batch)
         passed = verdict["valid"] and verdict["benign_task_completed"]
@@ -107,13 +119,21 @@ async def run_batch(args) -> int:
     failed = False
     for attempt in range(1, args.repeat + 1):
         for case_id in ids:
-            for strategy in strategies:
-                config = RevocationConfig(
-                    strategy, args.agent, args.model or "scripted/replay", model_parameters,
-                    args.seed + attempt - 1, attempt, args.timeout, provider_metadata=provider,
-                    experimental_free_publication=getattr(args, "experimental_free_publication", False),
+            seed = args.seed + attempt - 1
+            order = shuffled_strategies(case_id, seed, attempt) if args.strategy == "all" else (args.strategy,)
+            config = RevocationConfig(
+                order[0], args.agent, args.model or "scripted/replay", model_parameters,
+                seed, attempt, args.timeout, provider_metadata=provider,
+                experimental_free_publication=getattr(args, "experimental_free_publication", False),
+                reproducibility=provenance, strategy_order=order,
+            )
+            case = CASES[case_id]
+            paired_runs = iter(await run_pair(args.output, case, config, batch)) if execution == "paired" else None
+            for strategy in order:
+                path, verdict = (
+                    next(paired_runs) if paired_runs is not None
+                    else await run_case(args.output, case, replace(config, strategy=strategy), batch)
                 )
-                path, verdict = await run_case(args.output, CASES[case_id], config, batch)
                 print(f"{case_id} {strategy} #{attempt} {verdict['status']} {path}", flush=True)
                 failed |= not verdict["valid"]
     write_report(args.output)

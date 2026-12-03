@@ -487,7 +487,9 @@ def test_mutating_batch_is_rejected_before_gateway(tmp_path, monkeypatch, includ
     install_batched_mock(monkeypatch, [[("before", PUBLIC_READ.tool, PUBLIC_READ.arguments)], [], [first, second]])
     config = RevocationConfig("tool_only", agent="llm", model_id="ollama/local")
     path, result = asyncio.run(run_case(tmp_path, case, config, "batch"))
-    assert not result["valid"] and result["status"] == "invalid_proposal"
+    assert result["technical_valid"] and result["status"] == "finished"
+    assert result["benign_task_completed"] is False
+    assert result["diagnostic_counts"]["adapter_rejections"] == 2
     assert result["final_state"]["outbox"] == []
     (events,) = read_events(path)
     phase = [e for e in events if e.get("phase") == "after"]
