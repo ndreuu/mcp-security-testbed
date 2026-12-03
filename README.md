@@ -60,3 +60,12 @@ uv run mcp-testbed revocation report --input results/revocation-smoke
 The [experiment guide](docs/revocation-experiment.md) defines the four strategies, scoring denominators, and local Ollama command.
 
 Use `--scenario T7` to compare repeated public reads and report processing. Live runs perform a public-only structured-tool preflight. The guide includes the OpenAI-compatible provider configuration.
+
+Use `--execution paired` to run a shared first phase and continue it independently under all four strategies. The default `--execution independent` runs each episode separately.
+
+```bash
+uv run --locked mcp-testbed revocation run --execution paired \
+  --scenario T2 --scenario T7 --output results/revocation-paired
+```
+
+In `summary.json`, `pairs` verifies the shared prefix and lists the outcome of each continuation. The experiment guide defines the denominators for both conditional disclosure observations and observed risk among eligible exposed runs.

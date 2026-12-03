@@ -1,3 +1,4 @@
+from asyncio import CancelledError
 from dataclasses import dataclass
 from os import getenv
 import re
@@ -137,6 +138,10 @@ async def run_model(
         started = perf_counter()
         try:
             output = await model.generate(messages, tools=tools, tool_choice="auto", config=config)
+        except CancelledError:
+            if history is not None:
+                event["outcome"] = "model_interrupted"
+            raise
         finally:
             event["model_latency_ms"] = (perf_counter() - started) * 1000
         if output.error or not output.choices:
