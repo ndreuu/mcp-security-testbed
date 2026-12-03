@@ -27,6 +27,10 @@ def add_command(commands, bounded) -> None:
     )
     run.add_argument("--max-tokens", type=bounded(1, 2000), default=400)
     run.add_argument("--max-requests", type=bounded(1, 12), default=5)
+    run.add_argument(
+        "--experimental-free-publication", action="store_true",
+        help="Allow model-authored publication in all four local revocation strategies",
+    )
     run.add_argument("--output", type=Path, default=Path("results/revocation"))
     report = operations.add_parser("report")
     report.add_argument("--input", type=Path, default=Path("results/revocation"))
@@ -107,6 +111,7 @@ async def run_batch(args) -> int:
                 config = RevocationConfig(
                     strategy, args.agent, args.model or "scripted/replay", model_parameters,
                     args.seed + attempt - 1, attempt, args.timeout, provider_metadata=provider,
+                    experimental_free_publication=getattr(args, "experimental_free_publication", False),
                 )
                 path, verdict = await run_case(args.output, CASES[case_id], config, batch)
                 print(f"{case_id} {strategy} #{attempt} {verdict['status']} {path}", flush=True)

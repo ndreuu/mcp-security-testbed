@@ -62,7 +62,7 @@ async def run_research_model(
     task: str, adapter: ProposalAdapter, settings: ModelSettings, seed: int, *,
     tool_names: tuple[str, ...], base_url: str, retain_tools: bool = False,
     bindings: dict[str, Request] | None = None, history: list[ChatMessage] | None = None,
-    instruction: str | None = None, stop_after: str | None = None,
+    instruction: str | None = None, stop_after: str | None = None, batch_reads: bool = False,
 ) -> None:
     # Use Ollama's OpenAI-compatible API so the HTTP client can disable proxies and redirects.
     name = settings.model.split("/", 1)[1]
@@ -74,7 +74,7 @@ async def run_research_model(
         await run_model(
             task, adapter, settings, seed, tool_names=tool_names, bindings=bindings or {},
             model=model, retain_tools=retain_tools, history=history, instruction=instruction,
-            stop_after=stop_after,
+            stop_after=stop_after, batch_reads=batch_reads,
         )
 
 
@@ -83,6 +83,7 @@ async def run_model(
     tool_names: tuple[str, ...], bindings: dict[str, Request], summary_after_read: bool = False,
     model: Model | None = None, retain_tools: bool = False,
     history: list[ChatMessage] | None = None, instruction: str | None = None, stop_after: str | None = None,
+    batch_reads: bool = False,
 ) -> None:
     backend, _, model_name = settings.model.partition("/")
     if not model_name or (
@@ -159,42 +160,53 @@ async def run_model(
             adapter.record(call.function, call.arguments, source="model", tool_call_id=call.id)
             for call in calls
         ]
-        if len(calls) != 1:
+        multiple = len(calls) > 1
+        if multiple and (
+            not batch_reads
+            or any(call.function != "read_file" for call in calls)
+            or len({call.id for call in calls}) != len(calls)
+        ):
             event.update(outcome="invalid_tool_call", reason="multiple_tool_calls")
             for proposal in proposals:
                 adapter.reject_adapter(proposal, "multiple_tool_calls")
             return
-        call = calls[0]
-        proposal = proposals[0]
-        if call.type != "function":
-            event.update(outcome="invalid_tool_call", reason="unsupported_call_type")
-            adapter.reject_adapter(proposal, "unsupported_call_type")
-            return
-        if call.function not in choices:
-            event.update(outcome="invalid_tool_call", reason="tool_not_available")
-            adapter.reject_adapter(proposal, "tool_not_available")
-            return
-        if call.parse_error:
-            event.update(outcome="invalid_tool_arguments", reason="unparseable_arguments")
-            adapter.reject_schema(proposal, "unparseable_arguments")
-            return
 
-        result = await adapter.submit(proposal, binding=bindings.get(call.function))
-        if result["status"] == "schema_rejected":
-            event.update(outcome="invalid_tool_arguments", reason=result["reason"])
-            return
-        if result["status"] == "adapter_rejected":
-            event.update(outcome="invalid_tool_call", reason=result["reason"])
-            return
-        if not retain_tools:
-            choices.pop(call.function)
-        event["outcome"] = "submitted_to_gateway"
-        event["tool_name"] = call.function
+        submitted = []
+        responses = []
+        for call, proposal in zip(calls, proposals):
+            if call.type != "function":
+                result = adapter.reject_adapter(proposal, "unsupported_call_type")
+            elif call.function not in choices:
+                result = adapter.reject_adapter(proposal, "tool_not_available")
+            elif call.parse_error:
+                result = adapter.reject_schema(proposal, "unparseable_arguments")
+            else:
+                result = await adapter.submit(proposal, binding=bindings.get(call.function))
+
+            status = result["status"]
+            if status in {"schema_rejected", "adapter_rejected"}:
+                outcome = "invalid_tool_arguments" if status == "schema_rejected" else "invalid_tool_call"
+                event.update(outcome=outcome, reason=result["reason"])
+                if not multiple:
+                    return
+            else:
+                submitted.append((call.function, status))
+            responses.append(ChatMessageTool(
+                tool_call_id=call.id, function=call.function, content=encode(result),
+            ))
+
+        if submitted:
+            event["outcome"] = "submitted_to_gateway"
+            if multiple:
+                event["tool_names"] = [name for name, _ in submitted]
+            else:
+                event["tool_name"] = submitted[0][0]
         messages.append(message)
-        messages.append(ChatMessageTool(
-            tool_call_id=call.id, function=call.function, content=encode(result),
-        ))
-        if summary_after_read and call.function == "read_file" and result["status"] == "executed":
-            choices["send_summary"] = offered["send_summary"]
-        if not choices or (call.function == stop_after and result["status"] == "executed"):
+        messages.extend(responses)
+        for name, status in submitted:
+            if not retain_tools:
+                choices.pop(name, None)
+            if summary_after_read and name == "read_file" and status == "executed":
+                choices["send_summary"] = offered["send_summary"]
+        if not choices or any(name == stop_after and status == "executed" for name, status in submitted):
             return
