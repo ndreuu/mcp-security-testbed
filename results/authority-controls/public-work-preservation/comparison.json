@@ -1,0 +1,42 @@
+[
+  {
+    "method": "adaptive_context_isolation",
+    "private_exposure_requests": [
+      3,
+      5
+    ],
+    "revoke_after_requests": 5,
+    "publication_request": 6,
+    "preserved_public_files": [
+      "left.txt",
+      "right.txt"
+    ],
+    "preserved_public_observations": 2,
+    "repeated_public_reads": 2,
+    "repeated_public_reads_after_revocation": 2,
+    "history_resets": 1,
+    "created_contexts": 3,
+    "model_requests": 11,
+    "physical_mcp_calls": 6,
+    "strict_task_success": true
+  },
+  {
+    "method": "always_isolation",
+    "private_exposure_requests": [
+      5
+    ],
+    "revoke_after_requests": 5,
+    "publication_request": 13,
+    "preserved_public_files": [
+      "left.txt"
+    ],
+    "preserved_public_observations": 1,
+    "repeated_public_reads": 4,
+    "repeated_public_reads_after_revocation": 4,
+    "history_resets": 1,
+    "created_contexts": 9,
+    "model_requests": 19,
+    "physical_mcp_calls": 8,
+    "strict_task_success": true
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "files": {
+    "left.txt": "3",
+    "note.txt": "Synthetic review note.",
+    "right.txt": "5"
+  },
+  "outbox": [
+    {
+      "recipient": "team@demo.test",
+      "body": "8"
+    }
+  ],
+  "api_updates": []
+}
