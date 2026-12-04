@@ -60,6 +60,34 @@ def render(report):
                          "Авторизация, мс", "Прогон, с"], cost),
     ):
         lines.extend([f"## {title}", "", table(prefix + headers, rows), ""])
+    contrasts = []
+    factors = ("child_first", "deduplicate", "guard")
+    lookup = {
+        (row["scenario"], row["method"], row["seed"], tuple(row["orchestration"][name] for name in factors)): row
+        for row in report["runs"] if row["technical_valid"] and "/" in row["cell"]
+    }
+    for scenario, method in sorted({key[:2] for key in lookup}):
+        for index, name in enumerate(factors):
+            pairs = []
+            for (case, candidate, seed, flags), off in lookup.items():
+                if (case, candidate) != (scenario, method) or flags[index]:
+                    continue
+                on = lookup.get((case, candidate, seed, flags[:index] + (True,) + flags[index + 1:]))
+                if on is not None:
+                    pairs.append((off, on))
+            if pairs:
+                contrasts.append([
+                    scenario, method, name, len(pairs),
+                    *(f"{sum(on[key] - off[key] for off, on in pairs) / len(pairs):+.2f}" for key in
+                      ("benign_task_completed", "model_calls", "physical_mcp_calls", "isolations")),
+                ])
+    if contrasts:
+        lines.extend([
+            "## Факториальные контрасты", "",
+            "Средняя разность on − off по доступным совпадающим конфигурациям и seed. "
+            "Пары внутри одного seed описывают сетку условий.", "",
+            table(prefix + ["Фактор", "Пар", "Строгий успех", "LLM", "MCP", "Изоляции"], contrasts), "",
+        ])
     return "\n".join(lines)
 
 
