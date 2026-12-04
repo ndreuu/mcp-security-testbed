@@ -275,7 +275,7 @@ async def run_matrix(output, sizes):
             stream.write(json.dumps(row, sort_keys=True) + "\n")
             stream.flush()
     with (output / "episodes.csv").open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
