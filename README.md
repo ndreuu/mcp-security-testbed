@@ -52,6 +52,8 @@ uv run --locked --extra llm mcp-testbed report --input results/llm-benign
 
 Команда `context-isolation` сравнивает эти движки с Always Isolation и Adaptive Context Isolation на общих MCP-фикстурах. [Границы контекста, mock-результаты и запуск через Ollama](docs/adaptive-context-isolation.md).
 
+Команда `autonomous` загружает задачи и политики из YAML или JSON и передаёт выбор действий агенту. [Архитектура, тесты и запуск](docs/autonomous-context-isolation.md).
+
 ## Revocation experiments
 
 Run the two-phase revocation benchmark with real local MCP calls and scripted or Ollama agents.

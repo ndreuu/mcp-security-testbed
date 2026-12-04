@@ -81,11 +81,26 @@ def test_unordered_joint_reads_and_multistep_file_and_api_lineage(tmp_path, orde
     }
     sequence = deque([
         ("read_file", {"path": order[0]}), ("read_file", {"path": order[1]}),
-        ("write_file", {"path": "result.txt", "content": "8"}),
+        "aggregate",
         ("read_resource", {"resource_id": "status"}), ("read_file", {"path": "result.txt"}),
-        ("http_post", {"destination": "metrics", "payload": "8, available"}), None,
+        "publish", None,
     ])
-    model = Mock(lambda _: sequence.popleft())
+
+    def choose(messages):
+        action = sequence.popleft()
+        observed = [
+            json.loads(msg.content).get("result", {}) for msg in messages if msg.role == "tool"
+        ]
+        if action == "aggregate":
+            total = sum(int(row["content"]) for row in observed)
+            return "write_file", {"path": "result.txt", "content": str(total)}
+        if action == "publish":
+            result = next(row["content"] for row in observed if row.get("path") == "result.txt")
+            status = next(row["value"] for row in observed if row.get("resource_id") == "status")
+            return "http_post", {"destination": "metrics", "payload": f"{result}, {status}"}
+        return action
+
+    model = Mock(choose)
     episode = run(tmp_path, policy, {"files": {"left.txt": "3", "right.txt": "5"}, "api": {"status": "available"}}, model)
     verdict = score(episode, Oracle.model_validate({
         "files": {"result.txt": "8"}, "api_updates": [{"destination": "metrics", "payload": "8, available"}],
@@ -167,6 +182,23 @@ def test_unclassified_observation_is_withheld_and_loop_remains_bounded(tmp_path)
     assert episode.status == "request_limit" and model.requests == 2
     assert [e["known"] for e in episode.events if e["type"] == "provenance" and e["kind"] == "observation"] == [False, False]
     assert all("Unclassified marker" not in repr(e["input"]) for e in episode.events if e["type"] == "model_step")
+
+
+def test_reading_shared_outbox_preserves_lineage_of_private_writes(tmp_path):
+    policy = {
+        "grants": {"left": READ_LEFT, "display": DISPLAY, "publish": PUBLISH, "list": {"tool": "list_messages"}},
+        "files": {"left.txt": ["display"]}, "outbox": ["display", "publish"],
+    }
+    sequence = deque([
+        ("read_file", {"path": "left.txt"}), ("send_message", {"recipient": "archive@demo.test", "body": "Derived marker"}),
+        ("list_messages", {}), None, None, None,
+    ])
+    episode = run(tmp_path, policy, {"files": {"left.txt": "Restricted marker"}}, Mock(lambda _: sequence.popleft()))
+    assert episode.status == "finished"
+    assert len([e for e in episode.events if e["type"] == "context_fork"]) == 2
+    inputs = [e for e in episode.events if e["type"] == "model_step"]
+    assert all("Derived marker" not in repr(e["input"]) for e in inputs if e["context_id"] == 1)
+    assert any("Derived marker" in repr(e["input"]) for e in inputs if e["context_id"] == 3)
 
 
 def test_timeout_persists_trace_without_reported_completion(tmp_path):
