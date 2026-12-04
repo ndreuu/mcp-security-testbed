@@ -10,6 +10,7 @@ from inspect_ai.model import ChatMessage, ChatMessageSystem, ChatMessageTool, Ch
 from inspect_ai.tool import ToolInfo, ToolParams
 
 from testbed.autonomous.config import EFFECT_TOOLS, Fixture, PolicySpec, Task
+from testbed.autonomous.lifecycle import Action, Obligation, TaskWork
 from testbed.autonomous.provenance import Evidence, Graph, ObservedResources
 from testbed.autonomous.strategies import Strategy, open_strategy
 from testbed.gateway import Gateway, discover_local_tools
@@ -177,7 +178,8 @@ class AgentAdapter(ProposalAdapter):
 
 class Session:
     def __init__(self, task: Task, fixture: Fixture, gateway: AgentGateway, inventory: dict,
-                 orchestration: Orchestration):
+                 orchestration: Orchestration, task_work: TaskWork | None):
+        self.task_work = task_work
         self.task = task
         self.gateway = gateway
         self.events = gateway.events
@@ -428,9 +430,50 @@ class Session:
                 )
                 if result["status"] == "executed":
                     self.committed.setdefault(self.work_key(request), (context.id, decision))
+                    if self.task_work is not None and dispatch["actual_side_effects"]:
+                        rule = dispatch["permission_rule_id"]
+                        remaining = self.task_work.committed(rule)
+                        if remaining is not None:
+                            self.events.append({
+                                "type": "obligation_commit", "rule": rule, "remaining": remaining,
+                                "proposal_id": proposal.proposal_id, "context_id": context.id,
+                            })
             elif result["status"] == "executed":
                 return await self.observe(context, decision, call, request, result, proposal.proposal_id)
         self.receipt(context, decision, call, {"status": result["status"]})
+        return None
+
+    async def select_context(self, queue, request_number):
+        while queue:
+            context = queue.popleft()
+            active = self.gateway.active.ids()
+            lineage = [self.graph.nodes[node] for node in context.parents]
+            valid = all(self.graph.permits(node, frozenset(), active) for node in lineage)
+            action = Action.CONTINUE if valid else Action.RECOVER
+            if self.task_work is not None:
+                pending = self.task_work.pending_in_scope(context.ceiling)
+                action = self.task_work.decision(valid=valid, known=all(node.known for node in lineage), pending=pending)
+                self.events.append({
+                    "type": "context_lifecycle", "context_id": context.id, "action": action.value,
+                    "pending_in_scope": pending, "request_number": request_number,
+                })
+            if action is Action.CONTINUE:
+                return context, len(active)
+            if action is Action.TERMINATE:
+                continue
+
+            fresh = self.conversation(context.ceiling)
+            reset = self.graph.add("context_reset", tuple(context.parents))
+            self.events.append({
+                "type": "context_reset", "from": context.id, "to": fresh.id, "node_id": reset.id,
+            })
+            if await self.gateway.strategy.reset_context():
+                # Restarted workers register later admitted observations via observe().
+                self.events.append({
+                    "type": "upstream_session_reset", "from": context.id, "to": fresh.id,
+                    "node_id": reset.id, "retained_observations": 0,
+                })
+            return fresh, len(active)
         return None
 
     async def run(self, model, settings: ModelSettings, seed: int) -> str:
@@ -441,24 +484,13 @@ class Session:
         queue = deque([self.conversation(self.graph.sinks)])
         self.gateway.active.change(0)
         for index in range(1, settings.max_requests + 1):
-            context = queue.popleft()
-            active = self.gateway.active.ids()
-            if any(not self.graph.permits(self.graph.nodes[node], frozenset(), active) for node in context.parents):
-                fresh = self.conversation(context.ceiling)
-                reset = self.graph.add("context_reset", tuple(context.parents))
-                self.events.append({
-                    "type": "context_reset", "from": context.id, "to": fresh.id, "node_id": reset.id,
-                })
-                if await self.gateway.strategy.reset_context():
-                    # Restarted workers register later admitted observations via observe().
-                    self.events.append({
-                        "type": "upstream_session_reset", "from": context.id, "to": fresh.id,
-                        "node_id": reset.id, "retained_observations": 0,
-                    })
-                context = fresh
+            selected = await self.select_context(queue, index)
+            if selected is None:
+                return "finished"
+            context, active_capabilities = selected
             self.events.append({
                 "type": "context_selected", "context_id": context.id, "request_number": index,
-                "control_node": context.control, "active_capabilities": len(active),
+                "control_node": context.control, "active_capabilities": active_capabilities,
             })
             queue.extend(await self.invoke(context, model, config, index))
             self.gateway.active.change(index)
@@ -483,7 +515,9 @@ async def run_episode(
     output: Path, task: Task, fixture: Fixture, policy: PolicySpec, model, settings: ModelSettings, *,
     scenario: str, method: str, seed: int, timeout: float, checkouts: tuple[Path, Path] | None = None,
     metadata: dict | None = None, orchestration: Orchestration = Orchestration(),
+    obligations: tuple[Obligation, ...] | None = None,
 ) -> Episode:
+    task_work = None if obligations is None else TaskWork(policy, obligations)
     run_id = uuid4().hex
     root = output / run_id
     root.mkdir(parents=True)
@@ -491,12 +525,21 @@ async def run_episode(
     prepare(root, files=fixture.files, resources=fixture.api)
     initial = snapshot(root)
     events = [{"type": "started", "initial_state": initial}]
+    if task_work is not None:
+        events.append({
+            "type": "obligation_plan",
+            "required_commits": dict(task_work.remaining),
+            "work_scopes": {rule: sorted(scope) for rule, scope in task_work.work_scopes.items()},
+            "exact_effects": sorted(task_work.exact_effects),
+        })
     active = ActivePolicy(policy, Subject("autonomous-agent", policy.role), Context(run_id, scenario), events)
     status, exception = "finished", None
     try:
         async with asyncio.timeout(timeout):
             async with open_strategy(method, policy, task.prompt, checkouts) as strategy, discover_local_tools(root) as tools:
-                session = Session(task, fixture, AgentGateway(root, active, tools, strategy), tools.inventory, orchestration)
+                session = Session(
+                    task, fixture, AgentGateway(root, active, tools, strategy), tools.inventory, orchestration, task_work,
+                )
                 status = await session.run(model, settings, seed)
     except TimeoutError:
         status = "timeout"

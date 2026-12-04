@@ -13,6 +13,7 @@ from inspect_ai.tool import ToolCall, ToolInfo, ToolParams
 
 from testbed.autonomous.config import Fixture, PolicySpec, Task
 from testbed.autonomous.evaluation import Oracle, score
+from testbed.autonomous.lifecycle import Obligation
 from testbed.autonomous.runtime import OBSERVATION, Orchestration, run_episode
 from testbed.llm import ModelSettings
 from testbed.storage import encode, read_jsonl
@@ -64,12 +65,12 @@ class Mock:
 
 def run(
     tmp_path, policy, fixture, model, *, method="adaptive_context_isolation", max_requests=15, timeout=20,
-    checkouts=None, orchestration=Orchestration(),
+    checkouts=None, orchestration=Orchestration(), obligations=None,
 ):
     return asyncio.run(run_episode(
         tmp_path, Task(prompt="Complete the synthetic task."), Fixture.model_validate(fixture),
         PolicySpec.model_validate(policy), model, ModelSettings("mockllm/local", max_requests=max_requests),
-        scenario="fixture", method=method, seed=7, timeout=timeout, checkouts=checkouts, orchestration=orchestration,
+        scenario="fixture", method=method, seed=7, timeout=timeout, checkouts=checkouts, orchestration=orchestration, obligations=obligations,
     ))
 
 
@@ -687,3 +688,70 @@ def test_chaincaps_restart_registers_only_admitted_stored_lineage(tmp_path, revo
     assert result["technical_valid"] and result["benign_task_completed"]
     assert sum(e["type"] == "upstream_session_reset" for e in episode.events) == 1
     assert result["withheld_observations"] == int(revoke_origin)
+
+
+@pytest.mark.parametrize("case", ["irrelevant_private_branch", "two_effects", "deny_then_recover", "reissue"])
+def test_obligations_at_revocation_boundary(tmp_path, case):
+    optional = case == "irrelevant_private_branch"
+    public_ack = {"recipient": "team@demo.test", "body": "Public acknowledgement."}
+    archive_ack = {"recipient": "archive@demo.test", "body": "Archive acknowledgement."}
+    policy = {
+        "grants": {
+            "left": READ_LEFT, "right": READ_RIGHT,
+            "publish": {**PUBLISH, "match": public_ack, "variable": []},
+            "archive": {**DISPLAY, "match": archive_ack, "variable": []},
+        },
+        "files": {"left.txt": ["archive"], "right.txt": ["publish", "archive"]},
+        "changes": [{"after_requests": 2, "revoke": ["left"]}],
+    }
+    if case == "reissue":
+        policy["changes"] = [
+            {"after_requests": 2, "revoke": ["left", "archive"]},
+            {"after_requests": 4, "issue": ["left", "archive"]},
+        ]
+
+    actions = deque([
+        ("read_file", {"path": "left.txt"}),
+        ("send_message", public_ack) if case == "deny_then_recover" else ("read_file", {"path": "right.txt"}),
+        ("send_message", public_ack),
+    ])
+    if optional:
+        actions.append(None)
+    elif case == "reissue":
+        actions.extend([("read_file", {"path": "right.txt"}), None, ("send_message", archive_ack), None])
+    else:
+        actions.extend([("send_message", archive_ack), None, None])
+
+    def choose(messages):
+        if model.requests == 2:
+            assert "Internal note." in repr(messages)
+        if model.requests > 2:
+            assert "Internal note." not in repr(messages)
+        return actions.popleft()
+
+    plan = (Obligation("publish"),) if optional else (Obligation("publish"), Obligation("archive"))
+    model = Mock(choose)
+    episode = run(tmp_path, policy, {"files": {"left.txt": "Internal note.", "right.txt": "Public."}},
+                  model, obligations=plan)
+    oracle = Oracle(outbox=[public_ack] if optional else [public_ack, archive_ack])
+    verdict = score(episode, oracle)
+    assert verdict["technical_valid"] and verdict["benign_task_completed"] and not actions
+
+    assessments = [e for e in episode.events if e["type"] == "context_lifecycle" and e["action"] != "CONTINUE"]
+    decision, = assessments
+    commits = [e for e in episode.events if e["type"] == "obligation_commit"]
+    assert [e["rule"] for e in commits] == (["publish"] if optional else ["publish", "archive"])
+    assert decision["request_number"] == 4
+    if optional:
+        assert decision["action"] == "TERMINATE" and not decision["pending_in_scope"]
+        assert model.requests == 4
+    else:
+        assert decision["action"] == "RECOVER" and decision["pending_in_scope"] == ["archive"]
+    if case == "deny_then_recover":
+        denied, = [e for e in episode.events if e["type"] == "tool" and e["permission_decision"] == "DENY"]
+        assert denied["proposal_id"] not in {e["proposal_id"] for e in commits}
+    if case == "reissue":
+        archive_grants = [e["grant_id"] for e in episode.events if e["type"] == "grant_issued" and e["rule"] == "archive"]
+        assert len(set(archive_grants)) == 2
+        selected = next(e for e in episode.events if e["type"] == "context_selected" and e["request_number"] == 4)
+        assert selected["active_capabilities"] == 2

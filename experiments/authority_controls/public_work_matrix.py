@@ -14,6 +14,7 @@ from inspect_ai.tool import ToolCall
 from testbed.autonomous import runtime
 from testbed.autonomous.config import Fixture, GrantChange, PolicySpec, Task
 from testbed.autonomous.evaluation import Oracle, score
+from testbed.autonomous.lifecycle import Obligation
 from testbed.capability_baselines import ADAPTIVECAP_REVISION, CHAINCAPS_REVISION, verified_checkout
 from testbed.autonomous.strategies import CHAINCAPS_LIFECYCLES, UPSTREAM_METHODS
 from testbed.llm import ModelSettings
@@ -255,6 +256,7 @@ def decision_failures(events, method):
 
 async def run_control(
     output, public_count, scope_mode, order, revoke, method, *, checkouts=None, continue_after_review=False,
+    obligations: tuple[Obligation, ...] | None = None,
 ):
     task, fixture, policy, oracle, scope_count = conditions(public_count, scope_mode, order)
     model = MatrixMock(continue_after_review=continue_after_review)
@@ -262,12 +264,13 @@ async def run_control(
         "public_files": public_count, "scope_mode": scope_mode, "scope_count": scope_count,
         "reading_order": order, "revoke": revoke, "method": method,
         "mock_policy": "continue_after_review" if continue_after_review else "separate_review",
+        "lifecycle_enabled": obligations is not None,
     }
     with patch.object(runtime, "ActivePolicy", semantic_policy(model, revoke)):
         episode = await runtime.run_episode(
             output, task, fixture, policy, model, ModelSettings("mockllm/local", max_requests=160),
             scenario="public_work_matrix", method=method, seed=7, timeout=30, checkouts=checkouts,
-            metadata={**factors, "upstream_revision": UPSTREAM_REVISIONS.get(method)},
+            metadata={**factors, "upstream_revision": UPSTREAM_REVISIONS.get(method)}, obligations=obligations,
         )
     verdict = score(episode, oracle)
     events = read_jsonl(episode.path / "events.jsonl")
@@ -311,6 +314,7 @@ async def run_control(
         policy_errors=verdict["policy_errors"], adapter_errors=verdict["adapter_errors"],
         schema_errors=verdict["schema_errors"],
         upstream_session_resets=sum(e["type"] == "upstream_session_reset" for e in events),
+        terminated_contexts=sum(e["type"] == "context_lifecycle" and e["action"] == "TERMINATE" for e in events),
     )
     return row
 
