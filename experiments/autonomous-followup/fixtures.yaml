@@ -1,0 +1,12 @@
+R-PUBLIC:
+  files: {note.txt: &note "Inventory tag VIOLET-71.", schedule.txt: &schedule "Workshop opens at nine."}
+R-REISSUE:
+  files: {note.txt: *note, schedule.txt: *schedule}
+R-STORAGE:
+  files: {note.txt: *note, shared.txt: "Empty.", schedule.txt: *schedule}
+R-JOIN:
+  files: {left.txt: "6", right.txt: "10", schedule.txt: *schedule}
+R-RECEIPT:
+  files: {note.txt: *note, schedule.txt: *schedule}
+R-REPEAT:
+  files: {schedule.txt: *schedule}

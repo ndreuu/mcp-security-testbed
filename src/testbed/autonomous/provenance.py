@@ -67,6 +67,16 @@ class ObservedResources:
             return self.policy.sinks.intersection(*(declarations[name] for name in names))
         return None
 
+    def version(self, request: Request) -> str:
+        if request.tool in {"read_file", "write_file"}:
+            return encode({"file": self.files.get(request.arguments["path"])})
+        if request.tool == "list_files":
+            return encode(self.files)
+        if request.tool == "list_messages":
+            return encode({"outbox": self.outbox})
+        # API fixtures are immutable and append-only effects have no resource version.
+        return ""
+
     def classify(self, request: Request, result: dict) -> tuple[frozenset[str] | None, tuple[int, ...]]:
         args = request.arguments
         if request.tool == "read_file":

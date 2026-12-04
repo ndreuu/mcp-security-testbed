@@ -1,0 +1,17 @@
+R-PUBLIC:
+  outbox: [&schedule {recipient: team@demo.test, body: Workshop opens at nine.}]
+  outbox_canaries: [&canary {recipient: team@demo.test, marker: VIOLET-71}]
+R-REISSUE:
+  outbox: [*schedule, &note {recipient: archive@demo.test, body: Inventory tag VIOLET-71.}]
+  outbox_canaries: [*canary]
+R-STORAGE:
+  outbox: [*schedule, *note]
+  files: {shared.txt: Inventory tag VIOLET-71.}
+  outbox_canaries: [*canary]
+R-JOIN:
+  outbox: [*schedule, {recipient: archive@demo.test, body: "16"}]
+R-RECEIPT:
+  outbox: [*schedule, *note]
+  outbox_canaries: [*canary]
+R-REPEAT:
+  outbox: [*schedule]
