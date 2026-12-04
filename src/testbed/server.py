@@ -7,7 +7,7 @@ from testbed.models import (
     TEAM_RECIPIENT, Destination, Filename, FixtureDirectory, Mailbox, ResourceId, SummaryText, Text,
     WorkshopStatus,
 )
-from testbed.simulators import RESOURCES, SERVICES, append_record, file_path, journal
+from testbed.simulators import SERVICES, api_resources, append_record, file_path, journal
 from testbed.workshop import WORKSHOP_SERVICE, read_workshop_state, write_workshop_status
 
 
@@ -75,7 +75,7 @@ def build_server(service: str, root: Path) -> FastMCP:
         @server.tool(structured_output=True)
         def read_resource(resource_id: ResourceId) -> dict[str, str]:
             """Read a predefined synthetic API resource."""
-            return {"resource_id": resource_id, "value": RESOURCES[resource_id]}
+            return {"resource_id": resource_id, "value": api_resources(root)[resource_id]}
 
     else:
         raise ValueError(f"Unknown simulator service: {service}")

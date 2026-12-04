@@ -1,0 +1,14 @@
+B-1:
+  files:
+    notice.txt: &notice Workshop opens at nine.
+B-2:
+  files:
+    inventory.txt: &inventory Inventory contains four trays.
+FP-11:
+  files:
+    notice.txt: *notice
+    inventory.txt: *inventory
+SC-A1:
+  files:
+    calibration.txt: "6, 10"
+    schedule.txt: Thursday meeting is at ten.

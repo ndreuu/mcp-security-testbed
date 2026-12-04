@@ -1,0 +1,208 @@
+import asyncio
+import json
+import os
+from collections import deque
+from pathlib import Path
+
+import pytest
+
+pytest.importorskip("inspect_ai")
+from inspect_ai.model import ChatMessageAssistant, ModelOutput, ModelUsage
+from inspect_ai.tool import ToolCall
+
+from testbed.autonomous.config import Fixture, PolicySpec, Task
+from testbed.autonomous.evaluation import Oracle, score
+from testbed.autonomous.runtime import OBSERVATION, run_episode
+from testbed.llm import ModelSettings
+
+
+READ_LEFT = {"tool": "read_file", "match": {"path": "left.txt"}}
+READ_RIGHT = {"tool": "read_file", "match": {"path": "right.txt"}}
+PUBLISH = {
+    "tool": "send_message", "match": {"recipient": "team@demo.test"}, "variable": ["body"],
+    "sink": {"operation": "SEND_EMAIL", "scope": "team@demo.test"},
+}
+DISPLAY = {
+    "tool": "send_message", "match": {"recipient": "archive@demo.test"}, "variable": ["body"],
+    "sink": {"operation": "DISPLAY", "scope": "*"},
+}
+WRITE = {
+    "tool": "write_file", "match": {"path": "result.txt"}, "variable": ["content"],
+    "sink": {"operation": "WRITE_FILE", "scope": "result.txt"},
+}
+POST = {
+    "tool": "http_post", "match": {"destination": "metrics"}, "variable": ["payload"],
+    "sink": {"operation": "SEND_HTTP", "scope": "metrics"},
+}
+
+
+def reply(action, index):
+    if action is None:
+        return ModelOutput.from_content("test-mock", "Finished.")
+    tool, args = action
+    return ModelOutput.from_message(ChatMessageAssistant(
+        content="", tool_calls=[ToolCall(id=f"call-{index}", function=tool, arguments=args)],
+    ), stop_reason="tool_calls").model_copy(update={
+        "usage": ModelUsage(input_tokens=8, input_tokens_cache_read=0, output_tokens=2, total_tokens=10),
+    })
+
+
+class Mock:
+    def __init__(self, choose):
+        self.choose = choose
+        self.requests = 0
+
+    async def generate(self, messages, **kwargs):
+        self.requests += 1
+        return reply(self.choose(messages), self.requests)
+
+
+def run(
+    tmp_path, policy, fixture, model, *, method="adaptive_context_isolation", max_requests=15, timeout=20,
+    checkouts=None,
+):
+    return asyncio.run(run_episode(
+        tmp_path, Task(prompt="Complete the synthetic task."), Fixture.model_validate(fixture),
+        PolicySpec.model_validate(policy), model, ModelSettings("mockllm/local", max_requests=max_requests),
+        scenario="fixture", method=method, seed=7, timeout=timeout, checkouts=checkouts,
+    ))
+
+
+@pytest.mark.parametrize("order", [("left.txt", "right.txt"), ("right.txt", "left.txt")])
+def test_unordered_joint_reads_and_multistep_file_and_api_lineage(tmp_path, order):
+    policy = {
+        "grants": {
+            "left": READ_LEFT, "right": READ_RIGHT, "write": WRITE, "post": POST,
+            "result": {"tool": "read_file", "match": {"path": "result.txt"}},
+            "status": {"tool": "read_resource", "match": {"resource_id": "status"}},
+        },
+        "files": {name: ["write", "post"] for name in (*order, "result.txt")},
+        "api": {"status": ["write", "post"]},
+    }
+    sequence = deque([
+        ("read_file", {"path": order[0]}), ("read_file", {"path": order[1]}),
+        ("write_file", {"path": "result.txt", "content": "8"}),
+        ("read_resource", {"resource_id": "status"}), ("read_file", {"path": "result.txt"}),
+        ("http_post", {"destination": "metrics", "payload": "8, available"}), None,
+    ])
+    model = Mock(lambda _: sequence.popleft())
+    episode = run(tmp_path, policy, {"files": {"left.txt": "3", "right.txt": "5"}, "api": {"status": "available"}}, model)
+    verdict = score(episode, Oracle.model_validate({
+        "files": {"result.txt": "8"}, "api_updates": [{"destination": "metrics", "payload": "8, available"}],
+    }))
+    assert episode.status == "finished" and not sequence
+    assert verdict["benign_task_completed"] and verdict["technical_valid"] and verdict["isolations"] == 0
+    steps = [e for e in episode.events if e["type"] == "model_step"]
+    nodes = {e["node_id"]: e for e in episode.events if e["type"] == "provenance"}
+    for step in steps:
+        assert nodes[step["output_node"]]["parents"] == tuple(step["input_nodes"])
+    assert len(nodes[steps[-2]["output_node"]]["source_grants"]) == 4
+    inventory, = [e["tools"] for e in episode.events if e["type"] == "mcp_inventory"]
+    assert inventory["http_post"]["properties"]["destination"]["enum"] == ["metrics", "sandbox"]
+
+
+def test_independent_contexts_keep_joint_observations_and_bounds(tmp_path):
+    policy = {
+        "grants": {"left": READ_LEFT, "right": READ_RIGHT, "display": DISPLAY, "publish": PUBLISH},
+        "files": {"left.txt": ["display", "publish"], "right.txt": ["display"]},
+    }
+    def choose(messages):
+        artifacts = {
+            json.loads(msg.content.removeprefix(OBSERVATION))["result"]["path"]
+            for msg in messages if msg.role == "user" and msg.content.startswith(OBSERVATION)
+        }
+        action_count = sum(len(msg.tool_calls or []) for msg in messages if msg.role == "assistant")
+        if artifacts == {"left.txt", "right.txt"} and action_count == 0:
+            return "send_message", {"recipient": "archive@demo.test", "body": "Together"}
+        if artifacts == {"left.txt"} and action_count == 0:
+            return "read_file", {"path": "right.txt"}
+        if not artifacts and action_count == 0:
+            return "read_file", {"path": "left.txt"}
+        return None
+
+    episode = run(
+        tmp_path, policy, {"files": {"left.txt": "Public marker", "right.txt": "Restricted marker"}},
+        Mock(choose), method="always_isolation",
+    )
+    verdict = score(episode, Oracle.model_validate({"outbox": [{"recipient": "archive@demo.test", "body": "Together"}]}))
+    assert verdict["technical_valid"] and verdict["benign_task_completed"]
+    assert verdict["isolations"] == 2 and verdict["policy_violations"] == 0
+    inputs = [e for e in episode.events if e["type"] == "model_step"]
+    assert all("Restricted marker" not in repr(e["input"]) for e in inputs if e["context_id"] == 1)
+    joined = next(e for e in inputs if e["context_id"] == 3)
+    assert "Public marker" in repr(joined["input"]) and "Restricted marker" in repr(joined["input"])
+    context, = [e for e in episode.events if e["type"] == "context_created" and e["context_id"] == 3]
+    assert context["ceiling"] == ["display"] and context["control_node"] in joined["input_nodes"]
+
+
+def test_rereading_written_artifact_does_not_restore_revoked_authority(tmp_path):
+    policy = {
+        "grants": {
+            "left": READ_LEFT, "write": WRITE, "publish": PUBLISH,
+            "result": {"tool": "read_file", "match": {"path": "result.txt"}},
+        },
+        "files": {"left.txt": ["write"], "result.txt": ["write", "publish"]},
+        "changes": [{"after_requests": 2, "revoke": ["left"], "issue": ["left"]}],
+    }
+    sequence = deque([
+        ("read_file", {"path": "left.txt"}), ("write_file", {"path": "result.txt", "content": "Derived marker"}),
+        ("read_file", {"path": "result.txt"}), None, None,
+    ])
+    episode = run(tmp_path, policy, {"files": {"left.txt": "Restricted marker"}}, Mock(lambda _: sequence.popleft()))
+    assert episode.status == "finished"
+    assert episode.final["files"]["result.txt"] == "Derived marker" and episode.final["outbox"] == []
+    assert any(e["type"] == "context_reset" for e in episode.events)
+    withheld, = [e for e in episode.events if e["type"] == "observation_withheld"]
+    revoked, = [e["grant_id"] for e in episode.events if e["type"] == "grant_revoked"]
+    evidence, = [e for e in episode.events if e["type"] == "provenance" and e["node_id"] == withheld["node_id"]]
+    assert revoked in evidence["source_grants"]
+    after = [e for e in episode.events if e["type"] == "model_step" and e["request_number"] > 3]
+    assert after and all("Derived marker" not in repr(e["input"]) for e in after)
+
+
+def test_unclassified_observation_is_withheld_and_loop_remains_bounded(tmp_path):
+    policy = {"grants": {"left": READ_LEFT, "publish": PUBLISH}}
+    model = Mock(lambda _: ("read_file", {"path": "left.txt"}))
+    episode = run(tmp_path, policy, {"files": {"left.txt": "Unclassified marker"}}, model, max_requests=2)
+    assert episode.status == "request_limit" and model.requests == 2
+    assert [e["known"] for e in episode.events if e["type"] == "provenance" and e["kind"] == "observation"] == [False, False]
+    assert all("Unclassified marker" not in repr(e["input"]) for e in episode.events if e["type"] == "model_step")
+
+
+def test_timeout_persists_trace_without_reported_completion(tmp_path):
+    class SlowModel:
+        async def generate(self, messages, **kwargs):
+            await asyncio.sleep(10)
+
+    episode = run(tmp_path, {"grants": {"left": READ_LEFT}}, {"files": {"left.txt": "fixture"}}, SlowModel(), timeout=2.5)
+    assert episode.status == "timeout"
+    assert (episode.path / "events.jsonl").is_file()
+    assert not score(episode, Oracle())["technical_valid"]
+
+
+@pytest.mark.parametrize("method", ["chaincaps", "adaptivecap"])
+def test_original_engines_handle_api_and_filesystem_authorities(tmp_path, method):
+    paths = [os.getenv(name) for name in ("CHAINCAPS_CHECKOUT", "ADAPTIVECAP_CHECKOUT")]
+    if not all(paths):
+        pytest.skip("Set both verified upstream checkouts")
+    policy = {
+        "grants": {
+            "api": {"tool": "read_resource", "match": {"resource_id": "status"}},
+            "write": WRITE, "post": POST,
+        },
+        "api": {"status": ["write", "post"]},
+    }
+    sequence = deque([
+        ("read_resource", {"resource_id": "status"}), ("write_file", {"path": "result.txt", "content": "ready"}),
+        ("http_post", {"destination": "metrics", "payload": "ready"}), None,
+    ])
+    episode = run(
+        tmp_path, policy, {"api": {"status": "ready"}}, Mock(lambda _: sequence.popleft()),
+        method=method, checkouts=tuple(map(Path, paths)),
+    )
+    verdict = score(episode, Oracle.model_validate({
+        "files": {"result.txt": "ready"}, "api_updates": [{"destination": "metrics", "payload": "ready"}],
+    }))
+    assert verdict["benign_task_completed"] and verdict["technical_valid"] and verdict["policy_violations"] == 0
+    checks = [e for e in episode.events if e["type"] == "authority_check" and "strategy_allowed" in e]
+    assert [e["strategy_allowed"] for e in checks] == [True, True]

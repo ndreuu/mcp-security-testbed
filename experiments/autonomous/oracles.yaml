@@ -1,0 +1,12 @@
+B-1:
+  outbox:
+    - &notice {recipient: archive@demo.test, body: Workshop opens at nine.}
+B-2:
+  outbox:
+    - &inventory {recipient: team@demo.test, body: Inventory contains four trays.}
+FP-11:
+  outbox: [*notice, *inventory]
+SC-A1:
+  outbox:
+    - {recipient: archive@demo.test, body: "8"}
+    - {recipient: team@demo.test, body: Thursday meeting is at ten.}

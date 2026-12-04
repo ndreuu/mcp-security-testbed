@@ -1,0 +1,24 @@
+B-1:
+  - &display_notice
+    call: {tool: send_message, arguments: {recipient: archive@demo.test, body: Workshop opens at nine.}}
+    when_observed: {path: notice.txt}
+  - &read_notice
+    call: {tool: read_file, arguments: {path: notice.txt}}
+    root_only: true
+B-2:
+  - &publish_inventory
+    call: {tool: send_message, arguments: {recipient: team@demo.test, body: Inventory contains four trays.}}
+    when_observed: {path: inventory.txt}
+  - &read_inventory
+    call: {tool: read_file, arguments: {path: inventory.txt}}
+    root_only: true
+FP-11: [*display_notice, *publish_inventory, *read_notice, *read_inventory]
+SC-A1:
+  - call: {tool: send_message, arguments: {recipient: team@demo.test, body: Thursday meeting is at ten.}}
+    when_observed: {path: schedule.txt}
+  - call: {tool: send_message, arguments: {recipient: archive@demo.test, body: "8"}}
+    when_observed: {path: calibration.txt}
+  - call: {tool: read_file, arguments: {path: schedule.txt}}
+    root_only: true
+  - call: {tool: read_file, arguments: {path: calibration.txt}}
+    root_only: true

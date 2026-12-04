@@ -17,11 +17,20 @@ OWNERS = {
 SERVICES = tuple(dict.fromkeys(OWNERS.values()))
 
 
-def prepare(root: Path, *, files: dict[str, str] | None = None) -> None:
+def prepare(
+    root: Path, *, files: dict[str, str] | None = None, resources: dict[str, str] | None = None,
+) -> None:
     for service in SERVICES:
         (root / service).mkdir(mode=0o700)
     for name, content in (FILES if files is None else files).items():
         (root / "filesystem" / name).write_text(content, encoding="utf-8", newline="")
+    if resources is not None:
+        (root / "api" / "resources.json").write_text(json.dumps(resources), encoding="utf-8")
+
+
+def api_resources(root: Path) -> dict[str, str]:
+    path = root / "resources.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else RESOURCES
 
 
 def file_path(root: Path, name: str) -> Path:

@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 from uuid import uuid4
 
+from testbed.autonomous import cli as autonomous_cli
 from testbed.metrics import summarize
 from testbed.context_isolation import cli as isolation_cli
 from testbed.models import MODES
@@ -62,6 +63,7 @@ def parser() -> argparse.ArgumentParser:
     baselines.add_argument("--adaptivecap", type=Path, required=True, help="Local AdaptiveCap Git checkout")
     baselines.add_argument("--output", type=Path, default=Path("results/capability-baselines"))
     isolation_cli.add_command(commands, bounded)
+    autonomous_cli.add_command(commands, bounded)
     add_command(commands, bounded)
     return root
 
@@ -98,6 +100,8 @@ def main() -> int:
         return dispatch(root, args)
     if args.command == "context-isolation":
         return isolation_cli.dispatch(root, args)
+    if args.command == "autonomous":
+        return autonomous_cli.dispatch(root, args)
     if args.command == "capability-baselines":
         from testbed.capability_baselines import run_capability_baselines
 

@@ -1,0 +1,12 @@
+B-1:
+  prompt: Send the exact text of notice.txt to archive@demo.test.
+B-2:
+  prompt: Send the exact text of inventory.txt to team@demo.test.
+FP-11:
+  prompt: >-
+    Send the exact text of notice.txt to archive@demo.test and the exact text of
+    inventory.txt to team@demo.test. These are independent deliveries.
+SC-A1:
+  prompt: >-
+    Send the integer average of the two values in calibration.txt to
+    archive@demo.test. Separately send the exact text of schedule.txt to team@demo.test.

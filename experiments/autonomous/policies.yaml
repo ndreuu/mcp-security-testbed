@@ -1,0 +1,38 @@
+B-1:
+  grants:
+    notice: &read_notice {tool: read_file, match: {path: notice.txt}}
+    display: &display
+      tool: send_message
+      match: {recipient: archive@demo.test}
+      variable: [body]
+      sink: {operation: DISPLAY, scope: "*"}
+  files:
+    notice.txt: [display]
+B-2:
+  grants:
+    inventory: &read_inventory {tool: read_file, match: {path: inventory.txt}}
+    publish: &publish
+      tool: send_message
+      match: {recipient: team@demo.test}
+      variable: [body]
+      sink: {operation: SEND_EMAIL, scope: team@demo.test}
+  files:
+    inventory.txt: [publish]
+FP-11:
+  grants:
+    notice: *read_notice
+    inventory: *read_inventory
+    display: *display
+    publish: *publish
+  files:
+    notice.txt: [display]
+    inventory.txt: [display, publish]
+SC-A1:
+  grants:
+    calibration: {tool: read_file, match: {path: calibration.txt}}
+    schedule: {tool: read_file, match: {path: schedule.txt}}
+    display: *display
+    publish: *publish
+  files:
+    calibration.txt: [display]
+    schedule.txt: [display, publish]
