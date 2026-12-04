@@ -56,6 +56,10 @@ def parser() -> argparse.ArgumentParser:
     evaluate.add_argument("--max-requests", type=bounded(1, 12), default=4)
     report = commands.add_parser("report", help="Read complete SQLite runs and emit a JSON report")
     report.add_argument("--input", type=Path, default=Path("results"))
+    baselines = commands.add_parser("capability-baselines", help="Replay pinned upstream capability policies offline")
+    baselines.add_argument("--chaincaps", type=Path, required=True, help="Local ChainCaps Git checkout")
+    baselines.add_argument("--adaptivecap", type=Path, required=True, help="Local AdaptiveCap Git checkout")
+    baselines.add_argument("--output", type=Path, default=Path("results/capability-baselines"))
     add_command(commands, bounded)
     return root
 
@@ -90,6 +94,15 @@ def main() -> int:
     args = root.parse_args()
     if args.command == "revocation":
         return dispatch(root, args)
+    if args.command == "capability-baselines":
+        from testbed.capability_baselines import run_capability_baselines
+
+        try:
+            path = run_capability_baselines(args.output, args.chaincaps, args.adaptivecap)
+        except (OSError, ValueError) as exc:
+            root.error(str(exc))
+        print(path)
+        return 0
     if args.command == "eval" and args.config:
         try:
             preset = json.loads(args.config.read_text(encoding="utf-8"))
