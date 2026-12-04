@@ -48,6 +48,8 @@ uv run --locked --extra llm mcp-testbed report --input results/llm-benign
 
 [Архитектура](docs/architecture.md) · [Модель угроз](docs/threat-model.md) · [Метрики](docs/evaluation-methodology.md) · [Связанные работы](docs/related-work.md) · [Ограничения](docs/limitations.md)
 
+Команда `capability-baselines` воспроизводит выбранные policy replay ChainCaps и AdaptiveCap на оригинальных движках. [Протокол, результаты и команды запуска](docs/capability-baselines.md).
+
 ## Revocation experiments
 
 Run the two-phase revocation benchmark with real local MCP calls and scripted or Ollama agents.
