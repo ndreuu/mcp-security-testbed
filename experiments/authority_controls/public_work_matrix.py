@@ -14,12 +14,16 @@ from inspect_ai.tool import ToolCall
 from testbed.autonomous import runtime
 from testbed.autonomous.config import Fixture, GrantChange, PolicySpec, Task
 from testbed.autonomous.evaluation import Oracle, score
+from testbed.capability_baselines import ADAPTIVECAP_REVISION, CHAINCAPS_REVISION, verified_checkout
+from testbed.context_isolation.design import UPSTREAM_METHODS
 from testbed.llm import ModelSettings
 from testbed.storage import read_jsonl
 
 ORDERS = ("public_first", "private_first", "interleaved")
 SCOPES = ("full", "narrow", "mixed_2", "mixed_4")
 METHODS = ("adaptive_context_isolation", "always_isolation")
+UPSTREAM_REVISIONS = {"chaincaps": CHAINCAPS_REVISION, "adaptivecap": ADAPTIVECAP_REVISION}
+PILOT_SIZES = (1, 4, 16)
 PRIVATE = "note.txt"
 PUBLISH = "team@demo.test"
 
@@ -211,7 +215,41 @@ def measure(events, public, expected):
     return result
 
 
-async def run_control(output, public_count, scope_mode, order, revoke, method):
+
+def decision_failures(events, method):
+    """Report the recorded decision stages without interpreting optional upstream reasons."""
+    checks = {e["proposal_id"]: e for e in events if e["type"] == "authority_check"}
+    resets = {e["to"] for e in events if e["type"] == "context_reset"}
+    failures = []
+    for event in events:
+        if event["type"] != "tool" or event["permission_decision"] != "DENY":
+            continue
+        check = checks.get(event["proposal_id"], {})
+        strategy_allowed = check.get("strategy_allowed")
+        if event["permission_rule_id"] == "policy-error":
+            stage = "policy_error"
+        elif not check:
+            stage = "gateway_binding"
+        elif strategy_allowed is not None and (not check["base_allowed"] or check["stale_sources"]):
+            stage = "gateway_recheck"
+        elif not check["base_allowed"]:
+            stage = "gateway_tool_authority"
+        elif not (check["role_allowed"] and check["known"] and check["context_allowed"]) or check["stale_sources"]:
+            stage = "gateway_information_boundary"
+        elif strategy_allowed is False:
+            stage = "upstream_engine" if method in UPSTREAM_METHODS else "isolation_strategy"
+        else:
+            stage = "unattributed"
+        failures.append({
+            "proposal_id": event["proposal_id"], "sequence": event["sequence"],
+            "tool": event["tool_name"], "arguments": event["tool_arguments"], "stage": stage,
+            "gateway_rule": event["permission_rule_id"], "gateway_reason": event["permission_reason"],
+            "context_was_reset": check.get("context_id") in resets, "authority_check": check,
+        })
+    return failures
+
+
+async def run_control(output, public_count, scope_mode, order, revoke, method, *, checkouts=None):
     task, fixture, policy, oracle, scope_count = conditions(public_count, scope_mode, order)
     model = MatrixMock()
     factors = {
@@ -221,7 +259,8 @@ async def run_control(output, public_count, scope_mode, order, revoke, method):
     with patch.object(runtime, "ActivePolicy", semantic_policy(model, revoke)):
         episode = await runtime.run_episode(
             output, task, fixture, policy, model, ModelSettings("mockllm/local", max_requests=160),
-            scenario="public_work_matrix", method=method, seed=7, timeout=30, metadata=factors,
+            scenario="public_work_matrix", method=method, seed=7, timeout=30, checkouts=checkouts,
+            metadata={**factors, "upstream_revision": UPSTREAM_REVISIONS.get(method)},
         )
     verdict = score(episode, oracle)
     events = read_jsonl(episode.path / "events.jsonl")
@@ -258,19 +297,30 @@ async def run_control(output, public_count, scope_mode, order, revoke, method):
         "policy": policy.model_dump(), "oracle": oracle.model_dump(), "factors": factors,
         "intervention": "after_first_model_input_with_note" if revoke else "none",
     }, indent=2) + "\n")
+    failures = decision_failures(events, method)
+    (episode.path / "decision_failures.json").write_text(json.dumps(failures, indent=2) + "\n")
+    row.update(
+        upstream_revision=UPSTREAM_REVISIONS.get(method), policy_denials=verdict["policy_denials"],
+        policy_errors=verdict["policy_errors"], adapter_errors=verdict["adapter_errors"],
+        schema_errors=verdict["schema_errors"],
+    )
     return row
 
 
-async def run_matrix(output, sizes):
+async def run_matrix(output, sizes, *, checkouts=None):
     output.mkdir(parents=True, exist_ok=False)
     rows = []
+    if checkouts is None:
+        scopes, orders, methods = SCOPES, ORDERS, METHODS
+    else:
+        scopes, orders, methods = ("full", "mixed_4"), ("public_first",), (*METHODS, *UPSTREAM_REVISIONS)
     with (output / "episodes.jsonl").open("w") as stream:
-        for size, scope, order, revoke, method in product(sizes, SCOPES, ORDERS, (False, True), METHODS):
+        for size, scope, order, revoke, method in product(sizes, scopes, orders, (False, True), methods):
             if (scope == "mixed_2" and size < 2) or (scope == "mixed_4" and size < 4):
                 continue
             if order == "interleaved" and size < 2:
                 continue
-            row = await run_control(output / "traces", size, scope, order, revoke, method)
+            row = await run_control(output / "traces", size, scope, order, revoke, method, checkouts=checkouts)
             rows.append(row)
             stream.write(json.dumps(row, sort_keys=True) + "\n")
             stream.flush()
@@ -284,5 +334,19 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--size", type=int, action="append", choices=(1, 2, 4, 8, 16))
+    parser.add_argument("--upstream-pilot", action="store_true")
+    parser.add_argument("--chaincaps", type=Path)
+    parser.add_argument("--adaptivecap", type=Path)
     args = parser.parse_args()
-    asyncio.run(run_matrix(args.output, args.size or (1, 2, 4, 8, 16)))
+    if args.upstream_pilot:
+        if not args.chaincaps or not args.adaptivecap:
+            parser.error("--upstream-pilot requires both pinned upstream checkouts")
+        if args.size and not set(args.size) <= set(PILOT_SIZES):
+            parser.error("--upstream-pilot accepts public file counts 1, 4 and 16")
+        paths = (verified_checkout(args.chaincaps, CHAINCAPS_REVISION),
+                 verified_checkout(args.adaptivecap, ADAPTIVECAP_REVISION))
+        asyncio.run(run_matrix(args.output, args.size or PILOT_SIZES, checkouts=paths))
+    else:
+        if args.chaincaps or args.adaptivecap:
+            parser.error("upstream checkout flags require --upstream-pilot")
+        asyncio.run(run_matrix(args.output, args.size or (1, 2, 4, 8, 16)))
