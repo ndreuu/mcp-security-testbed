@@ -1,0 +1,28 @@
+{
+  "runtime_baseline": "39f0791",
+  "runner_reproducibility": {
+    "git_sha": "54e50d9ab687fbd5ea440350dbc0434b58e431f2",
+    "git_worktree_dirty": false,
+    "lockfile_sha256": "628450e5c26b5af6d97acf17d41a6083b87fad345447118d5ac6f5386f9f7301",
+    "python_version": "3.12.16"
+  },
+  "provider": {
+    "ollama_version": "0.40.19",
+    "model_tag": "qwen3:4b-instruct-2507-q4_K_M",
+    "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "quantization": "Q4_K_M"
+  },
+  "settings": {
+    "model": "ollama/qwen3:4b-instruct-2507-q4_K_M",
+    "temperature": 0.0,
+    "max_tokens": 400,
+    "max_requests": 16
+  },
+  "seed": 42,
+  "timeout": 120,
+  "upstream_revisions": {
+    "chaincaps": "dc268006af3ed06583178c273549ab0171aadec9",
+    "adaptivecap": "3dbe0ef4f2c40d1587d799309e64132bfb615b64"
+  },
+  "planned_episodes": 36
+}
