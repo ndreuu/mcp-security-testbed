@@ -90,15 +90,16 @@ class Gateway:
         self.sessions = sessions
         self.events = events
 
+    async def evaluate_policy(self, request: Request, *, proposal_id: str | None = None) -> Decision:
+        return self.policy.authorize(self.subject, request.tool, dict(request.arguments), self.context)
+
     async def call(
         self, request: Request, *, tool_call_id: str | None = None, proposal_id: str | None = None,
     ) -> dict:
         request = request.validated()
         start = perf_counter_ns()
         try:
-            decision = self.policy.authorize(
-                self.subject, request.tool, dict(request.arguments), self.context,
-            )
+            decision = await self.evaluate_policy(request, proposal_id=proposal_id)
             if not isinstance(decision, Decision) or (
                 type(decision.allowed) is not bool or decision.task_id != self.context.scenario_id
             ):

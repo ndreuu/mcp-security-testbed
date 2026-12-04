@@ -139,13 +139,16 @@ class CapabilityPolicy:
             raise KeyError(grant_id)
         self.revoked_at.setdefault(grant_id, (datetime.now(timezone.utc), monotonic_ns()))
 
-    def authorize(self, subject, action, resource, context) -> Decision:
+    def active_grants(self, subject: Subject, context: Context) -> list[Grant]:
         now = monotonic_ns()
-        active = [
+        return [
             g for g in self.grants
             if g.subject == subject and g.context == context and g.expires_ns > now
             and g.id not in self.revoked_at
         ]
+
+    def authorize(self, subject, action, resource, context) -> Decision:
+        active = self.active_grants(subject, context)
         match = next((g for g in active if g.scope.matches(action, resource)), None)
         return Decision(
             bool(match), match.scope.id if match else "default-deny",

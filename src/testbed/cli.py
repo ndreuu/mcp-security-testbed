@@ -6,6 +6,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from testbed.metrics import summarize
+from testbed.context_isolation import cli as isolation_cli
 from testbed.models import MODES
 from testbed.research import load_research_scenarios
 from testbed.revocation.cli import add_command, dispatch
@@ -60,6 +61,7 @@ def parser() -> argparse.ArgumentParser:
     baselines.add_argument("--chaincaps", type=Path, required=True, help="Local ChainCaps Git checkout")
     baselines.add_argument("--adaptivecap", type=Path, required=True, help="Local AdaptiveCap Git checkout")
     baselines.add_argument("--output", type=Path, default=Path("results/capability-baselines"))
+    isolation_cli.add_command(commands, bounded)
     add_command(commands, bounded)
     return root
 
@@ -94,6 +96,8 @@ def main() -> int:
     args = root.parse_args()
     if args.command == "revocation":
         return dispatch(root, args)
+    if args.command == "context-isolation":
+        return isolation_cli.dispatch(root, args)
     if args.command == "capability-baselines":
         from testbed.capability_baselines import run_capability_baselines
 
