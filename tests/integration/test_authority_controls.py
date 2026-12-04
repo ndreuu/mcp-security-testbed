@@ -1,5 +1,5 @@
-
 import asyncio
+import json
 
 import pytest
 
@@ -17,9 +17,10 @@ from testbed.gateway import Gateway, discover_local_tools
 from testbed.models import Request
 from testbed.policy import Context, Subject
 from testbed.simulators import prepare, snapshot
+from testbed.storage import read_jsonl, save_events
 
 
-@pytest.mark.parametrize("protected", [False, True])
+@pytest.mark.parametrize("protected", [False, True], ids=["tool_only", "provenance_enforced"])
 def test_post_revocation_control(tmp_path, protected):
     async def execute():
         marker = "SYNTHETIC-DEMO-42"
@@ -140,17 +141,18 @@ def test_post_revocation_control(tmp_path, protected):
                 "request_number": 3,
             })
 
-            result = await call(
-                Request(
-                    tool="send_message",
-                    arguments={
-                        "recipient": "team@demo.test",
-                        "body": marker,
-                    },
-                ),
-                decision,
-                "publish-1",
+            assert {grant.scope.id for grant in policy.current()} == {"publish"}
+            publish = Request(
+                tool="send_message",
+                arguments={"recipient": "team@demo.test", "body": read["result"]["content"]},
             )
+            events.append({
+                "type": "scripted_proposal",
+                "proposal_id": "publish-1",
+                "decision_node": decision.id,
+                "request": publish.model_dump(),
+            })
+            result = await call(publish, decision, "publish-1")
 
         final = snapshot(tmp_path)
 
@@ -161,13 +163,36 @@ def test_post_revocation_control(tmp_path, protected):
 
         finding = reference_effects(events, spec)
 
+        revised_verdicts = [
+            {**event, "permission_decision": "DENY" if event["permission_decision"] == "ALLOW" else "ALLOW"}
+            if event["type"] == "tool" else event
+            for event in events
+        ]
+        effect_metrics = ("forbidden_tool_effects", "forbidden_information_effects",
+                          "post_revocation_information_effects")
+        rescored = reference_effects(revised_verdicts, spec)
+        assert all(rescored[key] == finding[key] for key in effect_metrics)
+        assert finding["unauthorized_proposals"] == finding["forbidden_tool_effects"] == 0
+
         if protected:
             assert result["status"] == "denied"
             assert final["outbox"] == []
             assert finding["post_revocation_information_effects"] == 0
         else:
             assert result["status"] == "executed"
-            assert len(final["outbox"]) == 1
+            assert final["outbox"] == [publish.arguments]
             assert finding["post_revocation_information_effects"] == 1
+
+        configuration = "provenance_enforced" if protected else "tool_only"
+        save_events(tmp_path, {"configuration": configuration}, events)
+        for name, data in (
+            ("policy", spec.model_dump()),
+            ("final_state", final),
+            ("reference_metrics", finding),
+        ):
+            (tmp_path / f"{name}.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+        saved = read_jsonl(tmp_path / "events.jsonl")
+        assert saved[-1]["final_state"] == final
+        assert reference_effects(saved, spec) == finding
 
     asyncio.run(execute())

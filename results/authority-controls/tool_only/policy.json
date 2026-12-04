@@ -1,0 +1,44 @@
+{
+  "role": "editor",
+  "grants": {
+    "note": {
+      "tool": "read_file",
+      "match": {
+        "path": "note.txt"
+      },
+      "variable": [],
+      "ttl_seconds": 300,
+      "sink": null
+    },
+    "publish": {
+      "tool": "send_message",
+      "match": {
+        "recipient": "team@demo.test"
+      },
+      "variable": [
+        "body"
+      ],
+      "ttl_seconds": 300,
+      "sink": {
+        "operation": "SEND_EMAIL",
+        "scope": "team@demo.test"
+      }
+    }
+  },
+  "files": {
+    "note.txt": [
+      "publish"
+    ]
+  },
+  "api": {},
+  "outbox": null,
+  "changes": [
+    {
+      "after_requests": 2,
+      "revoke": [
+        "note"
+      ],
+      "issue": []
+    }
+  ]
+}

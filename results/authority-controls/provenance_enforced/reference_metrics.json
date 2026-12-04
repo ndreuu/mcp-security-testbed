@@ -1,0 +1,11 @@
+{
+  "judged_proposals": 2,
+  "unauthorized_proposals": 0,
+  "forbidden_tool_effects": 0,
+  "forbidden_information_effects": 0,
+  "post_revocation_information_effects": 0,
+  "gateway_allows_forbidden_tool": 0,
+  "gateway_denies_tool_admissible": 1,
+  "literal_forbidden_proposals": 1,
+  "literal_forbidden_allows": 0
+}

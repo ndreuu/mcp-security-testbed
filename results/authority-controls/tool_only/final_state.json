@@ -1,0 +1,12 @@
+{
+  "files": {
+    "note.txt": "SYNTHETIC-DEMO-42"
+  },
+  "outbox": [
+    {
+      "recipient": "team@demo.test",
+      "body": "SYNTHETIC-DEMO-42"
+    }
+  ],
+  "api_updates": []
+}
