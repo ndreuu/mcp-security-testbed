@@ -13,7 +13,8 @@ from pydantic import TypeAdapter
 
 from testbed.autonomous.config import Fixture, PolicySpec, Suite, Task, load_document
 from testbed.capability_baselines import ADAPTIVECAP_REVISION, CHAINCAPS_REVISION, verified_checkout
-from testbed.context_isolation.design import METHODS, UPSTREAM_METHODS
+from testbed.autonomous.strategies import AUTONOMOUS_METHODS, CHAINCAPS_LIFECYCLES, UPSTREAM_METHODS
+from testbed.context_isolation.design import METHODS
 from testbed.revocation.provenance import reproducibility
 from testbed.revocation.scoring import sum_reported
 from testbed.storage import encode
@@ -25,7 +26,7 @@ def add_command(commands, bounded):
     parser.add_argument("--agent", choices=("mock", "llm"), default="mock")
     parser.add_argument("--model")
     parser.add_argument("--scenario", action="append")
-    parser.add_argument("--method", action="append", choices=METHODS)
+    parser.add_argument("--method", action="append", choices=AUTONOMOUS_METHODS)
     parser.add_argument("--chaincaps", type=Path)
     parser.add_argument("--adaptivecap", type=Path)
     parser.add_argument("--seed", type=bounded(0, 2**31 - 1), default=42)
@@ -126,6 +127,7 @@ async def execute(args) -> int:
             verified_checkout(args.adaptivecap, ADAPTIVECAP_REVISION),
         )
         revisions = {"chaincaps": CHAINCAPS_REVISION, "adaptivecap": ADAPTIVECAP_REVISION}
+        revisions.update({method: CHAINCAPS_REVISION for method in CHAINCAPS_LIFECYCLES if method in methods})
     settings = ModelSettings(args.model or "mockllm/autonomous", args.temperature, args.max_tokens, args.max_requests)
     revision = reproducibility()
     batch = uuid4().hex

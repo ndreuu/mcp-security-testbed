@@ -284,7 +284,9 @@ class Session:
             self.receipt(context, decision, call, {"status": "read_submitted"})
             return None
 
-        await self.gateway.strategy.observe(observed)
+        # Only pass origins of an observation whose entire lineage is currently permitted.
+        origins = tuple(self.graph.nodes[node] for node in sorted(observed.origins - {observed.id}))
+        await self.gateway.strategy.observe(observed, origins)
         if not self.graph.permits(observed, frozenset(), self.gateway.active.ids()):
             self.events.append({"type": "observation_withheld", "node_id": observed.id, "context_id": context.id})
             self.receipt(context, decision, call, {"status": "read_submitted"})
@@ -447,6 +449,12 @@ class Session:
                 self.events.append({
                     "type": "context_reset", "from": context.id, "to": fresh.id, "node_id": reset.id,
                 })
+                if await self.gateway.strategy.reset_context():
+                    # Restarted workers register later admitted observations via observe().
+                    self.events.append({
+                        "type": "upstream_session_reset", "from": context.id, "to": fresh.id,
+                        "node_id": reset.id, "retained_observations": 0,
+                    })
                 context = fresh
             self.events.append({
                 "type": "context_selected", "context_id": context.id, "request_number": index,
