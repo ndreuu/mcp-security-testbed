@@ -112,3 +112,5 @@ uv run --locked --extra llm mcp-testbed autonomous \
 Результаты сохраняются в `<output>/<batch_id>/report.json`, а JSONL, SQLite и состояния MCP — в каталогах отдельных прогонов. Короткая mock-серия выполнена на чистом коде `40a943d`, batch `fa3f6e0cf5f845ecaca3852ad2415a2c`. Полный `pytest` с обоими upstream checkout прошёл, 155 тестов. [Перенесённые пользовательские задачи](../experiments/autonomous/tasks.yaml) · [Политики](../experiments/autonomous/policies.yaml) · [Oracle](../experiments/autonomous/oracles.yaml)
 
 Первую и повторную живые серии можно разобрать по сохранённым отчётам и исходным трассам. Повтор использует ту же команду с отдельным каталогом `--output results/autonomous-ollama-v2`. [Первая серия](../results/autonomous-ollama/fe674546abd64e9d95357e1a5595c9d9/report.json) · [Сравнение и трассы повторной серии](../results/autonomous-ollama-v2/2b9572c034794cbb84d3d1ee1cc5f98d/analysis.md)
+
+Следующая серия добавляет абляцию оркестрации и проверку прогресса без изменений исторической конфигурации по умолчанию. [Гипотезы и воспроизведение](autonomous-followup.md)
