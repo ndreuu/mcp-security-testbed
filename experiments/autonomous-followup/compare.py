@@ -88,7 +88,7 @@ def render(report):
             "Пары внутри одного seed описывают сетку условий.", "",
             table(prefix + ["Фактор", "Пар", "Строгий успех", "LLM", "MCP", "Изоляции"], contrasts), "",
         ])
-    return "\n".join(lines)
+    return "\n".join(lines).rstrip()
 
 
 if __name__ == "__main__":
