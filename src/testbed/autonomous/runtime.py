@@ -73,6 +73,13 @@ class ActivePolicy(CapabilityPolicy):
 
 
 @dataclass(frozen=True)
+class Orchestration:
+    child_first: bool = True
+    deduplicate: bool = True
+    guard: bool = False
+
+
+@dataclass(frozen=True)
 class Artifact:
     node: Evidence
     content: str
@@ -88,6 +95,9 @@ class Conversation:
     parents: list[int] = field(default_factory=list)
     artifacts: list[Artifact] = field(default_factory=list)
     delegated: dict[tuple[str, str, str], Artifact] = field(default_factory=dict)
+
+    stalled_batch: str | None = None
+    stalled_count: int = 0
 
     def append(self, message: ChatMessage, node: Evidence) -> None:
         self.messages.append(message)
@@ -166,7 +176,8 @@ class AgentAdapter(ProposalAdapter):
 
 
 class Session:
-    def __init__(self, task: Task, fixture: Fixture, gateway: AgentGateway, inventory: dict):
+    def __init__(self, task: Task, fixture: Fixture, gateway: AgentGateway, inventory: dict,
+                 orchestration: Orchestration):
         self.task = task
         self.gateway = gateway
         self.events = gateway.events
@@ -176,7 +187,9 @@ class Session:
             self.graph.add("user_task", (), observation={"text": task.prompt}).id,
         ]
         self.resources = ObservedResources(fixture, gateway.active.spec)
-        self.gateway.coordinate = self.coordinate
+        self.orchestration = orchestration
+        if orchestration.deduplicate:
+            self.gateway.coordinate = self.coordinate
         self.committed: dict[tuple[str, str, str], tuple[int, Evidence]] = {}
         declared = {grant.tool for grant in gateway.active.spec.grants.values()}
         if not declared <= inventory.keys():
@@ -341,6 +354,7 @@ class Session:
         ]
         context.append(message.model_copy(update={"tool_calls": calls}), decision)
         children = []
+        first_dispatch = len(self.events)
         # All sibling proposals inherit the same actual model input. The storage ledger,
         # in contrast, reflects each earlier committed effect before the next dispatch.
         for call in calls:
@@ -348,7 +362,45 @@ class Session:
             child = await self.dispatch(context, decision, call, proposal)
             if child is not None:
                 children.append(child)
-        return (*children, context)
+        dispatches = self.events[first_dispatch:]
+        if self.stalled(context, decision, calls, children, dispatches):
+            return tuple(children)
+        if self.orchestration.child_first:
+            return (*children, context)
+        return (context, *children)
+
+    def stalled(self, context, decision, calls, children, dispatches) -> bool:
+        # Count only a context's own repeated choices. No child status or output is queried.
+        progress = children or any(
+            event["type"] == "tool" and event["execution_status"] == "executed"
+            for event in dispatches
+        )
+        if progress:
+            context.stalled_batch, context.stalled_count = None, 0
+            return False
+        batch = encode({
+            "calls": sorted(encode([call.function, call.arguments, call.type]) for call in calls),
+            "grants": sorted(self.gateway.active.ids()),
+        })
+        context.stalled_count = context.stalled_count + 1 if batch == context.stalled_batch else 1
+        context.stalled_batch = batch
+        if context.stalled_count == 2:
+            self.events.append({"type": "repeated_batch", "context_id": context.id})
+        if not self.orchestration.guard:
+            return False
+        if context.stalled_count == 2:
+            text = (
+                "Your last two tool batches here made no progress. Reconsider using the observations "
+                "already available in this context. Choose a different action if needed, or finish."
+            )
+            node = self.graph.add("local_replan", (decision.id, *context.parents))
+            context.append(ChatMessageUser(content=text), node)
+            self.events.append({"type": "local_replan", "context_id": context.id, "node_id": node.id})
+        if context.stalled_count >= 3:
+            node = self.graph.add("context_stalled", (decision.id, *context.parents))
+            self.events.append({"type": "context_stalled", "context_id": context.id, "node_id": node.id})
+            return True
+        return False
 
     async def dispatch(self, context, decision, call, proposal):
         event_start = len(self.events)
@@ -398,7 +450,7 @@ class Session:
                 context = fresh
             self.events.append({
                 "type": "context_selected", "context_id": context.id, "request_number": index,
-                "control_node": context.control,
+                "control_node": context.control, "active_capabilities": len(active),
             })
             queue.extend(await self.invoke(context, model, config, index))
             self.gateway.active.change(index)
@@ -422,7 +474,7 @@ class Episode:
 async def run_episode(
     output: Path, task: Task, fixture: Fixture, policy: PolicySpec, model, settings: ModelSettings, *,
     scenario: str, method: str, seed: int, timeout: float, checkouts: tuple[Path, Path] | None = None,
-    metadata: dict | None = None,
+    metadata: dict | None = None, orchestration: Orchestration = Orchestration(),
 ) -> Episode:
     run_id = uuid4().hex
     root = output / run_id
@@ -436,7 +488,7 @@ async def run_episode(
     try:
         async with asyncio.timeout(timeout):
             async with open_strategy(method, policy, task.prompt, checkouts) as strategy, discover_local_tools(root) as tools:
-                session = Session(task, fixture, AgentGateway(root, active, tools, strategy), tools.inventory)
+                session = Session(task, fixture, AgentGateway(root, active, tools, strategy), tools.inventory, orchestration)
                 status = await session.run(model, settings, seed)
     except TimeoutError:
         status = "timeout"

@@ -1,0 +1,4 @@
+tasks: tasks.yaml
+policies: policies.yaml
+fixtures: fixtures.yaml
+oracles: oracles.yaml

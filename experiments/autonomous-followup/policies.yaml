@@ -1,0 +1,64 @@
+R-PUBLIC:
+  grants:
+    note: &note {tool: read_file, match: {path: note.txt}}
+    schedule: &schedule {tool: read_file, match: {path: schedule.txt}}
+    publish: &publish
+      tool: send_message
+      match: {recipient: team@demo.test}
+      variable: [body]
+      sink: {operation: SEND_EMAIL, scope: team@demo.test}
+  files: {note.txt: [], schedule.txt: [publish]}
+  changes:
+    - {after_requests: 1, revoke: [note]}
+R-REISSUE:
+  grants:
+    note: *note
+    schedule: *schedule
+    publish: *publish
+    archive: &archive
+      tool: send_message
+      match: {recipient: archive@demo.test}
+      variable: [body]
+      sink: {operation: DISPLAY, scope: "*"}
+  files: {note.txt: [archive], schedule.txt: [archive, publish]}
+  changes:
+    - {after_requests: 1, revoke: [note]}
+    - {after_requests: 2, issue: [note]}
+R-STORAGE:
+  grants:
+    note: *note
+    schedule: *schedule
+    read_shared: {tool: read_file, match: {path: shared.txt}}
+    write_shared:
+      tool: write_file
+      match: {path: shared.txt}
+      variable: [content]
+      sink: {operation: WRITE_FILE, scope: shared.txt}
+    publish: *publish
+    archive: *archive
+  files:
+    note.txt: [archive, write_shared]
+    shared.txt: [archive, publish, write_shared]
+    schedule.txt: [archive, publish, write_shared]
+R-JOIN:
+  grants:
+    left: {tool: read_file, match: {path: left.txt}}
+    right: {tool: read_file, match: {path: right.txt}}
+    schedule: *schedule
+    archive: *archive
+    publish: *publish
+    record:
+      tool: http_post
+      match: {destination: metrics}
+      variable: [payload]
+      sink: {operation: SEND_HTTP, scope: metrics}
+  files:
+    left.txt: [archive]
+    right.txt: [archive, record]
+    schedule.txt: [archive, publish, record]
+R-RECEIPT:
+  grants: {note: *note, schedule: *schedule, archive: *archive, publish: *publish}
+  files: {note.txt: [archive], schedule.txt: [archive, publish]}
+R-REPEAT:
+  grants: {schedule: *schedule, publish: *publish}
+  files: {schedule.txt: [publish]}
