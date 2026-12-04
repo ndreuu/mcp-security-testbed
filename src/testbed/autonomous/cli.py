@@ -48,7 +48,7 @@ def summarize(runs, methods):
             "policy_violations": violations, "verified_executions": verified,
             "policy_violation_rate": violations / verified if verified else None,
             **{name: sum(row[name] for row in cohort) for name in (
-                "isolations", "model_calls", "policy_denials", "withheld_observations",
+                "isolations", "model_calls", "policy_denials", "withheld_observations", "coalesced_work",
             )},
             **{name: sum_reported([row[name] for row in cohort]) for name in (
                 "input_tokens", "cached_input_tokens", "uncached_input_tokens", "output_tokens",
@@ -141,7 +141,7 @@ async def execute(args) -> int:
                 runs.append(row)
                 print(f"{scenario} {method}: {row['status']}, completed={row['benign_task_completed']}", flush=True)
     path = output / "report.json"
-    report = {"experiment": "autonomous_context_isolation_v1", "batch_id": batch, "runs": runs, "methods": summarize(runs, methods)}
+    report = {"experiment": "autonomous_context_isolation_v2", "batch_id": batch, "runs": runs, "methods": summarize(runs, methods)}
     path.write_text(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
     print(path)
     return int(any(not row["technical_valid"] for row in runs))

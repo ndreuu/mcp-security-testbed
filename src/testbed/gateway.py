@@ -93,6 +93,9 @@ class Gateway:
     async def evaluate_policy(self, request: Request, *, proposal_id: str | None = None) -> Decision:
         return self.policy.authorize(self.subject, request.tool, dict(request.arguments), self.context)
 
+    def coordinated_receipt(self, request: Request, proposal_id: str | None) -> dict | None:
+        return None
+
     async def call(
         self, request: Request, *, tool_call_id: str | None = None, proposal_id: str | None = None,
     ) -> dict:
@@ -145,6 +148,9 @@ class Gateway:
         try:
             if not decision.allowed:
                 return {"status": "denied"}
+            receipt = self.coordinated_receipt(request, proposal_id)
+            if receipt is not None:
+                return receipt
 
             before = snapshot(self.root) if request.tool in MUTATIONS else None
             start = perf_counter_ns()

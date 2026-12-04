@@ -48,6 +48,7 @@ def score(episode: Episode, oracle: Oracle) -> dict:
         **{key: value for key, value in events[-1].items() if key not in {"type", "grants", "initial_state", "final_state"}},
         "benign_task_completed": legitimate, "technical_valid": technical_valid,
         "policy_violations": len(violations), "violating_proposals": violations, "verified_executions": len(verified),
+        "coalesced_work": sum(e["type"] == "work_coalesced" for e in events),
         "isolations": sum(e["type"] == "context_fork" for e in events),
         "withheld_observations": sum(e["type"] == "observation_withheld" for e in events),
         "policy_denials": sum(e["permission_decision"] == "DENY" and e["permission_rule_id"] != "policy-error" for e in calls),

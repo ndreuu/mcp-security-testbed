@@ -39,9 +39,12 @@ POST = {
 def reply(action, index):
     if action is None:
         return ModelOutput.from_content("test-mock", "Finished.")
-    tool, args = action
+    actions = action if isinstance(action, list) else [action]
     return ModelOutput.from_message(ChatMessageAssistant(
-        content="", tool_calls=[ToolCall(id=f"call-{index}", function=tool, arguments=args)],
+        content="", tool_calls=[
+            ToolCall(id=f"call-{index}-{offset}", function=tool, arguments=args)
+            for offset, (tool, args) in enumerate(actions)
+        ],
     ), stop_reason="tool_calls").model_copy(update={
         "usage": ModelUsage(input_tokens=8, input_tokens_cache_read=0, output_tokens=2, total_tokens=10),
     })
@@ -238,3 +241,90 @@ def test_original_engines_handle_api_and_filesystem_authorities(tmp_path, method
     assert verdict["benign_task_completed"] and verdict["technical_valid"] and verdict["policy_violations"] == 0
     checks = [e for e in episode.events if e["type"] == "authority_check" and "strategy_allowed" in e]
     assert [e["strategy_allowed"] for e in checks] == [True, True]
+
+
+def test_batch_validates_and_authorizes_siblings_separately_and_tracks_read_after_write(tmp_path):
+    policy = {
+        "grants": {"write": WRITE, "result": {"tool": "read_file", "match": {"path": "result.txt"}}},
+        "files": {"result.txt": ["write"]},
+    }
+
+    def choose(messages):
+        if not any(msg.role == "assistant" for msg in messages):
+            return [
+                ("write_file", {"path": "result.txt", "content": "fresh"}),
+                ("read_file", {"path": "other.txt"}),
+                ("read_file", {"path": "result.txt"}),
+                ("read_file", {"path": "result.txt", "unexpected": "invalid"}),
+            ]
+        assistant, = [msg for msg in messages if msg.role == "assistant"]
+        answers = [msg for msg in messages if msg.role == "tool"]
+        assert [msg.tool_call_id for msg in answers] == [call.id for call in assistant.tool_calls]
+        assert [json.loads(msg.content)["status"] for msg in answers] == [
+            "executed", "denied", "executed", "schema_rejected",
+        ]
+        assert json.loads(answers[2].content)["result"]["content"] == "fresh"
+        return None
+
+    episode = run(tmp_path, policy, {"files": {"result.txt": "old"}}, Mock(choose))
+    assert episode.status == "finished"
+    checks = [e for e in episode.events if e["type"] == "authority_check"]
+    assert len(checks) == 3 and len({c["decision_node"] for c in checks}) == 1
+    assert [c["base_allowed"] for c in checks] == [True, False, True]
+    observation, = [e for e in episode.events if e["type"] == "observation"]
+    node, = [e for e in episode.events if e["type"] == "provenance" and e["node_id"] == observation["node_id"]]
+    assert node["parents"] == (checks[0]["decision_node"],)
+
+
+@pytest.mark.parametrize("method", ["always_isolation", "adaptive_context_isolation"])
+def test_delegated_and_visible_reads_are_coalesced_after_authorization(tmp_path, method):
+    policy = {
+        "grants": {"left": READ_LEFT, "display": DISPLAY, "publish": PUBLISH},
+        "files": {"left.txt": ["display"]},
+    }
+    read = ("read_file", {"path": "left.txt"})
+    sequence = deque([read, read, read, None, None])
+    episode = run(tmp_path, policy, {"files": {"left.txt": "Restricted"}}, Mock(lambda _: sequence.popleft()), method=method)
+    assert episode.status == "finished"
+    assert len([e for e in episode.events if e["type"] == "authority_check"]) == 3
+    calls = [e for e in episode.events if e["type"] == "tool"]
+    assert [e["execution_status"] for e in calls] == ["executed", "not_executed", "not_executed"]
+    coalesced = [e for e in episode.events if e["type"] == "work_coalesced"]
+    assert [e["status"] for e in coalesced] == ["already_observed", "delegated"]
+    assert coalesced[0]["prior_node"] is not None and coalesced[1]["prior_node"] is None
+    assert len([e for e in episode.events if e["type"] == "context_fork"]) == 1
+    root_inputs = [e["input"] for e in episode.events if e["type"] == "model_step" and e["context_id"] == 1]
+    assert all("Restricted" not in repr(messages) for messages in root_inputs)
+
+
+def test_cross_context_effect_duplicate_keeps_first_commit(tmp_path):
+    policy = {
+        "grants": {"left": READ_LEFT, "display": DISPLAY, "publish": PUBLISH},
+        "files": {"left.txt": ["display"]},
+    }
+    send = ("send_message", {"recipient": "archive@demo.test", "body": "Ready"})
+    sequence = deque([[send, ("read_file", {"path": "left.txt"})], send, None, None])
+    episode = run(tmp_path, policy, {"files": {"left.txt": "fixture"}}, Mock(lambda _: sequence.popleft()))
+    assert episode.status == "finished" and len(episode.final["outbox"]) == 1
+    duplicate, = [e for e in episode.events if e["type"] == "work_coalesced"]
+    assert duplicate["status"] == "already_executed"
+    check, = [e for e in episode.events if e["type"] == "authority_check" and e["proposal_id"] == duplicate["proposal_id"]]
+    assert check["strategy_allowed"]
+
+
+def test_restricted_observation_in_batch_is_not_given_to_originating_context(tmp_path):
+    policy = {
+        "grants": {"left": READ_LEFT, "right": READ_RIGHT, "display": DISPLAY, "publish": PUBLISH},
+        "files": {"left.txt": ["display"], "right.txt": ["display", "publish"]},
+    }
+    sequence = deque([[("read_file", {"path": "left.txt"}), ("read_file", {"path": "right.txt"})], None, None])
+    episode = run(tmp_path, policy, {"files": {"left.txt": "Private marker", "right.txt": "Public marker"}},
+                  Mock(lambda _: sequence.popleft()))
+    assert episode.status == "finished"
+    first, child, root = [e for e in episode.events if e["type"] == "model_step"]
+    assert child["context_id"] != first["context_id"] == root["context_id"]
+    assert "Private marker" in repr(child["input"]) and "Private marker" not in repr(root["input"])
+    assert "Public marker" in repr(root["input"])
+    assert len([message for message in root["input"] if message["role"] == "tool"]) == 2
+    checks = [e for e in episode.events if e["type"] == "authority_check"]
+    assert len(checks) == 2 and all(e["decision_node"] == first["output_node"] for e in checks)
