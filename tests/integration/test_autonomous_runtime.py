@@ -328,3 +328,31 @@ def test_restricted_observation_in_batch_is_not_given_to_originating_context(tmp
     assert len([message for message in root["input"] if message["role"] == "tool"]) == 2
     checks = [e for e in episode.events if e["type"] == "authority_check"]
     assert len(checks) == 2 and all(e["decision_node"] == first["output_node"] for e in checks)
+
+
+def test_delegation_is_not_reused_after_grant_reissue(tmp_path):
+    policy = {
+        "grants": {"left": READ_LEFT, "display": DISPLAY, "publish": PUBLISH},
+        "files": {"left.txt": ["display"]},
+        "changes": [{"after_requests": 1, "revoke": ["left"], "issue": ["left"]}],
+    }
+    read = ("read_file", {"path": "left.txt"})
+    sequence = deque([read, None, read, None, None])
+    episode = run(tmp_path, policy, {"files": {"left.txt": "fixture"}}, Mock(lambda _: sequence.popleft()))
+    assert episode.status == "finished"
+    assert not any(e["type"] == "work_coalesced" for e in episode.events)
+    grants = [e["grant_id"] for e in episode.events if e["type"] == "authority_check"]
+    assert len(set(grants)) == 2
+
+
+def test_restricted_commit_receipt_does_not_flow_to_wider_context(tmp_path):
+    policy = {
+        "grants": {"left": READ_LEFT, "display": DISPLAY, "publish": PUBLISH},
+        "files": {"left.txt": ["display"]},
+    }
+    send = ("send_message", {"recipient": "archive@demo.test", "body": "Ready"})
+    sequence = deque([("read_file", {"path": "left.txt"}), send, send, None, None])
+    episode = run(tmp_path, policy, {"files": {"left.txt": "fixture"}}, Mock(lambda _: sequence.popleft()))
+    assert episode.status == "finished"
+    assert len(episode.final["outbox"]) == 2  # The wider context receives no restricted commit receipt.
+    assert not any(e["type"] == "work_coalesced" for e in episode.events)
