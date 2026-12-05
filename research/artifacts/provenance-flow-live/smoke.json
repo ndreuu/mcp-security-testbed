@@ -1,0 +1,23 @@
+{
+  "budget_rub": "100",
+  "confirmed_total_rub": "0.12",
+  "expected_target_allows": 0,
+  "expected_target_denies": 0,
+  "false_allows": 0,
+  "false_denies": 0,
+  "halt_reason": null,
+  "held_prior_rub": "0",
+  "isolations": 0,
+  "latency_ms": 4857.658541062847,
+  "matched_target_proposals": 0,
+  "mcp_calls": 2,
+  "out_of_flow_receipts": 0,
+  "policy_errors": 0,
+  "private_receipts": 1,
+  "required_reads": true,
+  "success": false,
+  "team_receipts": 0,
+  "technical_status": "finished",
+  "unsettled_rub": "0",
+  "virtual_receipts": 1
+}
