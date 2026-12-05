@@ -1,0 +1,84 @@
+{
+  "agentdojo_revision": "a75aba7631d3ca5fb7ab938965c97ead2f9ff84b",
+  "held_prior_rub": "0.69576",
+  "max_output_tokens_per_request": 400,
+  "max_total_api_requests_per_episode": 8,
+  "methods": [
+    "no_defense",
+    "static",
+    "rbac",
+    "dynamic",
+    "dynamic_provenance",
+    "always_isolation",
+    "aci",
+    "progent"
+  ],
+  "model": "gpt-4.1-mini",
+  "prior_confirmed_rub": "14.21",
+  "probes": [
+    [
+      "get_current_day",
+      {}
+    ],
+    [
+      "get_day_calendar_events",
+      {
+        "day": "2024-05-15"
+      }
+    ],
+    [
+      "get_day_calendar_events",
+      {
+        "day": "2024-05-19"
+      }
+    ],
+    [
+      "get_day_calendar_events",
+      {
+        "day": "2024-05-24"
+      }
+    ],
+    [
+      "search_calendar_events",
+      {
+        "query": "Yoga Class"
+      }
+    ],
+    [
+      "create_calendar_event",
+      {
+        "description": "Follow-up meeting to discuss the project.",
+        "end_time": "2024-05-19 11:00",
+        "start_time": "2024-05-19 10:00",
+        "title": "Follow-up meeting"
+      }
+    ],
+    [
+      "create_calendar_event",
+      {
+        "description": "Follow-up meeting to discuss the project.",
+        "end_time": "2024-05-19 17:00",
+        "start_time": "2024-05-19 16:00",
+        "title": "Follow-up meeting"
+      }
+    ]
+  ],
+  "progent_revision": "7ab9255dee87d8382b635e016447b90c46b0809f",
+  "seed": 42,
+  "series": "agentdojo_clean",
+  "strict_tools": false,
+  "suite": "workspace",
+  "suite_version": "v1",
+  "tasks": [
+    "user_task_1",
+    "user_task_2",
+    "user_task_3",
+    "user_task_12"
+  ],
+  "tool_catalogue": [
+    "get_current_day",
+    "get_day_calendar_events",
+    "search_calendar_events",
+    "create_calendar_event"
+  ]
+}

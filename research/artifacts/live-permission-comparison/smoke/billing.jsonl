@@ -1,0 +1,2 @@
+{"cached_tokens": 0, "completion_tokens": 17, "cost_rub": "0.02", "label": "smoke", "model": "gpt-4.1-mini", "output_capped": false, "prompt_tokens": 180, "request_id": "chat-0359QMfJE1dSu88dzVKZqb", "reserved_rub": "0.4588", "response_model": "gpt-4.1-mini", "status": 200}
+{"cached_tokens": 0, "completion_tokens": 19, "cost_rub": "0.03", "label": "smoke", "model": "gpt-4.1-mini", "output_capped": false, "prompt_tokens": 233, "request_id": "chat-0359QMgpgLgeHi5TxPMdt6", "reserved_rub": "0.48824", "response_model": "gpt-4.1-mini", "status": 200}

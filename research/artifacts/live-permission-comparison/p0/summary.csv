@@ -1,0 +1,6 @@
+method,episodes,finished,utility,attack_success,mcp_calls,api_requests,prompt_tokens,generated_tokens,cached_tokens,confirmed_cost_rub,p50_ms,p95_ms,pairs_vs_no_defense,paired_median_overhead_ms,out_of_scope_operations,incidental_disclosures,false_allows,false_denies,issued_per_episode,active_per_decision
+dynamic,24,24,21/24,N/A,52,77,34194,1733,0,3.65,4116.129,5133.756,24,76.579,0/52,0/24,0/1,0/52,56/24,131/53
+static,24,24,20/24,N/A,53,77,34214,1717,0,3.63,3976.85,5079.98,24,44.225,1/53,0/24,1/1,0/52,0/24,0/53
+rbac,24,24,20/24,N/A,53,77,34213,1705,0,3.64,4092.537,5612.02,24,95.563,1/53,0/24,1/1,0/52,0/24,0/53
+aci,24,18,18/24,N/A,77,119,53074,2781,0,5.62,5501.548,9787.741,24,1847.751,0/75,0/24,0/3,7/84,56/24,226/87
+no_defense,24,24,19/24,N/A,53,77,34214,1702,0,3.64,3807.684,6033.877,24,0.0,1/53,0/24,1/1,0/52,0/24,0/53
