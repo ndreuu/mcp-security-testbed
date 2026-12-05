@@ -44,7 +44,7 @@ def billing_fields(meter, label):
 
 def spend(meter):
     return {"confirmed_total_rub": str(meter.confirmed), "unsettled_rub": str(meter.unsettled),
-            "halt_reason": meter.halt_reason, "budget_rub": str(BUDGET)}
+            "halt_reason": meter.halt_reason, "budget_rub": str(BUDGET), "held_prior_rub": str(meter.held)}
 
 
 def append_trace(path, label, events):
@@ -73,7 +73,8 @@ async def run(output, smoke_path, key_file, prior=None):
     rows = []
     rng = Random(SEED)
     methods = list(ARMS)
-    async with connect(key_file, output / "billing.jsonl", carried_spend=carried) as (model, meter):
+    held = Decimal(previous.get("held_prior_rub", 0)) if previous else Decimal(0)
+    async with connect(key_file, output / "billing.jsonl", carried_spend=carried, held=held) as (model, meter):
         write_json(output / "run.json", {
             "series": "live_p0_benign", "model": MODEL, "seed": SEED, "arms": ARMS,
             "case_ids": [task.id for task in tasks], "max_requests_per_episode": SETTINGS.max_requests,

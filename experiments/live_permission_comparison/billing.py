@@ -49,6 +49,7 @@ class BudgetTransport(httpx2.AsyncBaseTransport):
         self.rates = rates
         self.ledger_path = ledger_path
         self.confirmed = Decimal(0)
+        self.held = Decimal(0)
         self.unsettled = Decimal(0)
         self.halt_reason = None
         self.records = []
@@ -85,7 +86,7 @@ class BudgetTransport(httpx2.AsyncBaseTransport):
         except (CostGuardError, ValueError):
             self.halt_reason = "unsupported_request"
             raise
-        if self.confirmed + ceiling > BUDGET:
+        if self.confirmed + self.held + ceiling > BUDGET:
             self.halt_reason = "budget_guard"
             raise CostGuardError("The prospective request would cross the local budget guard")
 
@@ -98,6 +99,13 @@ class BudgetTransport(httpx2.AsyncBaseTransport):
             if not result.is_success:
                 # A failed request can have uncertain billing. Never retry it here.
                 self.halt_reason = "provider_error_without_confirmed_cost"
+                try:
+                    error = result.json().get("error") or {}
+                    if isinstance(error, dict):
+                        receipt["provider_error_code"] = error.get("code")
+                        receipt["provider_error_type"] = error.get("type")
+                except (ValueError, AttributeError):
+                    pass
                 return result
             document = result.json()
             usage = document.get("usage") or {}
@@ -116,7 +124,7 @@ class BudgetTransport(httpx2.AsyncBaseTransport):
                 cached_tokens=(usage.get("prompt_tokens_details") or {}).get("cached_tokens"),
                 output_capped=bool(result.headers.get("x-aitunnel-output-capped")),
             )
-            if confirmed > ceiling or self.confirmed > BUDGET:
+            if confirmed > ceiling or self.confirmed + self.held > BUDGET:
                 self.halt_reason = "provider_cost_exceeded_reservation"
             elif receipt["output_capped"]:
                 self.halt_reason = "provider_capped_output"

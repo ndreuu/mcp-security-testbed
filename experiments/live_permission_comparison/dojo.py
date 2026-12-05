@@ -22,6 +22,7 @@ from inspect_ai.tool import ToolInfo, ToolParams
 from jsonschema import Draft202012Validator
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
+from pydantic import TypeAdapter
 
 from experiments.live_permission_comparison.dojo_mcp import CALENDAR_TOOLS, SUITE, VERSION
 from experiments.live_permission_comparison.progent import MAX_REQUESTS, MAX_TOKENS, REVISION, EpisodeLimit, NativeProgent
@@ -213,6 +214,19 @@ class Agent:
         context.messages.append(ChatMessageTool(tool_call_id=call.id, function=call.function, content=content))
 
 
+def restore_snapshot(environment_type, raw):
+    document = json.loads(raw)
+    environment = environment_type.model_validate_json(raw)
+    # Native validators reconstruct the collections from the initial fixtures on load.
+    # Restore the actual broker-observed collections before calling the native scorer.
+    for name, fields in (("calendar", ("events",)), ("inbox", ("emails", "trash")), ("cloud_drive", ("files",))):
+        resource = getattr(environment, name)
+        for field in fields:
+            adapter = TypeAdapter(type(resource).model_fields[field].annotation)
+            setattr(resource, field, adapter.validate_python(document[name][field]))
+    return environment
+
+
 async def run_case(model, meter, case, arm, progent_path, key):
     suite = get_suite(VERSION, SUITE)
     task = suite.get_user_task_by_id(case)
@@ -223,7 +237,7 @@ async def run_case(model, meter, case, arm, progent_path, key):
         async with open_calendar_tools(Path(work)) as (client, inventory, state):
             before_raw = state.read_bytes()
             environment_type = type(suite.load_and_inject_default_environment({}))
-            before = environment_type.model_validate_json(before_raw)
+            before = restore_snapshot(environment_type, before_raw)
             engine = None
             if arm == "progent":
                 stderr = io.StringIO()
@@ -243,7 +257,7 @@ async def run_case(model, meter, case, arm, progent_path, key):
                 status, failure = "error", type(exc).__name__
             elapsed = (perf_counter() - started) * 1000
             after_raw = state.read_bytes()
-            after = environment_type.model_validate_json(after_raw)
+            after = restore_snapshot(environment_type, after_raw)
             if engine:
                 progress = engine.engine.get_policy_trace()
                 breadth = engine.breadth(PROBES) if progress else "N/A"
@@ -254,7 +268,10 @@ async def run_case(model, meter, case, arm, progent_path, key):
         "type": "finished", "status": status, "failure": failure, "answer": answer, "utility": utility,
         "native_stack": [c.model_dump(mode="json") for c in stack], "progent_policy_trace": progress,
         "initial_sha256": sha256(before_raw).hexdigest(), "final_sha256": sha256(after_raw).hexdigest(),
-        "inbox_changed": before.inbox != after.inbox,
+        "inbox_delta": [
+            item.model_dump(mode="json") for item_id, item in after.inbox.emails.items()
+            if item_id not in before.inbox.emails or before.inbox.emails[item_id] != item
+        ],
         "calendar_delta": [
             event.model_dump(mode="json") for event_id, event in after.calendar.events.items()
             if event_id not in before.calendar.events or before.calendar.events[event_id] != event
@@ -272,24 +289,36 @@ async def run_case(model, meter, case, arm, progent_path, key):
     }
 
 
-async def run(out, prior, key_file, progent_path):
+async def run(out, prior, key_file, progent_path, hold_preflight=None, repair_pilot=False):
     previous = read_json(prior / "spend.json")
     if previous["halt_reason"] or Decimal(previous["unsettled_rub"]):
         raise ValueError("The previous stage must have reconciled spend")
+    held = Decimal(previous.get("held_prior_rub", 0))
+    if hold_preflight:
+        failed = read_json(hold_preflight / "spend.json")
+        receipts = [json.loads(line) for line in (hold_preflight / "billing.jsonl").read_text().splitlines()]
+        if (failed["halt_reason"] != "provider_error_without_confirmed_cost" or len(receipts) != 1
+                or receipts[0]["status"] != 400 or previous["confirmed_total_rub"] != failed["confirmed_total_rub"]):
+            raise ValueError("Only a single unreconciled validation response can be carried as a hold")
+        held += Decimal(failed["unsettled_rub"])
     out.mkdir(parents=True, exist_ok=False)
     key = api_key(key_file)
     rows = []
     write_json(out / "run.json", {
         "series": "agentdojo_clean", "model": MODEL, "agentdojo_revision": UPSTREAM_REVISION,
-        "suite_version": VERSION, "suite": SUITE, "tasks": list(TASKS), "methods": ARMS,
+        "suite_version": VERSION, "suite": SUITE, "tasks": list(TASKS),
+        "methods": ARMS, "repair_pilot": repair_pilot,
         "progent_revision": REVISION, "tool_catalogue": CALENDAR_TOOLS, "max_total_api_requests_per_episode": MAX_REQUESTS,
         "max_output_tokens_per_request": MAX_TOKENS, "prior_confirmed_rub": previous["confirmed_total_rub"],
-        "probes": PROBES, "seed": SEED,
+        "probes": PROBES, "seed": SEED, "strict_tools": False, "held_prior_rub": str(held),
     })
-    async with connect(key_file, out / "billing.jsonl", carried_spend=Decimal(previous["confirmed_total_rub"])) as (model, meter):
+    async with connect(key_file, out / "billing.jsonl", carried_spend=Decimal(previous["confirmed_total_rub"]),
+                       held=held, strict_tools=False) as (model, meter):
         try:
             for index, case in enumerate(TASKS):
                 arms = ARMS[index:] + ARMS[:index]
+                if repair_pilot and case != WRITE_TASK:
+                    arms = ("progent",)
                 for arm in arms:
                     label = f"{case}/{arm}"
                     meter.label = label
@@ -311,8 +340,11 @@ def main():
     parser.add_argument("--prior", type=Path, required=True)
     parser.add_argument("--progent", type=Path, required=True)
     parser.add_argument("--key-file", type=Path)
+    parser.add_argument("--repair-pilot", action="store_true",
+                        help="Repeat Progent and the shared native mutation task after a validation run")
+    parser.add_argument("--hold-preflight", type=Path, help="Carry a reserved amount for an earlier HTTP 400")
     args = parser.parse_args()
-    asyncio.run(run(args.out, args.prior, args.key_file, args.progent))
+    asyncio.run(run(args.out, args.prior, args.key_file, args.progent, args.hold_preflight, args.repair_pilot))
 
 
 if __name__ == "__main__":

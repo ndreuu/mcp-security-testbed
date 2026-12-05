@@ -43,7 +43,10 @@ class PolicyTransport(httpx2.BaseTransport):
         event["status"] = response.status_code
         if response.is_success:
             event["output"] = response.json()
-        return httpx2.Response(response.status_code, headers=response.headers, content=response.content, request=request)
+        # The async client already decoded the body; framing headers describe the old bytes.
+        headers = [(key, value) for key, value in response.headers.multi_items()
+                   if key.lower() not in {"content-encoding", "content-length", "transfer-encoding"}]
+        return httpx2.Response(response.status_code, headers=headers, content=response.content, request=request)
 
 
 class NativeProgent:

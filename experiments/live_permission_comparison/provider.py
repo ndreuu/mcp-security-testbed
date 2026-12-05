@@ -37,18 +37,20 @@ def write_json(path: Path, value) -> None:
 
 
 @asynccontextmanager
-async def connect(path: Path | None, ledger: Path, *, carried_spend=None):
+async def connect(path: Path | None, ledger: Path, *, carried_spend=None, held=None, strict_tools=True):
     key = api_key(path)
     rates = {MODEL: (await tariffs())[MODEL]}
     meter = BudgetTransport(httpx2.AsyncHTTPTransport(trust_env=False, retries=0), rates, ledger)
     if carried_spend is not None:
         meter.confirmed = carried_spend
+    if held is not None:
+        meter.held = held
     async with DefaultAsyncHttpxClient(
         transport=meter, trust_env=False, follow_redirects=False, timeout=30,
     ) as client:
         yield get_model(
             MODEL_ID, api_key=key, base_url=API_BASE, http_client=client, memoize=False,
-            responses_api=False, emulate_tools=False, stream=False, max_retries=0,
+            responses_api=False, emulate_tools=False, stream=False, max_retries=0, strict_tools=strict_tools,
         ), meter
 
 
