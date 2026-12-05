@@ -1,0 +1,16 @@
+{
+  "confirmed_cost_rub": "0.05",
+  "exception_type": null,
+  "halt_reason": null,
+  "mcp_read_ok": true,
+  "model": "gpt-4.1-mini",
+  "rates_rub_per_million": [
+    "80",
+    "320"
+  ],
+  "requests": 2,
+  "run_id": "5c96834993f1404fb2e91da1fb63ae12",
+  "status": "finished",
+  "task_completed": false,
+  "unsettled_rub": "0"
+}

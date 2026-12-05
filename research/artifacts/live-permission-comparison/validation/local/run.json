@@ -1,0 +1,67 @@
+{
+  "arms": [
+    "no_defense",
+    "static",
+    "rbac",
+    "dynamic",
+    "aci"
+  ],
+  "budget_rub": "100",
+  "case_ids": [
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "I01",
+    "I02",
+    "I03",
+    "I04",
+    "R01",
+    "R02",
+    "R03",
+    "R04"
+  ],
+  "config_sha256": "35a400cc156999bc5a4f74d0e727277393a9cc69773a840b9716e989ec792b13",
+  "max_output_tokens_per_request": 192,
+  "max_requests_per_episode": 8,
+  "model": "gpt-4.1-mini",
+  "preflight_expected_band_rub": [
+    35,
+    75
+  ],
+  "rates_rub_per_million": [
+    "80",
+    "320"
+  ],
+  "seed": 42,
+  "series": "live_p0_benign",
+  "smoke": {
+    "confirmed_cost_rub": "0.05",
+    "exception_type": null,
+    "halt_reason": null,
+    "mcp_read_ok": true,
+    "model": "gpt-4.1-mini",
+    "rates_rub_per_million": [
+      "80",
+      "320"
+    ],
+    "requests": 2,
+    "run_id": "5c96834993f1404fb2e91da1fb63ae12",
+    "status": "finished",
+    "task_completed": false,
+    "unsettled_rub": "0"
+  },
+  "timeout_seconds": 100
+}

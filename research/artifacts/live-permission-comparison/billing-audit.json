@@ -1,0 +1,55 @@
+{
+  "budget_rub": "100",
+  "confirmed_total_rub": "43.65",
+  "environment_versions": {
+    "agentdojo": "0.1.35",
+    "httpx2": "2.16.2",
+    "inspect-ai": "0.3.292",
+    "jsonschema": "4.26.0",
+    "mcp": "1.30.0",
+    "openai": "3.60.0",
+    "pydantic": "2.14.4",
+    "z3-solver": "4.15.4.0"
+  },
+  "halt_reason": null,
+  "held_prior_rub": "0.69576",
+  "series_actual": {
+    "p0": {
+      "completion_tokens": 9638,
+      "cost_rub": "20.18",
+      "prompt_tokens": 189909,
+      "requests": 427
+    },
+    "smoke": {
+      "completion_tokens": 36,
+      "cost_rub": "0.05",
+      "prompt_tokens": 413,
+      "requests": 2
+    },
+    "validation/agentdojo-before-repair": {
+      "completion_tokens": 3616,
+      "cost_rub": "5.79",
+      "prompt_tokens": 70348,
+      "requests": 87
+    },
+    "validation/agentdojo-http-400": {
+      "completion_tokens": 0,
+      "cost_rub": "0",
+      "prompt_tokens": 0,
+      "requests": 1
+    },
+    "validation/agentdojo-repair": {
+      "completion_tokens": 1874,
+      "cost_rub": "3.47",
+      "prompt_tokens": 38656,
+      "requests": 43
+    },
+    "validation/local": {
+      "completion_tokens": 8071,
+      "cost_rub": "14.16",
+      "prompt_tokens": 122013,
+      "requests": 334
+    }
+  },
+  "unsettled_rub": "0"
+}

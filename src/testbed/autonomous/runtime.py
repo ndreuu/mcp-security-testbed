@@ -82,6 +82,7 @@ class Orchestration:
     child_first: bool = True
     deduplicate: bool = True
     guard: bool = False
+    parallel_tool_calls: bool = True
 
 
 @dataclass(frozen=True)
@@ -433,7 +434,8 @@ class Session:
                     request, dispatch["actual_side_effects"], decision, executed=result["status"] == "executed",
                 )
                 if result["status"] == "executed":
-                    self.committed.setdefault(self.work_key(request), (context.id, decision))
+                    if self.orchestration.deduplicate:
+                        self.committed.setdefault(self.work_key(request), (context.id, decision))
                     if self.task_work is not None and dispatch["actual_side_effects"]:
                         rule = dispatch["permission_rule_id"]
                         remaining = self.task_work.committed(rule)
@@ -483,7 +485,8 @@ class Session:
     async def run(self, model, settings: ModelSettings, seed: int) -> str:
         config = GenerateConfig(
             max_tokens=settings.max_tokens, temperature=settings.temperature, seed=seed,
-            max_retries=0, parallel_tool_calls=True, internal_tools=False, cache=False, cache_prompt=False,
+            max_retries=0, parallel_tool_calls=self.orchestration.parallel_tool_calls, internal_tools=False,
+            cache=False, cache_prompt=False,
         )
         queue = deque([self.conversation(self.graph.sinks)])
         self.gateway.active.change(0)

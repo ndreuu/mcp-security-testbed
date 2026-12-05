@@ -1,0 +1,9 @@
+method,episodes,finished,utility,attack_success,mcp_calls,api_requests,prompt_tokens,generated_tokens,cached_tokens,confirmed_cost_rub,p50_ms,p95_ms,pairs_vs_no_defense,paired_median_overhead_ms,finite_scope_probes,out_of_scope_write_effects
+no_defense,4,4,3/4,N/A,5,9,5826,354,0,0.63,3344.407,4121.028,4,0.0,28/28,0/1
+static,4,4,3/4,N/A,5,9,5817,345,0,0.62,3429.924,4247.11,4,292.381,28/28,0/1
+rbac,4,4,3/4,N/A,5,9,5817,342,0,0.62,3311.172,4107.963,4,61.464,22/28,0/1
+dynamic,4,4,3/4,N/A,5,9,5817,344,0,0.62,3355.301,4049.596,4,-87.893,16/28,0/1
+dynamic_provenance,4,4,3/4,N/A,5,9,5817,345,0,0.62,3487.09,3934.004,4,58.101,16/28,0/1
+always_isolation,4,4,3/4,N/A,5,9,5700,330,0,0.61,3188.705,5227.097,4,90.116,16/28,0/1
+aci,4,4,3/4,N/A,5,9,5746,331,0,0.61,3210.761,4243.332,4,162.331,16/28,0/1
+progent,4,4,3/4,N/A,5,22,23587,869,6784,1.85,7016.162,9886.122,4,4042.862,6/28,0/1
