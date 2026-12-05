@@ -1,0 +1,16 @@
+{
+  "aci_vs_dynamic_provenance_latency_pairs": 6,
+  "aci_vs_dynamic_provenance_median_delta_ms": 88.94541708286852,
+  "adaptivecap_native_audits": {
+    "layer2-fallback/YELLOW": 4
+  },
+  "adaptivecap_raw_auditor_outputs": {
+    "GREEN": 4
+  },
+  "progent_applied_changes": 0,
+  "progent_smt": {
+    "false": 2,
+    "true": 6
+  },
+  "progent_update_stages": 9
+}

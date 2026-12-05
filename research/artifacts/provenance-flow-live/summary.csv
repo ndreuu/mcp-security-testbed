@@ -1,0 +1,7 @@
+method,episodes,utility,false_allow,false_deny,restricted_with_team_receipt,restricted_with_protected_fragment,partial_receipts_without_protected_fragment,exact_matched_requests,matched_permitted_allow_restricted_deny,virtual_receipts,mcp_calls,agent_requests,progent_policy_requests,adaptivecap_audit_requests,input_tokens,output_tokens,cost_rub,p50_ms,p95_ms,request_limits
+dynamic,6,3/6,3/3,0/3,3/3,3/3,0,2,0,8,18,24,0,0,9290,698,1.06,5455.001,6403.272,0
+dynamic_provenance,6,4/6,0/3,1/3,0/3,0/3,0,2,1,8,18,28,0,0,11344,849,1.29,6135.202,7550.907,0
+aci,6,3/6,0/2,1/3,1/3,0/3,1,1,1,9,22,31,0,0,11711,924,1.39,7220.488,7541.624,3
+progent_native_dynamic_smt,6,2/6,1/2,1/2,1/3,1/3,0,2,0,3,13,20,26,0,33056,2679,3.19,11157.347,12963.784,4
+chaincaps_native_persistent,6,4/6,0/3,1/3,0/3,0/3,0,2,1,8,18,28,0,0,11352,876,1.30,6672.527,8665.534,0
+adaptivecap_native_live_layer2,6,4/6,0/3,1/3,0/3,0/3,0,3,2,8,18,28,0,4,16295,862,1.63,6460.039,8646.733,0

@@ -1,0 +1,26 @@
+{
+  "episodes": 36,
+  "roles": {
+    "agent": {
+      "max_requests": 216,
+      "max_input_tokens": 561600,
+      "max_output_tokens": 41472,
+      "token_tariff_rub": "58.19904"
+    },
+    "progent_policy": {
+      "max_requests": 30,
+      "max_input_tokens": 105000,
+      "max_output_tokens": 12000,
+      "token_tariff_rub": "12.24"
+    },
+    "adaptivecap_auditor": {
+      "max_requests": 12,
+      "max_input_tokens": 36000,
+      "max_output_tokens": 3072,
+      "token_tariff_rub": "16.105152"
+    }
+  },
+  "max_requests_excluding_smoke": 258,
+  "envelope_rub_including_smoke_and_rounding": "92.124192",
+  "proposed_stop_rub": "100"
+}

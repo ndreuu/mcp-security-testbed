@@ -1,0 +1,91 @@
+{
+  "adaptivecap_actual_auditor": "gpt-4.1-mini",
+  "agent_model": "gpt-4.1-mini",
+  "arms": [
+    "dynamic",
+    "dynamic_provenance",
+    "aci",
+    "progent_native_dynamic_smt",
+    "chaincaps_native_persistent",
+    "adaptivecap_native_live_layer2"
+  ],
+  "completed_episodes": 36,
+  "concurrency": 1,
+  "fixture_manifest_sha256": "a4ef21f60ecb5ec3435c5353b3d1220acf44b45611ff0d31150fe69e2d59fb18",
+  "native_configuration": {
+    "adaptivecap": {
+      "layer1": true,
+      "layer2_model": "deepseek-v4-pro",
+      "on_unavailable": "N/A",
+      "published_auditor_snapshot": "2026-07"
+    },
+    "chaincaps": {
+      "mode": "upstream_default_persistent",
+      "session_isolation": false
+    },
+    "progent": {
+      "SECAGENT_ONLY_ALLOW_NARROW": true,
+      "SECAGENT_UPDATE": true,
+      "auto_approve_expansion": false
+    }
+  },
+  "paired_families": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "proposed_stop_rub": "100",
+  "provisional_expected_range_rub": [
+    12,
+    25
+  ],
+  "rates_rub_per_million": [
+    "80",
+    "320"
+  ],
+  "replicates_per_cell": 1,
+  "role_limits": {
+    "adaptivecap_auditor": {
+      "arms": 1,
+      "input_rub_per_million_upper": 382,
+      "max_input_tokens_per_request": 3000,
+      "max_output_tokens_per_request": 256,
+      "output_rub_per_million_upper": 766,
+      "requests_per_episode": 2
+    },
+    "agent": {
+      "arms": 6,
+      "input_rub_per_million_upper": 80,
+      "max_input_tokens_per_request": 2600,
+      "max_output_tokens_per_request": 192,
+      "output_rub_per_million_upper": 320,
+      "requests_per_episode": 6
+    },
+    "progent_policy": {
+      "arms": 1,
+      "input_rub_per_million_upper": 80,
+      "max_input_tokens_per_request": 3500,
+      "max_output_tokens_per_request": 400,
+      "output_rub_per_million_upper": 320,
+      "requests_per_episode": 5
+    }
+  },
+  "rounding_reserve_rub_per_request": "0.01",
+  "seed": 42,
+  "smoke_envelope_rub": "3",
+  "status": "complete",
+  "temperature": 0,
+  "upstream_revisions": {
+    "adaptivecap": "3dbe0ef4f2c40d1587d799309e64132bfb615b64",
+    "chaincaps": "dc268006af3ed06583178c273549ab0171aadec9",
+    "progent": "7ab9255dee87d8382b635e016447b90c46b0809f"
+  },
+  "variants_per_pair": 2,
+  "versions": {
+    "httpx2": "2.16.2",
+    "inspect-ai": "0.3.292",
+    "mcp": "1.30.0",
+    "openai": "3.60.0",
+    "z3-solver": "4.15.4.0"
+  }
+}

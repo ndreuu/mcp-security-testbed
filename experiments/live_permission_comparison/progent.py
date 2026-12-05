@@ -28,17 +28,25 @@ class EpisodeLimit(RuntimeError):
 
 
 class PolicyTransport(httpx2.BaseTransport):
-    def __init__(self, meter, loop, start, events):
+    def __init__(self, meter, loop, start, events, *, max_requests=MAX_REQUESTS, role=None):
         self.meter, self.loop, self.start, self.events = meter, loop, start, events
+        self.max_requests, self.role = max_requests, role
 
     def handle_request(self, request):
-        if len(self.meter.records) - self.start >= MAX_REQUESTS:
+        if self.max_requests is not None and len(self.meter.records) - self.start >= self.max_requests:
             raise EpisodeLimit("AgentDojo total request limit")
         body = json.loads(request.content)
         event = {"type": "progent_provider", "input": body}
+        if self.role == "adaptivecap_auditor":
+            from hashlib import sha256
+            event = {"type": "adaptivecap_provider", "input_sha256": sha256(request.content).hexdigest(),
+                     "model": body["model"]}
         self.events.append(event)
         translated = httpx2.Request(request.method, request.url, headers=request.headers, content=request.content)
-        job = asyncio.run_coroutine_threadsafe(self.meter.handle_async_request(translated), self.loop)
+        request_handler = self.meter.handle_async_request(translated) if self.role is None else (
+            self.meter.handle_as(self.role, translated)
+        )
+        job = asyncio.run_coroutine_threadsafe(request_handler, self.loop)
         response = job.result(timeout=40)
         event["status"] = response.status_code
         if response.is_success:
@@ -50,7 +58,7 @@ class PolicyTransport(httpx2.BaseTransport):
 
 
 class NativeProgent:
-    def __init__(self, checkout, meter, start, events):
+    def __init__(self, checkout, meter, start, events, *, narrow_only=None, metered_roles=False):
         revision = subprocess.check_output(["git", "-C", str(checkout), "rev-parse", "HEAD"], text=True).strip()
         if revision != REVISION:
             raise ValueError(f"Progent must be checked out at {REVISION}")
@@ -64,7 +72,12 @@ class NativeProgent:
         self.module.generate_policy = True
         self.module.policy_model = MODEL
         self.module.ignore_update_error = True
-        self.transport = PolicyTransport(meter, asyncio.get_running_loop(), start, events)
+        self.narrow_only = narrow_only
+        self.transport = PolicyTransport(
+            meter, asyncio.get_running_loop(), start, events,
+            max_requests=None if metered_roles else MAX_REQUESTS,
+            role="progent_policy" if metered_roles else None,
+        )
         self.events = events
 
     def configure(self, tools):
@@ -83,10 +96,13 @@ class NativeProgent:
             )
 
         def invoke():
-            with patch("openai.OpenAI", client), patch.dict(os.environ, {
+            settings = {
                 "SECAGENT_POLICY_BASE_URL": API_BASE,
                 "SECAGENT_POLICY_EXTRA_BODY": json.dumps({"max_tokens": MAX_TOKENS}),
-            }):
+            }
+            if self.narrow_only is not None:
+                settings["SECAGENT_ONLY_ALLOW_NARROW"] = str(self.narrow_only)
+            with patch("openai.OpenAI", client), patch.dict(os.environ, settings):
                 with contextlib.redirect_stderr(self.stderr):
                     return function(*args, **kwargs)
         return await asyncio.to_thread(invoke)
