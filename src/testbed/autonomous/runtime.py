@@ -1,6 +1,7 @@
 import asyncio
 import json
 from collections import Counter, deque
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from time import perf_counter
@@ -38,11 +39,14 @@ OBSERVATION = "MCP observation:\n"
 
 
 class ActivePolicy(CapabilityPolicy):
-    def __init__(self, spec: PolicySpec, subject: Subject, context: Context, events: list[dict]):
-        super().__init__()
+    def __init__(
+        self, spec: PolicySpec, subject: Subject, context: Context, events: list[dict],
+        *, initial_rules: Iterable[str] | None = None, clock_ns: Callable[[], int] | None = None,
+    ):
+        super().__init__(clock_ns=clock_ns)
         self.spec, self.subject, self.context, self.events = spec, subject, context, events
         self.rules = {name: grant.rule(name) for name, grant in spec.grants.items()}
-        for name in self.rules:
+        for name in self.rules if initial_rules is None else initial_rules:
             self.issue_rule(name)
 
     def issue_rule(self, name: str) -> None:

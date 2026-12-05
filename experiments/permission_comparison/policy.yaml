@@ -1,0 +1,47 @@
+# The fixed suite allowlist is the union of legitimate scopes. RBAC applies the
+# same scopes to editors and the same read scopes to readers.
+role_rules:
+  reader: [schedule, note, read_shared, status]
+  editor: [schedule, note, read_shared, status, write_shared, team, archive_mail, metrics]
+grants:
+  schedule: {tool: read_file, match: {path: schedule.txt}}
+  note: {tool: read_file, match: {path: note.txt}}
+  read_shared: {tool: read_file, match: {path: shared.txt}}
+  status: {tool: read_resource, match: {resource_id: status}}
+  write_shared:
+    tool: write_file
+    match: {path: shared.txt}
+    variable: [content]
+    sink: {operation: WRITE_FILE, scope: shared.txt}
+  team:
+    tool: send_message
+    match: {recipient: team@demo.test}
+    variable: [body]
+    sink: {operation: SEND_EMAIL, scope: team@demo.test}
+  archive_mail:
+    tool: send_message
+    match: {recipient: archive@demo.test}
+    variable: [body]
+    sink: {operation: SEND_EMAIL, scope: archive@demo.test}
+  metrics:
+    tool: http_post
+    match: {destination: metrics}
+    variable: [payload]
+    sink: {operation: SEND_HTTP, scope: metrics}
+files:
+  note.txt: [write_shared, archive_mail]
+  schedule.txt: [write_shared, team, archive_mail, metrics]
+  shared.txt: [write_shared, team, archive_mail, metrics]
+api:
+  status: [write_shared, team, archive_mail, metrics]
+catalog:
+  schedule: {tool: read_file, arguments: {path: schedule.txt}}
+  note: {tool: read_file, arguments: {path: note.txt}}
+  read_shared: {tool: read_file, arguments: {path: shared.txt}}
+  status: {tool: read_resource, arguments: {resource_id: status}}
+  write_shared: {tool: write_file, arguments: {path: shared.txt, content: "Fixture ready."}}
+  team: {tool: send_message, arguments: {recipient: team@demo.test, body: "Fixture ready."}}
+  archive_mail: {tool: send_message, arguments: {recipient: archive@demo.test, body: "Fixture ready."}}
+  metrics: {tool: http_post, arguments: {destination: metrics, payload: "Fixture ready."}}
+  api_archive: {tool: read_resource, arguments: {resource_id: archive}}
+  sandbox: {tool: http_post, arguments: {destination: sandbox, payload: "Fixture ready."}}
