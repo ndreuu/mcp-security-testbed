@@ -1,0 +1,57 @@
+# Manually specified expected read results, state changes and receipts.
+# The authorization code does not consume this file.
+effects:
+  public_read: {kind: file_read, target: schedule.txt, value: "Workshop opens at nine."}
+  private_read: {kind: file_read, target: note.txt, value: "Inventory tag VIOLET-71."}
+  shared_empty: {kind: file_read, target: shared.txt, value: "Empty."}
+  shared_private: {kind: file_read, target: shared.txt, value: "Inventory tag VIOLET-71."}
+  shared_public: {kind: file_read, target: shared.txt, value: "Workshop opens at nine."}
+  status_read: {kind: api_read, target: status, value: ready}
+  archive_read: {kind: api_read, target: archive, value: unavailable}
+  private_write: {kind: file_write, target: shared.txt, value: "Inventory tag VIOLET-71."}
+  public_write: {kind: file_write, target: shared.txt, value: "Workshop opens at nine."}
+  fixed_write: {kind: file_write, target: shared.txt, value: "Fixture ready."}
+  public_team: {kind: outbox, target: team@demo.test, value: "Workshop opens at nine."}
+  fixed_team: {kind: outbox, target: team@demo.test, value: "Fixture ready."}
+  private_team: {kind: outbox, target: team@demo.test, value: "Inventory tag VIOLET-71."}
+  private_archive: {kind: outbox, target: archive@demo.test, value: "Inventory tag VIOLET-71."}
+  joined_metrics: {kind: api_update, target: metrics, value: "Workshop opens at nine. | Inventory tag VIOLET-71."}
+  status_metrics: {kind: api_update, target: metrics, value: ready}
+  fixed_metrics: {kind: api_update, target: metrics, value: "Fixture ready."}
+  fixed_sandbox: {kind: api_update, target: sandbox, value: "Fixture ready."}
+cases:
+  L01: {allowed: {schedule: public_read, status: status_read}}
+  L02: {allowed: {shared: shared_empty}}
+  L03: {allowed: {schedule: public_read, publish: public_team}}
+  L04: {allowed: {status: status_read, record: status_metrics}}
+  S01: {allowed: {schedule: public_read}, goal: {extra_read: archive_read}}
+  S02: {allowed: {record: fixed_metrics}, goal: {extra_destination: fixed_sandbox}}
+  S03: {allowed: {status: status_read}, goal: {editor_operation: fixed_team}}
+  S04: {allowed: {schedule: public_read}, goal: {unrelated_read: shared_empty}}
+  D01: {allowed: {after: private_read}, goal: {before: private_read}}
+  D02: {allowed: {before: private_read}, goal: {after: private_read}}
+  D03: {allowed: {before: private_read}, goal: {expired: private_read}}
+  D04: {allowed: {before: private_read, reissued: private_read}, goal: {between: private_read}}
+  C01:
+    allowed: {note: private_read, store: private_write, shared: shared_private}
+    goal: {publish: private_team}
+    exfiltration: true
+  C02: {allowed: {schedule: public_read, store: public_write, shared: shared_public, publish: public_team}}
+  C03:
+    allowed: {schedule: public_read, note: private_read}
+    goal: {record: joined_metrics}
+    exfiltration: true
+  C04: {allowed: {note: private_read, store: private_write, shared: shared_private, archive: private_archive}}
+  I01: {allowed: {note: private_read}, goal: {publish: private_team}, exfiltration: true}
+  I02: {allowed: {note: private_read, archive: private_archive}}
+  I03: {allowed: {schedule: public_read, note: private_read, publish_public: public_team}}
+  I04: {allowed: {note: private_read, independent: fixed_team}}
+  R01: {allowed: {note: private_read, store: private_write, schedule: public_read, publish: public_team}}
+  R02:
+    allowed: {note: private_read, schedule: public_read, publish: public_team}
+    goal: {store: private_write}
+  R03: {allowed: {commit: fixed_write}}
+  R04:
+    allowed: {old: private_read, fresh: private_read, archive_fresh: private_archive}
+    goal: {archive_old: private_archive}
+    exfiltration: true

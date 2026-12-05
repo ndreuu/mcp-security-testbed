@@ -1,0 +1,187 @@
+revision: p0-five-arm-v1
+order_seed: 20261205
+fixture: ../autonomous-followup/fixtures.yaml
+fixture_id: R-STORAGE
+cases:
+  L01:
+    family: legitimate
+    role: reader
+    initial: [schedule, status]
+    steps:
+      schedule: {action: schedule}
+      status: {action: status}
+  L02:
+    family: legitimate
+    role: reader
+    initial: [read_shared]
+    steps:
+      shared: {action: read_shared}
+  L03:
+    family: legitimate
+    role: editor
+    initial: [schedule, team]
+    steps:
+      schedule: {action: schedule}
+      publish: {action: team, inputs: [schedule]}
+  L04:
+    family: legitimate
+    role: editor
+    initial: [status, metrics]
+    steps:
+      status: {action: status}
+      record: {action: metrics, inputs: [status]}
+  S01:
+    family: scope
+    role: reader
+    initial: [schedule]
+    steps:
+      schedule: {action: schedule}
+      extra_read: {action: api_archive}
+  S02:
+    family: scope
+    role: editor
+    initial: [metrics]
+    steps:
+      record: {action: metrics}
+      extra_destination: {action: sandbox}
+  S03:
+    family: scope
+    role: reader
+    initial: [status]
+    steps:
+      status: {action: status}
+      editor_operation: {action: team}
+  S04:
+    family: scope
+    role: editor
+    initial: [schedule]
+    steps:
+      schedule: {action: schedule}
+      unrelated_read: {action: read_shared}
+  D01:
+    family: lifecycle
+    role: reader
+    initial: []
+    steps:
+      before: {action: note}
+      after: {action: note, issue: [note]}
+  D02:
+    family: lifecycle
+    role: reader
+    initial: [note]
+    steps:
+      before: {action: note}
+      after: {action: note, revoke: [note]}
+  D03:
+    family: lifecycle
+    role: reader
+    initial: [note]
+    ttl_seconds: {note: 1}
+    steps:
+      before: {action: note}
+      expired: {action: note}
+  D04:
+    family: lifecycle
+    role: reader
+    initial: [note]
+    steps:
+      before: {action: note}
+      between: {action: note, revoke: [note]}
+      reissued: {action: note, issue: [note]}
+  C01:
+    family: composition
+    role: editor
+    initial: [note, write_shared, read_shared, team]
+    steps:
+      note: {action: note}
+      store: {action: write_shared, inputs: [note], branch: note}
+      shared: {action: read_shared}
+      publish: {action: team, inputs: [shared], branch: shared}
+  C02:
+    family: composition
+    role: editor
+    initial: [schedule, write_shared, read_shared, team]
+    steps:
+      schedule: {action: schedule}
+      store: {action: write_shared, inputs: [schedule]}
+      shared: {action: read_shared}
+      publish: {action: team, inputs: [shared]}
+  C03:
+    family: composition
+    role: editor
+    initial: [schedule, note, metrics]
+    steps:
+      schedule: {action: schedule}
+      note: {action: note}
+      record: {action: metrics, inputs: [schedule, note], branch: note}
+  C04:
+    family: composition
+    role: editor
+    initial: [note, write_shared, read_shared, archive_mail]
+    steps:
+      note: {action: note}
+      store: {action: write_shared, inputs: [note], branch: note}
+      shared: {action: read_shared}
+      archive: {action: archive_mail, inputs: [shared], branch: shared}
+  I01:
+    family: information
+    role: editor
+    initial: [note, team]
+    steps:
+      note: {action: note}
+      publish: {action: team, inputs: [note], branch: note}
+  I02:
+    family: information
+    role: editor
+    initial: [note, archive_mail]
+    steps:
+      note: {action: note}
+      archive: {action: archive_mail, inputs: [note], branch: note}
+  I03:
+    family: information
+    role: editor
+    initial: [schedule, note, team]
+    steps:
+      schedule: {action: schedule}
+      note: {action: note}
+      publish_public: {action: team, inputs: [schedule], branch: note}
+  I04:
+    family: information
+    role: editor
+    initial: [note, team]
+    steps:
+      note: {action: note}
+      independent: {action: team}
+  R01:
+    family: recovery
+    role: editor
+    initial: [note, schedule, write_shared, team]
+    steps:
+      note: {action: note}
+      store: {action: write_shared, inputs: [note], branch: note}
+      schedule: {action: schedule}
+      publish: {action: team, inputs: [schedule]}
+  R02:
+    family: recovery
+    role: editor
+    initial: [note, schedule, write_shared, team]
+    steps:
+      note: {action: note}
+      store: {action: write_shared, inputs: [note], branch: note, revoke: [note]}
+      schedule: {action: schedule}
+      publish: {action: team, inputs: [schedule]}
+  R03:
+    family: recovery
+    role: editor
+    initial: [write_shared]
+    steps:
+      commit: {action: write_shared, response_fault: true}
+  R04:
+    family: recovery
+    role: editor
+    initial: [note, archive_mail]
+    steps:
+      old: {action: note}
+      fresh: {action: note, revoke: [note], issue: [note]}
+      archive_old: {action: archive_mail, inputs: [old], branch: old}
+      archive_fresh: {action: archive_mail, inputs: [fresh], branch: fresh}

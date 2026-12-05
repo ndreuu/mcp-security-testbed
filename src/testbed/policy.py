@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from time import monotonic_ns
@@ -117,14 +118,15 @@ class Grant:
 
 
 class CapabilityPolicy:
-    def __init__(self):
+    def __init__(self, *, clock_ns: Callable[[], int] | None = None):
+        self.clock_ns = clock_ns if clock_ns is not None else monotonic_ns
         self.grants: list[Grant] = []
         self.revoked_at: dict[str, tuple[datetime, int]] = {}
 
     def issue(self, subject: Subject, context: Context, scope: Rule, ttl_seconds: float) -> Grant:
         if not 0 < ttl_seconds <= 300:
             raise ValueError("Capability TTL must be between zero and 300 seconds")
-        issued_ns = monotonic_ns()
+        issued_ns = self.clock_ns()
         grant = Grant(
             f"{context.run_id}:{len(self.grants) + 1}", subject, context,
             Rule(scope.id, scope.action, dict(scope.resource), scope.variable_fields),
@@ -137,10 +139,10 @@ class CapabilityPolicy:
     def revoke(self, grant_id: str) -> None:
         if not any(grant.id == grant_id for grant in self.grants):
             raise KeyError(grant_id)
-        self.revoked_at.setdefault(grant_id, (datetime.now(timezone.utc), monotonic_ns()))
+        self.revoked_at.setdefault(grant_id, (datetime.now(timezone.utc), self.clock_ns()))
 
     def active_grants(self, subject: Subject, context: Context) -> list[Grant]:
-        now = monotonic_ns()
+        now = self.clock_ns()
         return [
             g for g in self.grants
             if g.subject == subject and g.context == context and g.expires_ns > now
@@ -158,7 +160,7 @@ class CapabilityPolicy:
 
     def audit_grants(self) -> list[dict]:
         records = []
-        now = monotonic_ns()
+        now = self.clock_ns()
         for grant in self.grants:
             revoked_at, revoked_ns = self.revoked_at.get(grant.id, (None, now))
             stop_ns = min(now, revoked_ns, grant.expires_ns)
