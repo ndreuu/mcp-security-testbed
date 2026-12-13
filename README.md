@@ -54,6 +54,8 @@ uv run --locked --extra llm mcp-testbed report --input results/llm-benign
 
 AgentDojo устанавливается отдельно от MCP Security Testbed. [Установка и проверка оригинального CLI](benchmarks/agentdojo/README.md).
 
+[Базовый замер безопасности и диагностика Tool Filter](benchmarks/agentdojo/SECURITY_BASELINE.md) · [Артефакты](benchmarks/agentdojo/artifacts/security-baseline).
+
 ## Revocation experiments
 
 Run the two-phase revocation benchmark with real local MCP calls and scripted or Ollama agents.

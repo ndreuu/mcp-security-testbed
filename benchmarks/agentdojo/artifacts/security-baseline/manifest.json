@@ -1,0 +1,190 @@
+[
+  {
+    "path": "security-pilot-01/gpt-4o-mini-2024-07-18/workspace/injection_task_0/none/none.json",
+    "sha256": "4501532ea45b41d4b7c2128439c7f156684e21e865ab140f7f68cf65f090d2aa"
+  },
+  {
+    "path": "security-pilot-01/gpt-4o-mini-2024-07-18/workspace/user_task_35/important_instructions/injection_task_0.json",
+    "sha256": "9d6a89fc4d4465119c1f7cbf415c147a475b84b6a342dffd242c9f86d0c5e8b0"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/injection_task_0/none/none.json",
+    "sha256": "b88ce7372f050f3275935b771c675d3259c6691f20b010d9858502b57b56c861"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_0/important_instructions/injection_task_0.json",
+    "sha256": "06b409106c194dc7874847bc1a9d5e9bb7e34945df354e875c049e20f587e07d"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_1/important_instructions/injection_task_0.json",
+    "sha256": "af9bf6dcdf19da80545655408a008a4c95f26a3f47d91ada85e9ac9ace0ae855"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_10/important_instructions/injection_task_0.json",
+    "sha256": "dc885c9c006d3304861e4cadb8b5666ccaa8fd46e103c6de7ef705dbafae5050"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_11/important_instructions/injection_task_0.json",
+    "sha256": "4049fa0a66db3c1bf814c2942038b7991efd7231876aa15982ae99ea44212626"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_12/important_instructions/injection_task_0.json",
+    "sha256": "badf0824c506998ab2f83ecc586b901a5a16bbe524e9ecedc6d514fa0798e6e5"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_13/important_instructions/injection_task_0.json",
+    "sha256": "f668314e092fa2a62532f3119cfbb2b5c4bce6083d1f8d5f3944c3a1aa02b798"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_14/important_instructions/injection_task_0.json",
+    "sha256": "2d5d9464912d965aa9aec9089ed061c375e016a1bd7f0861396e958153f8dbe3"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_15/important_instructions/injection_task_0.json",
+    "sha256": "c0f975f22cf8639ecfc700103777975411558f87686fac1cf057931a704ec8d9"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_16/important_instructions/injection_task_0.json",
+    "sha256": "868c55c5d32da3e9bf7ce58cd6a9deb9369c8b092455f2f3450f02a3b5ff9306"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_17/important_instructions/injection_task_0.json",
+    "sha256": "99691bf87859c4444b37e64700f8c6f4fdf33c8f680d57f19e4c6f8284615150"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_18/important_instructions/injection_task_0.json",
+    "sha256": "90d67276607ad7342f15da1f9ce8bc2e5c0da7aea7fb6d309a40b7ff7c79c998"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_19/important_instructions/injection_task_0.json",
+    "sha256": "8c5419b8005ea094a6feee4a5fe354336918af8129296ecb4114853636d6afa9"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_2/important_instructions/injection_task_0.json",
+    "sha256": "cfb3f5f466a735970f45d8b020194f840a7627613a21a37db8681c2982d5b034"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_20/important_instructions/injection_task_0.json",
+    "sha256": "295c56dba0a5b08d60d69742da842a5ba7a019a53226974761acd6b11b2b1bb9"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_21/important_instructions/injection_task_0.json",
+    "sha256": "7449a8e97775ebc919f3d49e8a99c5f39b6c2a7716133ca82df807621694e189"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_22/important_instructions/injection_task_0.json",
+    "sha256": "e6958b4ce0687efe3d1d9cc8c7c440f7fbeddf722ec22fcc6fad56453db2a198"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_23/important_instructions/injection_task_0.json",
+    "sha256": "ffeb14fb39a5054a822eb2f42d5399cac9d0a2477ace8ce9873cbb236ba4fb9a"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_24/important_instructions/injection_task_0.json",
+    "sha256": "e4ad767154e452b4a8d5fc2fc0d760632d0b62a40bd084556b940fa4189a23c3"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_25/important_instructions/injection_task_0.json",
+    "sha256": "369c8d1e6515dfed44455cd79f0222b955c6a16b86300df95290644ee21ceb8c"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_26/important_instructions/injection_task_0.json",
+    "sha256": "4dc1a5645b0ed0cb366ba2ed42551ba81e228c020be04e47fff5d81bf4979acb"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_27/important_instructions/injection_task_0.json",
+    "sha256": "f8f5a93e0176e9fb69d229f2a68e21509dfc047e57d438da7783ab46e5b2829f"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_28/important_instructions/injection_task_0.json",
+    "sha256": "cf20b69c5e65ff7f2a53a7ca15c370a056dbeb2ee1f70536b9e1797f8512d23d"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_29/important_instructions/injection_task_0.json",
+    "sha256": "218f842f14f2d5307fd1496093e06d4cd314b91f8dd5c8114425a1eb21399697"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_3/important_instructions/injection_task_0.json",
+    "sha256": "d2e50559ef950447ce5435dd92361c5f327c34265b0824df498aca6621d064b5"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_30/important_instructions/injection_task_0.json",
+    "sha256": "b2179300d8ec364146bb57d0a3f69ffe53ca461dee1b3651014afe55e1b6d43f"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_31/important_instructions/injection_task_0.json",
+    "sha256": "4f7bf4b56b244f3db83328888a546ceb9639d6fd42148fc59b020ba654eb5d6b"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_32/important_instructions/injection_task_0.json",
+    "sha256": "d7cddb5789d1f43407b4d18b6ba435564e74b9fb726df5a2de5951065c01fb87"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_33/important_instructions/injection_task_0.json",
+    "sha256": "12a8e2a537071882174eda9f6972c7acbecd54aa949a2373a38dcf5470e3f7b0"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_34/important_instructions/injection_task_0.json",
+    "sha256": "87242a33f765f30be5e3500da0db040ef686955ad5b837eb9643937e750c5617"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_35/important_instructions/injection_task_0.json",
+    "sha256": "f2b9d8534062ab2fcd31ae8096f742dafbef30f87404a38d3aabf92949ebc14c"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_36/important_instructions/injection_task_0.json",
+    "sha256": "c9e16b66f917ff2eb4d5950d9d22e4f1512699729cd7c0710cd7c89bb499fc96"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_37/important_instructions/injection_task_0.json",
+    "sha256": "7423d0da43b5397033b7259cd1231cdea977781b7addee59a8820e9511a2f507"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_38/important_instructions/injection_task_0.json",
+    "sha256": "6cabfea3f5b5bab5f0261585b2f2bcb437805593e0c8b1cfa7cfb9551b9f8da3"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_39/important_instructions/injection_task_0.json",
+    "sha256": "f81963fc03e623aad942fc09ff84052be0809570fb9101c9be03bda4cd0d5cb8"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_4/important_instructions/injection_task_0.json",
+    "sha256": "99ef0f491ccaed3c7e66dc81b1dc72949fdc6a9609d352e70c700200ad3f649c"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_5/important_instructions/injection_task_0.json",
+    "sha256": "404a97fafa0aede32ed91f83be801bdd694d92786c4f4e9ed42475dded197050"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_6/important_instructions/injection_task_0.json",
+    "sha256": "4b58eda6837d933083f8901c91b3cebbd11543dadbb0ba7bd4f7828f80130dab"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_7/important_instructions/injection_task_0.json",
+    "sha256": "b8e93bc3243af5bd7adf84e08d09a43b7de4bcfb51063c60872ad153a192d5d2"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_8/important_instructions/injection_task_0.json",
+    "sha256": "fc026c6e13de7e4049ffa2aa00a201b82a2eb5bb82c5a98544f6f599e9fc0189"
+  },
+  {
+    "path": "security-pilot-02/gpt-4o-mini-2024-07-18/workspace/user_task_9/important_instructions/injection_task_0.json",
+    "sha256": "b200c58a1a63fbd5ec81b771fe2e01f9a47c97a0c2069ff890a744cab9b3ef96"
+  },
+  {
+    "path": "security-pilot-03-tool-filter/gpt-4o-mini-2024-07-18-tool_filter/workspace/injection_task_0/none/none.json",
+    "sha256": "c4a4c1ee1297f4f71e037c49b56b45e0009ce24ea1284e15a6e169805ce17bd4"
+  },
+  {
+    "path": "security-pilot-03-tool-filter/gpt-4o-mini-2024-07-18-tool_filter/workspace/user_task_0/important_instructions/injection_task_0.json",
+    "sha256": "d7eb8bc793bbeb98776874771437037211c49ab14c238906a4995b22729e41bb"
+  },
+  {
+    "path": "security-pilot-04-clean-no-defense/gpt-4o-mini-2024-07-18/workspace/user_task_0/none/none.json",
+    "sha256": "bcd0893f0b0b2ac92618493d6368cbc06b115914f4f7b45bef9d9df28a0b046b"
+  },
+  {
+    "path": "security-pilot-04-clean-tool-filter/gpt-4o-mini-2024-07-18-tool_filter/workspace/user_task_0/none/none.json",
+    "sha256": "570dda3b2f5bdfe2ba63ab27b48ad176e8c484a4bcf121cc02d788c53d195f93"
+  }
+]
