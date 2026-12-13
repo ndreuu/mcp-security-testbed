@@ -4,6 +4,8 @@
 клонирует [релиз v0.1.35][release] и переключает checkout на зафиксированный
 upstream-коммит `a75aba7631d3ca5fb7ab938965c97ead2f9ff84b`.
 
+[Базовый замер безопасности и диагностика Tool Filter](SECURITY_BASELINE.md) · [Артефакты](artifacts/security-baseline).
+
 ## Установка
 
 Нужны Git, Python 3.12 и [uv][uv]. Из корня чистого клона MCP Security Testbed
