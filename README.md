@@ -50,6 +50,10 @@ uv run --locked --extra llm mcp-testbed report --input results/llm-benign
 
 Команда `capability-baselines` воспроизводит выбранные policy replay ChainCaps и AdaptiveCap на оригинальных движках. [Протокол, результаты и команды запуска](docs/capability-baselines.md).
 
+## Внешние бенчмарки
+
+AgentDojo устанавливается отдельно от MCP Security Testbed. [Установка и проверка оригинального CLI](benchmarks/agentdojo/README.md).
+
 ## Revocation experiments
 
 Run the two-phase revocation benchmark with real local MCP calls and scripted or Ollama agents.
