@@ -6,6 +6,9 @@ import sys
 from pathlib import Path
 from uuid import uuid4
 
+if __name__ == "__main__":
+    sys.dont_write_bytecode = True
+
 if __package__:
     from .runner.executor import execute
     from .runner.models import RunSpec
@@ -45,7 +48,7 @@ def main(argv=None) -> int:
     except ValueError as exc:
         parser.error(str(exc))
     if not launch:
-        print("Dry run. Working directory:", plan.cwd)
+        print("Dry run. Working directory:", plan.execution_cwd or plan.cwd)
         print(shlex.join([*(f"{k}={v}" for k, v in plan.env.items()), *plan.argv]))
         return 0
     try:

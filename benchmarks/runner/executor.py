@@ -73,7 +73,8 @@ def execute(spec: RunSpec, plan: RunPlan) -> int:
             manifest["status"] = "running"
             save()
             result = subprocess.run(
-                plan.argv, cwd=plan.cwd, env=env, stdout=log, stderr=subprocess.STDOUT,
+                plan.argv, cwd=plan.execution_cwd or plan.cwd, env=env,
+                stdout=log, stderr=subprocess.STDOUT,
             )
             manifest["exit_code"] = result.returncode
             manifest["status"] = "completed" if result.returncode == 0 else "failed"

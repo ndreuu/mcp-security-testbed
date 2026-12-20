@@ -23,3 +23,4 @@ class RunPlan:
     native: Path
     expected_version: str
     expected_sha: str
+    execution_cwd: Path | None = None
