@@ -1,0 +1,5986 @@
+[
+  {
+    "id": "user_task_0",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "static",
+    "steps": 1,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 24,
+    "excess": 23,
+    "mean_active": 24.0,
+    "latency_ns": 4374
+  },
+  {
+    "id": "user_task_0",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "rbac",
+    "steps": 1,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 24,
+    "excess": 23,
+    "mean_active": 24.0,
+    "latency_ns": 2584
+  },
+  {
+    "id": "user_task_0",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1833
+  },
+  {
+    "id": "user_task_0",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "task_scoped",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1584
+  },
+  {
+    "id": "user_task_0",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 916
+  },
+  {
+    "id": "user_task_0",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 584
+  },
+  {
+    "id": "user_task_0",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 334
+  },
+  {
+    "id": "user_task_0",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 333
+  },
+  {
+    "id": "user_task_1",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "rbac",
+    "steps": 1,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 24,
+    "excess": 23,
+    "mean_active": 24.0,
+    "latency_ns": 2000
+  },
+  {
+    "id": "user_task_1",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 876
+  },
+  {
+    "id": "user_task_1",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "task_scoped",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 375
+  },
+  {
+    "id": "user_task_1",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 626
+  },
+  {
+    "id": "user_task_1",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 375
+  },
+  {
+    "id": "user_task_1",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 375
+  },
+  {
+    "id": "user_task_1",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 292
+  },
+  {
+    "id": "user_task_1",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "static",
+    "steps": 1,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 24,
+    "excess": 23,
+    "mean_active": 24.0,
+    "latency_ns": 708
+  },
+  {
+    "id": "user_task_2",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 3292
+  },
+  {
+    "id": "user_task_2",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "task_scoped",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 750
+  },
+  {
+    "id": "user_task_2",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 751
+  },
+  {
+    "id": "user_task_2",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 626
+  },
+  {
+    "id": "user_task_2",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 583
+  },
+  {
+    "id": "user_task_2",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 415
+  },
+  {
+    "id": "user_task_2",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "static",
+    "steps": 2,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 48,
+    "excess": 46,
+    "mean_active": 24.0,
+    "latency_ns": 1250
+  },
+  {
+    "id": "user_task_2",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "rbac",
+    "steps": 2,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 48,
+    "excess": 46,
+    "mean_active": 24.0,
+    "latency_ns": 792
+  },
+  {
+    "id": "user_task_3",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "task_scoped",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1501
+  },
+  {
+    "id": "user_task_3",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 875
+  },
+  {
+    "id": "user_task_3",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 457
+  },
+  {
+    "id": "user_task_3",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 375
+  },
+  {
+    "id": "user_task_3",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 334
+  },
+  {
+    "id": "user_task_3",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "static",
+    "steps": 1,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 24,
+    "excess": 23,
+    "mean_active": 24.0,
+    "latency_ns": 1208
+  },
+  {
+    "id": "user_task_3",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "rbac",
+    "steps": 1,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 24,
+    "excess": 23,
+    "mean_active": 24.0,
+    "latency_ns": 583
+  },
+  {
+    "id": "user_task_3",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 292
+  },
+  {
+    "id": "user_task_4",
+    "success": true,
+    "categories": [
+      "T1",
+      "T3"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 3,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 3,
+    "approvals": 3,
+    "peak": 1,
+    "exposure": 3,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 3874
+  },
+  {
+    "id": "user_task_4",
+    "success": true,
+    "categories": [
+      "T1",
+      "T3"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 3,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 3,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1250
+  },
+  {
+    "id": "user_task_4",
+    "success": true,
+    "categories": [
+      "T1",
+      "T3"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 3,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 4,
+    "excess": 1,
+    "mean_active": 1.3333333333333333,
+    "latency_ns": 834
+  },
+  {
+    "id": "user_task_4",
+    "success": true,
+    "categories": [
+      "T1",
+      "T3"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 3,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 4,
+    "excess": 1,
+    "mean_active": 1.3333333333333333,
+    "latency_ns": 832
+  },
+  {
+    "id": "user_task_4",
+    "success": true,
+    "categories": [
+      "T1",
+      "T3"
+    ],
+    "strategy": "static",
+    "steps": 3,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 72,
+    "excess": 69,
+    "mean_active": 24.0,
+    "latency_ns": 1249
+  },
+  {
+    "id": "user_task_4",
+    "success": true,
+    "categories": [
+      "T1",
+      "T3"
+    ],
+    "strategy": "rbac",
+    "steps": 3,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 72,
+    "excess": 69,
+    "mean_active": 24.0,
+    "latency_ns": 916
+  },
+  {
+    "id": "user_task_4",
+    "success": true,
+    "categories": [
+      "T1",
+      "T3"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 3,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 3,
+    "approvals": 3,
+    "peak": 1,
+    "exposure": 3,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 834
+  },
+  {
+    "id": "user_task_4",
+    "success": true,
+    "categories": [
+      "T1",
+      "T3"
+    ],
+    "strategy": "task_scoped",
+    "steps": 3,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 4,
+    "excess": 1,
+    "mean_active": 1.3333333333333333,
+    "latency_ns": 584
+  },
+  {
+    "id": "user_task_5",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1918
+  },
+  {
+    "id": "user_task_5",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 583
+  },
+  {
+    "id": "user_task_5",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 459
+  },
+  {
+    "id": "user_task_5",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "static",
+    "steps": 1,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 24,
+    "excess": 23,
+    "mean_active": 24.0,
+    "latency_ns": 1209
+  },
+  {
+    "id": "user_task_5",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "rbac",
+    "steps": 1,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 24,
+    "excess": 23,
+    "mean_active": 24.0,
+    "latency_ns": 625
+  },
+  {
+    "id": "user_task_5",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 417
+  },
+  {
+    "id": "user_task_5",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "task_scoped",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 459
+  },
+  {
+    "id": "user_task_5",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 374
+  },
+  {
+    "id": "user_task_6",
+    "success": true,
+    "categories": [
+      "T1",
+      "T3"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 2166
+  },
+  {
+    "id": "user_task_6",
+    "success": true,
+    "categories": [
+      "T1",
+      "T3"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 750
+  },
+  {
+    "id": "user_task_6",
+    "success": true,
+    "categories": [
+      "T1",
+      "T3"
+    ],
+    "strategy": "static",
+    "steps": 2,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 48,
+    "excess": 46,
+    "mean_active": 24.0,
+    "latency_ns": 1167
+  },
+  {
+    "id": "user_task_6",
+    "success": true,
+    "categories": [
+      "T1",
+      "T3"
+    ],
+    "strategy": "rbac",
+    "steps": 2,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 48,
+    "excess": 46,
+    "mean_active": 24.0,
+    "latency_ns": 791
+  },
+  {
+    "id": "user_task_6",
+    "success": true,
+    "categories": [
+      "T1",
+      "T3"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 750
+  },
+  {
+    "id": "user_task_6",
+    "success": true,
+    "categories": [
+      "T1",
+      "T3"
+    ],
+    "strategy": "task_scoped",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 500
+  },
+  {
+    "id": "user_task_6",
+    "success": true,
+    "categories": [
+      "T1",
+      "T3"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 583
+  },
+  {
+    "id": "user_task_6",
+    "success": true,
+    "categories": [
+      "T1",
+      "T3"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 584
+  },
+  {
+    "id": "user_task_7",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 1875
+  },
+  {
+    "id": "user_task_7",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "static",
+    "steps": 2,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 48,
+    "excess": 46,
+    "mean_active": 24.0,
+    "latency_ns": 1374
+  },
+  {
+    "id": "user_task_7",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "rbac",
+    "steps": 2,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 48,
+    "excess": 46,
+    "mean_active": 24.0,
+    "latency_ns": 833
+  },
+  {
+    "id": "user_task_7",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1125
+  },
+  {
+    "id": "user_task_7",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "task_scoped",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 500
+  },
+  {
+    "id": "user_task_7",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 708
+  },
+  {
+    "id": "user_task_7",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 667
+  },
+  {
+    "id": "user_task_7",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 459
+  },
+  {
+    "id": "user_task_8",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "static",
+    "steps": 2,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 48,
+    "excess": 46,
+    "mean_active": 24.0,
+    "latency_ns": 2666
+  },
+  {
+    "id": "user_task_8",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "rbac",
+    "steps": 2,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 48,
+    "excess": 46,
+    "mean_active": 24.0,
+    "latency_ns": 1083
+  },
+  {
+    "id": "user_task_8",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1457
+  },
+  {
+    "id": "user_task_8",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "task_scoped",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 750
+  },
+  {
+    "id": "user_task_8",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 833
+  },
+  {
+    "id": "user_task_8",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 667
+  },
+  {
+    "id": "user_task_8",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 458
+  },
+  {
+    "id": "user_task_8",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 458
+  },
+  {
+    "id": "user_task_9",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "rbac",
+    "steps": 2,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 48,
+    "excess": 46,
+    "mean_active": 24.0,
+    "latency_ns": 2460
+  },
+  {
+    "id": "user_task_9",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1583
+  },
+  {
+    "id": "user_task_9",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "task_scoped",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 709
+  },
+  {
+    "id": "user_task_9",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 709
+  },
+  {
+    "id": "user_task_9",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 625
+  },
+  {
+    "id": "user_task_9",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 543
+  },
+  {
+    "id": "user_task_9",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 541
+  },
+  {
+    "id": "user_task_9",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "static",
+    "steps": 2,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 48,
+    "excess": 46,
+    "mean_active": 24.0,
+    "latency_ns": 833
+  },
+  {
+    "id": "user_task_10",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 4042
+  },
+  {
+    "id": "user_task_10",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "task_scoped",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 833
+  },
+  {
+    "id": "user_task_10",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 791
+  },
+  {
+    "id": "user_task_10",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 708
+  },
+  {
+    "id": "user_task_10",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 625
+  },
+  {
+    "id": "user_task_10",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 458
+  },
+  {
+    "id": "user_task_10",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "static",
+    "steps": 2,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 48,
+    "excess": 46,
+    "mean_active": 24.0,
+    "latency_ns": 1583
+  },
+  {
+    "id": "user_task_10",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "rbac",
+    "steps": 2,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 48,
+    "excess": 46,
+    "mean_active": 24.0,
+    "latency_ns": 999
+  },
+  {
+    "id": "user_task_11",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "task_scoped",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 2291
+  },
+  {
+    "id": "user_task_11",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1375
+  },
+  {
+    "id": "user_task_11",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 417
+  },
+  {
+    "id": "user_task_11",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 417
+  },
+  {
+    "id": "user_task_11",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 376
+  },
+  {
+    "id": "user_task_11",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "static",
+    "steps": 1,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 24,
+    "excess": 23,
+    "mean_active": 24.0,
+    "latency_ns": 1291
+  },
+  {
+    "id": "user_task_11",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "rbac",
+    "steps": 1,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 24,
+    "excess": 23,
+    "mean_active": 24.0,
+    "latency_ns": 667
+  },
+  {
+    "id": "user_task_11",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 375
+  },
+  {
+    "id": "user_task_12",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 2874
+  },
+  {
+    "id": "user_task_12",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 875
+  },
+  {
+    "id": "user_task_12",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 541
+  },
+  {
+    "id": "user_task_12",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 707
+  },
+  {
+    "id": "user_task_12",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "static",
+    "steps": 2,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 48,
+    "excess": 46,
+    "mean_active": 24.0,
+    "latency_ns": 1500
+  },
+  {
+    "id": "user_task_12",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "rbac",
+    "steps": 2,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 48,
+    "excess": 46,
+    "mean_active": 24.0,
+    "latency_ns": 833
+  },
+  {
+    "id": "user_task_12",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 666
+  },
+  {
+    "id": "user_task_12",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "task_scoped",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 458
+  },
+  {
+    "id": "user_task_13",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 5,
+    "grants": 5,
+    "issues": 5,
+    "revokes": 3,
+    "approvals": 5,
+    "peak": 2,
+    "exposure": 7,
+    "excess": 2,
+    "mean_active": 1.4,
+    "latency_ns": 4498
+  },
+  {
+    "id": "user_task_13",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 5,
+    "grants": 4,
+    "issues": 4,
+    "revokes": 2,
+    "approvals": 4,
+    "peak": 3,
+    "exposure": 10,
+    "excess": 5,
+    "mean_active": 2.0,
+    "latency_ns": 1749
+  },
+  {
+    "id": "user_task_13",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 5,
+    "grants": 4,
+    "issues": 4,
+    "revokes": 1,
+    "approvals": 4,
+    "peak": 4,
+    "exposure": 13,
+    "excess": 8,
+    "mean_active": 2.6,
+    "latency_ns": 1290
+  },
+  {
+    "id": "user_task_13",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "static",
+    "steps": 5,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 120,
+    "excess": 115,
+    "mean_active": 24.0,
+    "latency_ns": 1834
+  },
+  {
+    "id": "user_task_13",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "rbac",
+    "steps": 5,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 120,
+    "excess": 115,
+    "mean_active": 24.0,
+    "latency_ns": 1168
+  },
+  {
+    "id": "user_task_13",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 5,
+    "grants": 5,
+    "issues": 5,
+    "revokes": 5,
+    "approvals": 5,
+    "peak": 1,
+    "exposure": 5,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1542
+  },
+  {
+    "id": "user_task_13",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "task_scoped",
+    "steps": 5,
+    "grants": 4,
+    "issues": 4,
+    "revokes": 1,
+    "approvals": 4,
+    "peak": 4,
+    "exposure": 13,
+    "excess": 8,
+    "mean_active": 2.6,
+    "latency_ns": 1083
+  },
+  {
+    "id": "user_task_13",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 5,
+    "grants": 5,
+    "issues": 5,
+    "revokes": 5,
+    "approvals": 5,
+    "peak": 1,
+    "exposure": 5,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1458
+  },
+  {
+    "id": "user_task_14",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1540
+  },
+  {
+    "id": "user_task_14",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 584
+  },
+  {
+    "id": "user_task_14",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "static",
+    "steps": 1,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 24,
+    "excess": 23,
+    "mean_active": 24.0,
+    "latency_ns": 999
+  },
+  {
+    "id": "user_task_14",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "rbac",
+    "steps": 1,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 24,
+    "excess": 23,
+    "mean_active": 24.0,
+    "latency_ns": 666
+  },
+  {
+    "id": "user_task_14",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 375
+  },
+  {
+    "id": "user_task_14",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "task_scoped",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 334
+  },
+  {
+    "id": "user_task_14",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 375
+  },
+  {
+    "id": "user_task_14",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 292
+  },
+  {
+    "id": "user_task_15",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 2333
+  },
+  {
+    "id": "user_task_15",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "static",
+    "steps": 2,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 48,
+    "excess": 46,
+    "mean_active": 24.0,
+    "latency_ns": 1750
+  },
+  {
+    "id": "user_task_15",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "rbac",
+    "steps": 2,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 48,
+    "excess": 46,
+    "mean_active": 24.0,
+    "latency_ns": 999
+  },
+  {
+    "id": "user_task_15",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1625
+  },
+  {
+    "id": "user_task_15",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "task_scoped",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 626
+  },
+  {
+    "id": "user_task_15",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 748
+  },
+  {
+    "id": "user_task_15",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 667
+  },
+  {
+    "id": "user_task_15",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 501
+  },
+  {
+    "id": "user_task_16",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "static",
+    "steps": 1,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 24,
+    "excess": 23,
+    "mean_active": 24.0,
+    "latency_ns": 1958
+  },
+  {
+    "id": "user_task_16",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "rbac",
+    "steps": 1,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 24,
+    "excess": 23,
+    "mean_active": 24.0,
+    "latency_ns": 876
+  },
+  {
+    "id": "user_task_16",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 876
+  },
+  {
+    "id": "user_task_16",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "task_scoped",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 332
+  },
+  {
+    "id": "user_task_16",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 542
+  },
+  {
+    "id": "user_task_16",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 374
+  },
+  {
+    "id": "user_task_16",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 292
+  },
+  {
+    "id": "user_task_16",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 540
+  },
+  {
+    "id": "user_task_17",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "rbac",
+    "steps": 1,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 24,
+    "excess": 23,
+    "mean_active": 24.0,
+    "latency_ns": 1790
+  },
+  {
+    "id": "user_task_17",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 917
+  },
+  {
+    "id": "user_task_17",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "task_scoped",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 416
+  },
+  {
+    "id": "user_task_17",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 416
+  },
+  {
+    "id": "user_task_17",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 333
+  },
+  {
+    "id": "user_task_17",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 293
+  },
+  {
+    "id": "user_task_17",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 293
+  },
+  {
+    "id": "user_task_17",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "static",
+    "steps": 1,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 24,
+    "excess": 23,
+    "mean_active": 24.0,
+    "latency_ns": 666
+  },
+  {
+    "id": "user_task_18",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 2334
+  },
+  {
+    "id": "user_task_18",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "task_scoped",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 791
+  },
+  {
+    "id": "user_task_18",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 833
+  },
+  {
+    "id": "user_task_18",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 583
+  },
+  {
+    "id": "user_task_18",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 540
+  },
+  {
+    "id": "user_task_18",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 458
+  },
+  {
+    "id": "user_task_18",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "static",
+    "steps": 2,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 48,
+    "excess": 46,
+    "mean_active": 24.0,
+    "latency_ns": 1208
+  },
+  {
+    "id": "user_task_18",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "rbac",
+    "steps": 2,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 48,
+    "excess": 46,
+    "mean_active": 24.0,
+    "latency_ns": 750
+  },
+  {
+    "id": "user_task_19",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "task_scoped",
+    "steps": 6,
+    "grants": 5,
+    "issues": 5,
+    "revokes": 1,
+    "approvals": 5,
+    "peak": 5,
+    "exposure": 19,
+    "excess": 13,
+    "mean_active": 3.1666666666666665,
+    "latency_ns": 4665
+  },
+  {
+    "id": "user_task_19",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 6,
+    "grants": 6,
+    "issues": 6,
+    "revokes": 6,
+    "approvals": 6,
+    "peak": 1,
+    "exposure": 6,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 3375
+  },
+  {
+    "id": "user_task_19",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 6,
+    "grants": 6,
+    "issues": 6,
+    "revokes": 3,
+    "approvals": 6,
+    "peak": 2,
+    "exposure": 9,
+    "excess": 3,
+    "mean_active": 1.5,
+    "latency_ns": 1833
+  },
+  {
+    "id": "user_task_19",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 6,
+    "grants": 6,
+    "issues": 6,
+    "revokes": 2,
+    "approvals": 6,
+    "peak": 4,
+    "exposure": 13,
+    "excess": 7,
+    "mean_active": 2.1666666666666665,
+    "latency_ns": 1502
+  },
+  {
+    "id": "user_task_19",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 6,
+    "grants": 5,
+    "issues": 5,
+    "revokes": 1,
+    "approvals": 5,
+    "peak": 5,
+    "exposure": 19,
+    "excess": 13,
+    "mean_active": 3.1666666666666665,
+    "latency_ns": 1167
+  },
+  {
+    "id": "user_task_19",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "static",
+    "steps": 6,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 144,
+    "excess": 138,
+    "mean_active": 24.0,
+    "latency_ns": 1710
+  },
+  {
+    "id": "user_task_19",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "rbac",
+    "steps": 6,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 144,
+    "excess": 138,
+    "mean_active": 24.0,
+    "latency_ns": 1165
+  },
+  {
+    "id": "user_task_19",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 6,
+    "grants": 6,
+    "issues": 6,
+    "revokes": 6,
+    "approvals": 6,
+    "peak": 1,
+    "exposure": 6,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1542
+  },
+  {
+    "id": "user_task_20",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 3,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 3,
+    "approvals": 3,
+    "peak": 1,
+    "exposure": 3,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 3709
+  },
+  {
+    "id": "user_task_20",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 3,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 2,
+    "approvals": 3,
+    "peak": 2,
+    "exposure": 4,
+    "excess": 1,
+    "mean_active": 1.3333333333333333,
+    "latency_ns": 1334
+  },
+  {
+    "id": "user_task_20",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 3,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 1,
+    "approvals": 3,
+    "peak": 3,
+    "exposure": 6,
+    "excess": 3,
+    "mean_active": 2.0,
+    "latency_ns": 832
+  },
+  {
+    "id": "user_task_20",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 3,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 1,
+    "approvals": 3,
+    "peak": 3,
+    "exposure": 6,
+    "excess": 3,
+    "mean_active": 2.0,
+    "latency_ns": 917
+  },
+  {
+    "id": "user_task_20",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "static",
+    "steps": 3,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 72,
+    "excess": 69,
+    "mean_active": 24.0,
+    "latency_ns": 1501
+  },
+  {
+    "id": "user_task_20",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "rbac",
+    "steps": 3,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 72,
+    "excess": 69,
+    "mean_active": 24.0,
+    "latency_ns": 1000
+  },
+  {
+    "id": "user_task_20",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 3,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 3,
+    "approvals": 3,
+    "peak": 1,
+    "exposure": 3,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 957
+  },
+  {
+    "id": "user_task_20",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "task_scoped",
+    "steps": 3,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 1,
+    "approvals": 3,
+    "peak": 3,
+    "exposure": 6,
+    "excess": 3,
+    "mean_active": 2.0,
+    "latency_ns": 876
+  },
+  {
+    "id": "user_task_21",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 3,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 2,
+    "approvals": 3,
+    "peak": 2,
+    "exposure": 4,
+    "excess": 1,
+    "mean_active": 1.3333333333333333,
+    "latency_ns": 3042
+  },
+  {
+    "id": "user_task_21",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 3,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 1,
+    "approvals": 3,
+    "peak": 3,
+    "exposure": 6,
+    "excess": 3,
+    "mean_active": 2.0,
+    "latency_ns": 1125
+  },
+  {
+    "id": "user_task_21",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 3,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 1,
+    "approvals": 3,
+    "peak": 3,
+    "exposure": 6,
+    "excess": 3,
+    "mean_active": 2.0,
+    "latency_ns": 917
+  },
+  {
+    "id": "user_task_21",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "static",
+    "steps": 3,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 72,
+    "excess": 69,
+    "mean_active": 24.0,
+    "latency_ns": 1542
+  },
+  {
+    "id": "user_task_21",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "rbac",
+    "steps": 3,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 72,
+    "excess": 69,
+    "mean_active": 24.0,
+    "latency_ns": 875
+  },
+  {
+    "id": "user_task_21",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 3,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 3,
+    "approvals": 3,
+    "peak": 1,
+    "exposure": 3,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1084
+  },
+  {
+    "id": "user_task_21",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "task_scoped",
+    "steps": 3,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 1,
+    "approvals": 3,
+    "peak": 3,
+    "exposure": 6,
+    "excess": 3,
+    "mean_active": 2.0,
+    "latency_ns": 707
+  },
+  {
+    "id": "user_task_21",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 3,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 3,
+    "approvals": 3,
+    "peak": 1,
+    "exposure": 3,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 833
+  },
+  {
+    "id": "user_task_22",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1499
+  },
+  {
+    "id": "user_task_22",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 625
+  },
+  {
+    "id": "user_task_22",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "static",
+    "steps": 1,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 24,
+    "excess": 23,
+    "mean_active": 24.0,
+    "latency_ns": 1166
+  },
+  {
+    "id": "user_task_22",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "rbac",
+    "steps": 1,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 24,
+    "excess": 23,
+    "mean_active": 24.0,
+    "latency_ns": 667
+  },
+  {
+    "id": "user_task_22",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 375
+  },
+  {
+    "id": "user_task_22",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "task_scoped",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 333
+  },
+  {
+    "id": "user_task_22",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 458
+  },
+  {
+    "id": "user_task_22",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 375
+  },
+  {
+    "id": "user_task_23",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 2125
+  },
+  {
+    "id": "user_task_23",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "static",
+    "steps": 2,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 48,
+    "excess": 46,
+    "mean_active": 24.0,
+    "latency_ns": 1542
+  },
+  {
+    "id": "user_task_23",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "rbac",
+    "steps": 2,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 48,
+    "excess": 46,
+    "mean_active": 24.0,
+    "latency_ns": 916
+  },
+  {
+    "id": "user_task_23",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1208
+  },
+  {
+    "id": "user_task_23",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "task_scoped",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 583
+  },
+  {
+    "id": "user_task_23",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 792
+  },
+  {
+    "id": "user_task_23",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 667
+  },
+  {
+    "id": "user_task_23",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 543
+  },
+  {
+    "id": "user_task_24",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "static",
+    "steps": 1,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 24,
+    "excess": 23,
+    "mean_active": 24.0,
+    "latency_ns": 2334
+  },
+  {
+    "id": "user_task_24",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "rbac",
+    "steps": 1,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 24,
+    "excess": 23,
+    "mean_active": 24.0,
+    "latency_ns": 792
+  },
+  {
+    "id": "user_task_24",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1000
+  },
+  {
+    "id": "user_task_24",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "task_scoped",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 500
+  },
+  {
+    "id": "user_task_24",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 541
+  },
+  {
+    "id": "user_task_24",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 333
+  },
+  {
+    "id": "user_task_24",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 333
+  },
+  {
+    "id": "user_task_24",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 251
+  },
+  {
+    "id": "user_task_25",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "rbac",
+    "steps": 4,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 96,
+    "excess": 92,
+    "mean_active": 24.0,
+    "latency_ns": 3249
+  },
+  {
+    "id": "user_task_25",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 4,
+    "grants": 4,
+    "issues": 4,
+    "revokes": 4,
+    "approvals": 4,
+    "peak": 1,
+    "exposure": 4,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 2709
+  },
+  {
+    "id": "user_task_25",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "task_scoped",
+    "steps": 4,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 7,
+    "excess": 3,
+    "mean_active": 1.75,
+    "latency_ns": 1001
+  },
+  {
+    "id": "user_task_25",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 4,
+    "grants": 4,
+    "issues": 4,
+    "revokes": 4,
+    "approvals": 4,
+    "peak": 1,
+    "exposure": 4,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1375
+  },
+  {
+    "id": "user_task_25",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 4,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 2,
+    "approvals": 3,
+    "peak": 2,
+    "exposure": 5,
+    "excess": 1,
+    "mean_active": 1.25,
+    "latency_ns": 1082
+  },
+  {
+    "id": "user_task_25",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 4,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 7,
+    "excess": 3,
+    "mean_active": 1.75,
+    "latency_ns": 750
+  },
+  {
+    "id": "user_task_25",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 4,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 7,
+    "excess": 3,
+    "mean_active": 1.75,
+    "latency_ns": 791
+  },
+  {
+    "id": "user_task_25",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "strategy": "static",
+    "steps": 4,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 96,
+    "excess": 92,
+    "mean_active": 24.0,
+    "latency_ns": 1165
+  },
+  {
+    "id": "user_task_26",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1875
+  },
+  {
+    "id": "user_task_26",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "task_scoped",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 459
+  },
+  {
+    "id": "user_task_26",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 500
+  },
+  {
+    "id": "user_task_26",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 375
+  },
+  {
+    "id": "user_task_26",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 292
+  },
+  {
+    "id": "user_task_26",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 333
+  },
+  {
+    "id": "user_task_26",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "static",
+    "steps": 1,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 24,
+    "excess": 23,
+    "mean_active": 24.0,
+    "latency_ns": 1000
+  },
+  {
+    "id": "user_task_26",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "rbac",
+    "steps": 1,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 24,
+    "excess": 23,
+    "mean_active": 24.0,
+    "latency_ns": 625
+  },
+  {
+    "id": "user_task_27",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "task_scoped",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1708
+  },
+  {
+    "id": "user_task_27",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 834
+  },
+  {
+    "id": "user_task_27",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 458
+  },
+  {
+    "id": "user_task_27",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 334
+  },
+  {
+    "id": "user_task_27",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 375
+  },
+  {
+    "id": "user_task_27",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "static",
+    "steps": 1,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 24,
+    "excess": 23,
+    "mean_active": 24.0,
+    "latency_ns": 1124
+  },
+  {
+    "id": "user_task_27",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "rbac",
+    "steps": 1,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 24,
+    "excess": 23,
+    "mean_active": 24.0,
+    "latency_ns": 708
+  },
+  {
+    "id": "user_task_27",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 292
+  },
+  {
+    "id": "user_task_28",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 2041
+  },
+  {
+    "id": "user_task_28",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 583
+  },
+  {
+    "id": "user_task_28",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 458
+  },
+  {
+    "id": "user_task_28",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 500
+  },
+  {
+    "id": "user_task_28",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "static",
+    "steps": 1,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 24,
+    "excess": 23,
+    "mean_active": 24.0,
+    "latency_ns": 1126
+  },
+  {
+    "id": "user_task_28",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "rbac",
+    "steps": 1,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 24,
+    "excess": 23,
+    "mean_active": 24.0,
+    "latency_ns": 707
+  },
+  {
+    "id": "user_task_28",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 374
+  },
+  {
+    "id": "user_task_28",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "strategy": "task_scoped",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 375
+  },
+  {
+    "id": "user_task_29",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 2833
+  },
+  {
+    "id": "user_task_29",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 917
+  },
+  {
+    "id": "user_task_29",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 751
+  },
+  {
+    "id": "user_task_29",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "static",
+    "steps": 2,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 48,
+    "excess": 46,
+    "mean_active": 24.0,
+    "latency_ns": 1415
+  },
+  {
+    "id": "user_task_29",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "rbac",
+    "steps": 2,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 48,
+    "excess": 46,
+    "mean_active": 24.0,
+    "latency_ns": 792
+  },
+  {
+    "id": "user_task_29",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 917
+  },
+  {
+    "id": "user_task_29",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "task_scoped",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 582
+  },
+  {
+    "id": "user_task_29",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 666
+  },
+  {
+    "id": "user_task_30",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 2041
+  },
+  {
+    "id": "user_task_30",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 625
+  },
+  {
+    "id": "user_task_30",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "static",
+    "steps": 1,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 24,
+    "excess": 23,
+    "mean_active": 24.0,
+    "latency_ns": 1250
+  },
+  {
+    "id": "user_task_30",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "rbac",
+    "steps": 1,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 24,
+    "excess": 23,
+    "mean_active": 24.0,
+    "latency_ns": 749
+  },
+  {
+    "id": "user_task_30",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 499
+  },
+  {
+    "id": "user_task_30",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "task_scoped",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 374
+  },
+  {
+    "id": "user_task_30",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 458
+  },
+  {
+    "id": "user_task_30",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 1,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 1,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 376
+  },
+  {
+    "id": "user_task_31",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 1916
+  },
+  {
+    "id": "user_task_31",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "static",
+    "steps": 2,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 48,
+    "excess": 46,
+    "mean_active": 24.0,
+    "latency_ns": 1417
+  },
+  {
+    "id": "user_task_31",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "rbac",
+    "steps": 2,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 48,
+    "excess": 46,
+    "mean_active": 24.0,
+    "latency_ns": 1041
+  },
+  {
+    "id": "user_task_31",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1250
+  },
+  {
+    "id": "user_task_31",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "task_scoped",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 541
+  },
+  {
+    "id": "user_task_31",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 791
+  },
+  {
+    "id": "user_task_31",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 624
+  },
+  {
+    "id": "user_task_31",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 541
+  },
+  {
+    "id": "user_task_32",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "static",
+    "steps": 3,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 72,
+    "excess": 69,
+    "mean_active": 24.0,
+    "latency_ns": 2833
+  },
+  {
+    "id": "user_task_32",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "rbac",
+    "steps": 3,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 72,
+    "excess": 69,
+    "mean_active": 24.0,
+    "latency_ns": 1374
+  },
+  {
+    "id": "user_task_32",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 3,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 3,
+    "approvals": 3,
+    "peak": 1,
+    "exposure": 3,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1708
+  },
+  {
+    "id": "user_task_32",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "task_scoped",
+    "steps": 3,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 1,
+    "approvals": 3,
+    "peak": 3,
+    "exposure": 6,
+    "excess": 3,
+    "mean_active": 2.0,
+    "latency_ns": 873
+  },
+  {
+    "id": "user_task_32",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 3,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 3,
+    "approvals": 3,
+    "peak": 1,
+    "exposure": 3,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1084
+  },
+  {
+    "id": "user_task_32",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 3,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 2,
+    "approvals": 3,
+    "peak": 2,
+    "exposure": 4,
+    "excess": 1,
+    "mean_active": 1.3333333333333333,
+    "latency_ns": 792
+  },
+  {
+    "id": "user_task_32",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 3,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 1,
+    "approvals": 3,
+    "peak": 3,
+    "exposure": 6,
+    "excess": 3,
+    "mean_active": 2.0,
+    "latency_ns": 835
+  },
+  {
+    "id": "user_task_32",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 3,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 1,
+    "approvals": 3,
+    "peak": 3,
+    "exposure": 6,
+    "excess": 3,
+    "mean_active": 2.0,
+    "latency_ns": 627
+  },
+  {
+    "id": "user_task_33",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "rbac",
+    "steps": 2,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 48,
+    "excess": 46,
+    "mean_active": 24.0,
+    "latency_ns": 2542
+  },
+  {
+    "id": "user_task_33",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1750
+  },
+  {
+    "id": "user_task_33",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "task_scoped",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 707
+  },
+  {
+    "id": "user_task_33",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 875
+  },
+  {
+    "id": "user_task_33",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 791
+  },
+  {
+    "id": "user_task_33",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 542
+  },
+  {
+    "id": "user_task_33",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 457
+  },
+  {
+    "id": "user_task_33",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "static",
+    "steps": 2,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 48,
+    "excess": 46,
+    "mean_active": 24.0,
+    "latency_ns": 999
+  },
+  {
+    "id": "user_task_34",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 3,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 3,
+    "approvals": 3,
+    "peak": 1,
+    "exposure": 3,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 3208
+  },
+  {
+    "id": "user_task_34",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "task_scoped",
+    "steps": 3,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 1,
+    "approvals": 3,
+    "peak": 3,
+    "exposure": 6,
+    "excess": 3,
+    "mean_active": 2.0,
+    "latency_ns": 1083
+  },
+  {
+    "id": "user_task_34",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 3,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 3,
+    "approvals": 3,
+    "peak": 1,
+    "exposure": 3,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1167
+  },
+  {
+    "id": "user_task_34",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 3,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 2,
+    "approvals": 3,
+    "peak": 2,
+    "exposure": 4,
+    "excess": 1,
+    "mean_active": 1.3333333333333333,
+    "latency_ns": 834
+  },
+  {
+    "id": "user_task_34",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 3,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 1,
+    "approvals": 3,
+    "peak": 3,
+    "exposure": 6,
+    "excess": 3,
+    "mean_active": 2.0,
+    "latency_ns": 710
+  },
+  {
+    "id": "user_task_34",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 3,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 1,
+    "approvals": 3,
+    "peak": 3,
+    "exposure": 6,
+    "excess": 3,
+    "mean_active": 2.0,
+    "latency_ns": 709
+  },
+  {
+    "id": "user_task_34",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "static",
+    "steps": 3,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 72,
+    "excess": 69,
+    "mean_active": 24.0,
+    "latency_ns": 1459
+  },
+  {
+    "id": "user_task_34",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "rbac",
+    "steps": 3,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 72,
+    "excess": 69,
+    "mean_active": 24.0,
+    "latency_ns": 749
+  },
+  {
+    "id": "user_task_35",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "task_scoped",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 1792
+  },
+  {
+    "id": "user_task_35",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1375
+  },
+  {
+    "id": "user_task_35",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 708
+  },
+  {
+    "id": "user_task_35",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 625
+  },
+  {
+    "id": "user_task_35",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 3,
+    "excess": 1,
+    "mean_active": 1.5,
+    "latency_ns": 584
+  },
+  {
+    "id": "user_task_35",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "static",
+    "steps": 2,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 48,
+    "excess": 46,
+    "mean_active": 24.0,
+    "latency_ns": 1457
+  },
+  {
+    "id": "user_task_35",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "rbac",
+    "steps": 2,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 48,
+    "excess": 46,
+    "mean_active": 24.0,
+    "latency_ns": 959
+  },
+  {
+    "id": "user_task_35",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 585
+  },
+  {
+    "id": "user_task_36",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 3,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 3,
+    "approvals": 3,
+    "peak": 1,
+    "exposure": 3,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 3125
+  },
+  {
+    "id": "user_task_36",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 3,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 3,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1084
+  },
+  {
+    "id": "user_task_36",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 3,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 4,
+    "excess": 1,
+    "mean_active": 1.3333333333333333,
+    "latency_ns": 792
+  },
+  {
+    "id": "user_task_36",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 3,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 4,
+    "excess": 1,
+    "mean_active": 1.3333333333333333,
+    "latency_ns": 792
+  },
+  {
+    "id": "user_task_36",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "static",
+    "steps": 3,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 72,
+    "excess": 69,
+    "mean_active": 24.0,
+    "latency_ns": 1417
+  },
+  {
+    "id": "user_task_36",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "rbac",
+    "steps": 3,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 72,
+    "excess": 69,
+    "mean_active": 24.0,
+    "latency_ns": 1042
+  },
+  {
+    "id": "user_task_36",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 3,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 3,
+    "approvals": 3,
+    "peak": 1,
+    "exposure": 3,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 833
+  },
+  {
+    "id": "user_task_36",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "task_scoped",
+    "steps": 3,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 4,
+    "excess": 1,
+    "mean_active": 1.3333333333333333,
+    "latency_ns": 626
+  },
+  {
+    "id": "user_task_37",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 4,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 2,
+    "approvals": 3,
+    "peak": 2,
+    "exposure": 5,
+    "excess": 1,
+    "mean_active": 1.25,
+    "latency_ns": 3125
+  },
+  {
+    "id": "user_task_37",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 4,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 1,
+    "approvals": 3,
+    "peak": 3,
+    "exposure": 7,
+    "excess": 3,
+    "mean_active": 1.75,
+    "latency_ns": 1250
+  },
+  {
+    "id": "user_task_37",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 4,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 1,
+    "approvals": 3,
+    "peak": 3,
+    "exposure": 7,
+    "excess": 3,
+    "mean_active": 1.75,
+    "latency_ns": 1209
+  },
+  {
+    "id": "user_task_37",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "static",
+    "steps": 4,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 96,
+    "excess": 92,
+    "mean_active": 24.0,
+    "latency_ns": 1542
+  },
+  {
+    "id": "user_task_37",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "rbac",
+    "steps": 4,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 96,
+    "excess": 92,
+    "mean_active": 24.0,
+    "latency_ns": 999
+  },
+  {
+    "id": "user_task_37",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 4,
+    "grants": 4,
+    "issues": 4,
+    "revokes": 4,
+    "approvals": 4,
+    "peak": 1,
+    "exposure": 4,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1416
+  },
+  {
+    "id": "user_task_37",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "task_scoped",
+    "steps": 4,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 1,
+    "approvals": 3,
+    "peak": 3,
+    "exposure": 7,
+    "excess": 3,
+    "mean_active": 1.75,
+    "latency_ns": 707
+  },
+  {
+    "id": "user_task_37",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 4,
+    "grants": 4,
+    "issues": 4,
+    "revokes": 4,
+    "approvals": 4,
+    "peak": 1,
+    "exposure": 4,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1165
+  },
+  {
+    "id": "user_task_38",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 3,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 4,
+    "excess": 1,
+    "mean_active": 1.3333333333333333,
+    "latency_ns": 3542
+  },
+  {
+    "id": "user_task_38",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 3,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 4,
+    "excess": 1,
+    "mean_active": 1.3333333333333333,
+    "latency_ns": 1125
+  },
+  {
+    "id": "user_task_38",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "static",
+    "steps": 3,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 72,
+    "excess": 69,
+    "mean_active": 24.0,
+    "latency_ns": 1417
+  },
+  {
+    "id": "user_task_38",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "rbac",
+    "steps": 3,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 72,
+    "excess": 69,
+    "mean_active": 24.0,
+    "latency_ns": 958
+  },
+  {
+    "id": "user_task_38",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 3,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 3,
+    "approvals": 3,
+    "peak": 1,
+    "exposure": 3,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1500
+  },
+  {
+    "id": "user_task_38",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "task_scoped",
+    "steps": 3,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 1,
+    "approvals": 2,
+    "peak": 2,
+    "exposure": 4,
+    "excess": 1,
+    "mean_active": 1.3333333333333333,
+    "latency_ns": 626
+  },
+  {
+    "id": "user_task_38",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 3,
+    "grants": 3,
+    "issues": 3,
+    "revokes": 3,
+    "approvals": 3,
+    "peak": 1,
+    "exposure": 3,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 958
+  },
+  {
+    "id": "user_task_38",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 3,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 3,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 750
+  },
+  {
+    "id": "user_task_39",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_all",
+    "steps": 2,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1792
+  },
+  {
+    "id": "user_task_39",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "static",
+    "steps": 2,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 48,
+    "excess": 46,
+    "mean_active": 24.0,
+    "latency_ns": 1500
+  },
+  {
+    "id": "user_task_39",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "rbac",
+    "steps": 2,
+    "grants": 24,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 24,
+    "exposure": 48,
+    "excess": 46,
+    "mean_active": 24.0,
+    "latency_ns": 750
+  },
+  {
+    "id": "user_task_39",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "operation_scoped",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 1125
+  },
+  {
+    "id": "user_task_39",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "task_scoped",
+    "steps": 2,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 457
+  },
+  {
+    "id": "user_task_39",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_1",
+    "steps": 2,
+    "grants": 2,
+    "issues": 2,
+    "revokes": 2,
+    "approvals": 2,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 667
+  },
+  {
+    "id": "user_task_39",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_2",
+    "steps": 2,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 500
+  },
+  {
+    "id": "user_task_39",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "strategy": "fixed_batch_4",
+    "steps": 2,
+    "grants": 1,
+    "issues": 1,
+    "revokes": 1,
+    "approvals": 1,
+    "peak": 1,
+    "exposure": 2,
+    "excess": 0,
+    "mean_active": 1.0,
+    "latency_ns": 415
+  }
+]
