@@ -164,6 +164,65 @@ class ExternalBenchmarks(unittest.TestCase):
         self.assertEqual(git("status", "--porcelain"), "")
         self.assertEqual(git("rev-parse", "HEAD"), sha)
 
+    def test_camel_plans_and_preview(self):
+        model = "gpt-4o-mini-2024-07-18"
+        spec = replace(SPEC, backend="camel", method="camel", model=model)
+        cwd = self.root / "benchmarks/camel"
+        for method in ("camel", "no-defense"):
+            plan = build_plan(replace(spec, method=method), self.root, "preview")
+            self.assertEqual(plan.cwd, cwd)
+            self.assertEqual(plan.python, cwd / ".venv/bin/python")
+            self.assertEqual(plan.execution_cwd, self.root / "results/external/preview/native")
+            self.assertEqual(plan.expected_version, "0.1.34")
+            self.assertEqual(plan.expected_sha, "f083b6b396399d3b3c7f2ddaf613a5945eaf32d8")
+            self.assertEqual(plan.argv, [
+                str(plan.python), str(cwd / "upstream/main.py"), f"openai:{model}",
+                "--suites", "workspace", "--user-tasks", "user_task_0",
+            ] + (["--use-original"] if method == "no-defense" else []))
+            args = ARGS.copy()
+            args[4], args[6], args[12] = "camel", method, model
+            with (
+                patch.object(run, "ROOT", self.root),
+                patch.object(run, "uuid4") as uuid,
+                patch.dict(os.environ, {"OPENAI_API_KEY": "hidden-key"}),
+                patch("subprocess.Popen") as popen,
+                patch("socket.socket") as socket,
+                redirect_stdout(io.StringIO()) as output,
+            ):
+                uuid.return_value.hex = "preview"
+                self.assertEqual(run.main(["list"]), 0)
+                self.assertEqual(run.main(args + ["--dry-run"]), 0)
+                self.assertIn(f"agentdojo camel v1.2 {method} workspace", output.getvalue())
+                self.assertIn(f"Working directory: {plan.native}\n", output.getvalue())
+                self.assertIn(shlex.join(plan.argv), output.getvalue())
+                self.assertNotIn("hidden-key", output.getvalue())
+                popen.assert_not_called()
+                socket.assert_not_called()
+                self.assertFalse(any(self.root.iterdir()))
+        for changes in ({"model": "openai:../outside"}, {"model": "openai:"},
+                        {"benchmark_version": "v1.1"}, {"user_task": "user_task_0,user_task_1"}):
+            with self.assertRaises(ValueError):
+                build_plan(replace(spec, **changes), self.root, "invalid")
+
+    def test_camel_isolated_logs(self):
+        spec = replace(SPEC, backend="camel", method="camel", model="openai:test-model")
+        git = self.install_fixture(build_plan(spec, self.root, "first"))
+        sha = git("rev-parse", "HEAD")
+        for run_id in ("first", "second"):
+            plan = replace(build_plan(spec, self.root, run_id), expected_sha=sha)
+            self.assertEqual(plan.argv[2], "openai:test-model")
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(execute(spec, plan), 0)
+            directory = self.root / "results/external" / run_id
+            manifest = json.loads((directory / "manifest.json").read_text())
+            self.assertEqual(manifest["actual"], {"version": "0.1.34", "sha": sha})
+            self.assertEqual((directory / "console.log").read_text().strip(), str(directory / "native"))
+            result = directory / "native/logs/test-model+camel/workspace/user_task_0/none/none.json"
+            self.assertEqual(result.read_bytes(), b'{"utility":true}')
+        self.assertFalse((plan.cwd / "logs").exists())
+        self.assertEqual(git("status", "--porcelain"), "")
+        self.assertEqual(git("rev-parse", "HEAD"), sha)
+
     def install_fixture(self, plan=None):
         plan = plan or self.plan
         python = plan.python
@@ -172,10 +231,17 @@ class ExternalBenchmarks(unittest.TestCase):
 set -eu
 if [ "$2" = "-c" ]; then
     test "$PWD/.venv/bin/python" = "$0"
-    echo 0.1.35
+    case "$PWD" in */camel) echo 0.1.34 ;; *) echo 0.1.35 ;; esac
     exit 0
 fi
 case "$1" in
+    */main.py)
+        mkdir logs
+        target="logs/test-model+camel/$4/$6/none"
+        mkdir -p "$target"
+        pwd
+        printf '{"utility":true}' > "$target/none.json"
+        exit 0 ;;
     */pipeline_main.py)
         suite="runs/$9/$5"
         target="$suite/user_task_$7/none"

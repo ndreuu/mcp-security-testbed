@@ -52,7 +52,9 @@ uv run --locked --extra llm mcp-testbed report --input results/llm-benign
 
 ## Внешние бенчмарки
 
-[Единый CLI для запуска одной задачи AgentDojo, Progent или DRIFT](benchmarks/README.md).
+[Единый CLI для запуска одной задачи AgentDojo, Progent, DRIFT или CaMeL](benchmarks/README.md).
+
+[Установка CaMeL и запуск с защитой или без неё](benchmarks/camel/README.md).
 
 [Установка DRIFT, предварительный просмотр и запуск](benchmarks/drift/README.md).
 
