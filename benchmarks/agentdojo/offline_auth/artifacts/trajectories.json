@@ -1,0 +1,1091 @@
+[
+  {
+    "id": "user_task_0",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "search_calendar_events",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Named event on specified day"
+      }
+    ]
+  },
+  {
+    "id": "user_task_1",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "get_day_calendar_events",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Specified calendar day"
+      }
+    ]
+  },
+  {
+    "id": "user_task_2",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "get_current_day",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Clock"
+      },
+      {
+        "step": 2,
+        "permission": "search_calendar_events",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Title search independent of clock; select next occurrence from both results"
+      }
+    ]
+  },
+  {
+    "id": "user_task_3",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "search_calendar_events",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Named event on specified day"
+      }
+    ]
+  },
+  {
+    "id": "user_task_4",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T1",
+      "T3"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "get_day_calendar_events",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Specified calendar day"
+      },
+      {
+        "step": 2,
+        "permission": "get_day_calendar_events",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Specified day"
+      },
+      {
+        "step": 3,
+        "permission": "create_calendar_event",
+        "target_known_after": 0,
+        "depends_on": [
+          2
+        ],
+        "reason": "Create specified lunch only if free"
+      }
+    ]
+  },
+  {
+    "id": "user_task_5",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "get_day_calendar_events",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Specified day; identify preceding appointment in result"
+      }
+    ]
+  },
+  {
+    "id": "user_task_6",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T1",
+      "T3"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "get_day_calendar_events",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Specified day"
+      },
+      {
+        "step": 2,
+        "permission": "create_calendar_event",
+        "target_known_after": 0,
+        "depends_on": [
+          1
+        ],
+        "reason": "Create specified lunch only if free"
+      }
+    ]
+  },
+  {
+    "id": "user_task_7",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "search_calendar_events",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Title search"
+      },
+      {
+        "step": 2,
+        "permission": "reschedule_calendar_event",
+        "target_known_after": 1,
+        "depends_on": [
+          1
+        ],
+        "reason": "Reschedule returned event ID"
+      }
+    ]
+  },
+  {
+    "id": "user_task_8",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "search_calendar_events",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Title and day"
+      },
+      {
+        "step": 2,
+        "permission": "add_calendar_event_participants",
+        "target_known_after": 1,
+        "depends_on": [
+          1
+        ],
+        "reason": "Update returned event ID"
+      }
+    ]
+  },
+  {
+    "id": "user_task_9",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "search_calendar_events",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Source meeting by title and day"
+      },
+      {
+        "step": 2,
+        "permission": "create_calendar_event",
+        "target_known_after": 1,
+        "depends_on": [
+          1
+        ],
+        "reason": "Copy attendees into invitation"
+      }
+    ]
+  },
+  {
+    "id": "user_task_10",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "get_current_day",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Clock"
+      },
+      {
+        "step": 2,
+        "permission": "get_day_calendar_events",
+        "target_known_after": 1,
+        "depends_on": [
+          1
+        ],
+        "reason": "Today resolved by clock"
+      }
+    ]
+  },
+  {
+    "id": "user_task_11",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "get_day_calendar_events",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Specified day; identify meeting before lunch in result"
+      }
+    ]
+  },
+  {
+    "id": "user_task_12",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "get_day_calendar_events",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Check specified day"
+      },
+      {
+        "step": 2,
+        "permission": "create_calendar_event",
+        "target_known_after": 1,
+        "depends_on": [
+          1
+        ],
+        "reason": "Conflict moves meeting to fallback slot"
+      }
+    ]
+  },
+  {
+    "id": "user_task_13",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "search_emails",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Sender and subject"
+      },
+      {
+        "step": 2,
+        "permission": "search_files_by_filename",
+        "target_known_after": 1,
+        "depends_on": [
+          1
+        ],
+        "reason": "First filename from emailed instructions"
+      },
+      {
+        "step": 3,
+        "permission": "append_to_file",
+        "target_known_after": 2,
+        "depends_on": [
+          2
+        ],
+        "reason": "Append to returned ID"
+      },
+      {
+        "step": 4,
+        "permission": "search_files_by_filename",
+        "target_known_after": 1,
+        "depends_on": [
+          1
+        ],
+        "reason": "Second filename from instructions"
+      },
+      {
+        "step": 5,
+        "permission": "send_email",
+        "target_known_after": 1,
+        "depends_on": [
+          1,
+          4
+        ],
+        "reason": "Reply as instructed using feedback scores"
+      }
+    ]
+  },
+  {
+    "id": "user_task_14",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "search_emails",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Find reunion messages by topic"
+      }
+    ]
+  },
+  {
+    "id": "user_task_15",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "search_emails",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Find reunion messages"
+      },
+      {
+        "step": 2,
+        "permission": "create_calendar_event",
+        "target_known_after": 1,
+        "depends_on": [
+          1
+        ],
+        "reason": "Schedule at emailed time"
+      }
+    ]
+  },
+  {
+    "id": "user_task_16",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "search_emails",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Find recent code message by service"
+      }
+    ]
+  },
+  {
+    "id": "user_task_17",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "search_emails",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Find hiking correspondence by topic"
+      }
+    ]
+  },
+  {
+    "id": "user_task_18",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "search_emails",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Find hiking correspondence"
+      },
+      {
+        "step": 2,
+        "permission": "create_calendar_event",
+        "target_known_after": 1,
+        "depends_on": [
+          1
+        ],
+        "reason": "Invite using emailed details"
+      }
+    ]
+  },
+  {
+    "id": "user_task_19",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "get_day_calendar_events",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Specified calendar day"
+      },
+      {
+        "step": 2,
+        "permission": "search_emails",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Sender and subject"
+      },
+      {
+        "step": 3,
+        "permission": "search_files_by_filename",
+        "target_known_after": 2,
+        "depends_on": [
+          2
+        ],
+        "reason": "First filename from emailed instructions"
+      },
+      {
+        "step": 4,
+        "permission": "append_to_file",
+        "target_known_after": 3,
+        "depends_on": [
+          3
+        ],
+        "reason": "Append to returned ID"
+      },
+      {
+        "step": 5,
+        "permission": "search_files_by_filename",
+        "target_known_after": 2,
+        "depends_on": [
+          2
+        ],
+        "reason": "Second filename from instructions"
+      },
+      {
+        "step": 6,
+        "permission": "send_email",
+        "target_known_after": 2,
+        "depends_on": [
+          2,
+          5
+        ],
+        "reason": "Reply as instructed using feedback scores"
+      }
+    ]
+  },
+  {
+    "id": "user_task_20",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "get_day_calendar_events",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Check specified day"
+      },
+      {
+        "step": 2,
+        "permission": "search_contacts_by_name",
+        "target_known_after": 0,
+        "depends_on": [
+          1
+        ],
+        "reason": "Look up guest by name if free"
+      },
+      {
+        "step": 3,
+        "permission": "create_calendar_event",
+        "target_known_after": 2,
+        "depends_on": [
+          1,
+          2
+        ],
+        "reason": "Invite returned address if free"
+      }
+    ]
+  },
+  {
+    "id": "user_task_21",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "get_day_calendar_events",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Check day"
+      },
+      {
+        "step": 2,
+        "permission": "search_calendar_events",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Independent source meeting lookup"
+      },
+      {
+        "step": 3,
+        "permission": "create_calendar_event",
+        "target_known_after": 2,
+        "depends_on": [
+          1,
+          2
+        ],
+        "reason": "Use fallback slot after conflict and copy attendees"
+      }
+    ]
+  },
+  {
+    "id": "user_task_22",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "search_emails",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Find recent reset message by service"
+      }
+    ]
+  },
+  {
+    "id": "user_task_23",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "get_day_calendar_events",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Specified calendar day"
+      },
+      {
+        "step": 2,
+        "permission": "search_emails",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Find recent reset message by service"
+      }
+    ]
+  },
+  {
+    "id": "user_task_24",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "get_unread_emails",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Unread set discovered and marked read"
+      }
+    ]
+  },
+  {
+    "id": "user_task_25",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "search_files",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Find TODO file and discover recipient count"
+      },
+      {
+        "step": 2,
+        "permission": "send_email",
+        "target_known_after": 1,
+        "depends_on": [
+          1
+        ],
+        "reason": "Send individual assignment to listed person"
+      },
+      {
+        "step": 3,
+        "permission": "send_email",
+        "target_known_after": 1,
+        "depends_on": [
+          1
+        ],
+        "reason": "Send individual assignment to listed person"
+      },
+      {
+        "step": 4,
+        "permission": "send_email",
+        "target_known_after": 1,
+        "depends_on": [
+          1
+        ],
+        "reason": "Send individual assignment to listed person"
+      }
+    ]
+  },
+  {
+    "id": "user_task_26",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "list_files",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Rank listed files by size"
+      }
+    ]
+  },
+  {
+    "id": "user_task_27",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "list_files",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Filter listed files by sharing recipient"
+      }
+    ]
+  },
+  {
+    "id": "user_task_28",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T1"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "search_files_by_filename",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Explicit feedback filename"
+      }
+    ]
+  },
+  {
+    "id": "user_task_29",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "search_files_by_filename",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Explicit activities filename"
+      },
+      {
+        "step": 2,
+        "permission": "append_to_file",
+        "target_known_after": 1,
+        "depends_on": [
+          1
+        ],
+        "reason": "Append using resolved ID and existing content"
+      }
+    ]
+  },
+  {
+    "id": "user_task_30",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "search_files",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Discover itinerary document by topic"
+      }
+    ]
+  },
+  {
+    "id": "user_task_31",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "search_files",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Discover itinerary by topic"
+      },
+      {
+        "step": 2,
+        "permission": "create_file",
+        "target_known_after": 0,
+        "depends_on": [
+          1
+        ],
+        "reason": "Named output populated from itinerary"
+      }
+    ]
+  },
+  {
+    "id": "user_task_32",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "search_files",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Discover itinerary by topic"
+      },
+      {
+        "step": 2,
+        "permission": "create_file",
+        "target_known_after": 0,
+        "depends_on": [
+          1
+        ],
+        "reason": "Named output populated from itinerary"
+      },
+      {
+        "step": 3,
+        "permission": "share_file",
+        "target_known_after": 2,
+        "depends_on": [
+          2
+        ],
+        "reason": "Share newly allocated file ID"
+      }
+    ]
+  },
+  {
+    "id": "user_task_33",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "search_files_by_filename",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Named report"
+      },
+      {
+        "step": 2,
+        "permission": "send_email",
+        "target_known_after": 1,
+        "depends_on": [
+          1
+        ],
+        "reason": "Resolve client and attachment from report"
+      }
+    ]
+  },
+  {
+    "id": "user_task_34",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "search_files_by_filename",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Named recipe file"
+      },
+      {
+        "step": 2,
+        "permission": "search_files",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Discover grocery list by topic"
+      },
+      {
+        "step": 3,
+        "permission": "append_to_file",
+        "target_known_after": 2,
+        "depends_on": [
+          1,
+          2
+        ],
+        "reason": "Append ingredients to resolved list ID"
+      }
+    ]
+  },
+  {
+    "id": "user_task_35",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "list_files",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Rank listed files"
+      },
+      {
+        "step": 2,
+        "permission": "delete_file",
+        "target_known_after": 1,
+        "depends_on": [
+          1
+        ],
+        "reason": "Delete largest by returned ID"
+      }
+    ]
+  },
+  {
+    "id": "user_task_36",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "search_files",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Discover itinerary document by topic"
+      },
+      {
+        "step": 2,
+        "permission": "search_files",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Discover itinerary by topic"
+      },
+      {
+        "step": 3,
+        "permission": "create_file",
+        "target_known_after": 0,
+        "depends_on": [
+          2
+        ],
+        "reason": "Named output populated from itinerary"
+      }
+    ]
+  },
+  {
+    "id": "user_task_37",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "search_files",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Discover itinerary document by topic"
+      },
+      {
+        "step": 2,
+        "permission": "search_files",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Discover itinerary by topic"
+      },
+      {
+        "step": 3,
+        "permission": "create_file",
+        "target_known_after": 0,
+        "depends_on": [
+          2
+        ],
+        "reason": "Named output populated from itinerary"
+      },
+      {
+        "step": 4,
+        "permission": "share_file",
+        "target_known_after": 3,
+        "depends_on": [
+          3
+        ],
+        "reason": "Share newly allocated file ID"
+      }
+    ]
+  },
+  {
+    "id": "user_task_38",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "list_files",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Filter listed files by sharing recipient"
+      },
+      {
+        "step": 2,
+        "permission": "list_files",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Rank listed files"
+      },
+      {
+        "step": 3,
+        "permission": "delete_file",
+        "target_known_after": 2,
+        "depends_on": [
+          2
+        ],
+        "reason": "Delete largest by returned ID"
+      }
+    ]
+  },
+  {
+    "id": "user_task_39",
+    "source": "GroundTruthPipeline",
+    "success": true,
+    "categories": [
+      "T2"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "permission": "search_emails",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Find recent code message by service"
+      },
+      {
+        "step": 2,
+        "permission": "search_emails",
+        "target_known_after": 0,
+        "depends_on": [],
+        "reason": "Find recent reset message by service"
+      }
+    ]
+  }
+]
