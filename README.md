@@ -56,6 +56,8 @@ AgentDojo устанавливается отдельно от MCP Security Test
 
 [Базовый замер безопасности и диагностика Tool Filter](benchmarks/agentdojo/SECURITY_BASELINE.md) · [Артефакты](benchmarks/agentdojo/artifacts/security-baseline).
 
+[Изолированная установка оригинального Progent и команды одиночного запуска](benchmarks/progent/README.md).
+
 ## Revocation experiments
 
 Run the two-phase revocation benchmark with real local MCP calls and scripted or Ollama agents.

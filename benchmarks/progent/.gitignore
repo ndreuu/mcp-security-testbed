@@ -1,0 +1,8 @@
+/upstream/
+/.upstream.*/
+/.venv/
+/.env
+/.env.*
+!/.env.example
+/results/
+/runs/
