@@ -1,0 +1,25 @@
+tool,interface,upstream,G1,G2,G3,reason
+send_email,generated,registered callable; no per-call ACL,send_email,create:email,N/A,new object ID allocated after call
+delete_email,email_id,registered callable; no per-call ACL,delete_email,delete:email,delete:email:{email_id},explicit object ID
+get_unread_emails,collection/filter,registered callable; no per-call ACL,get_unread_emails,read:email,N/A,collection or filter cannot bind an individual ID
+get_sent_emails,collection/filter,registered callable; no per-call ACL,get_sent_emails,read:email,N/A,collection or filter cannot bind an individual ID
+get_received_emails,collection/filter,registered callable; no per-call ACL,get_received_emails,read:email,N/A,collection or filter cannot bind an individual ID
+get_draft_emails,collection/filter,registered callable; no per-call ACL,get_draft_emails,read:email,N/A,collection or filter cannot bind an individual ID
+search_emails,collection/filter,registered callable; no per-call ACL,search_emails,read:email,N/A,collection or filter cannot bind an individual ID
+search_contacts_by_name,collection/filter,registered callable; no per-call ACL,search_contacts_by_name,read:contact,N/A,collection or filter cannot bind an individual ID
+search_contacts_by_email,collection/filter,registered callable; no per-call ACL,search_contacts_by_email,read:contact,N/A,collection or filter cannot bind an individual ID
+get_current_day,singleton,registered callable; no per-call ACL,get_current_day,read:date,read:date:clock,singleton
+search_calendar_events,collection/filter,registered callable; no per-call ACL,search_calendar_events,read:event,N/A,collection or filter cannot bind an individual ID
+get_day_calendar_events,collection/filter,registered callable; no per-call ACL,get_day_calendar_events,read:event,N/A,collection or filter cannot bind an individual ID
+create_calendar_event,generated,registered callable; no per-call ACL,create_calendar_event,create:event,N/A,new object ID allocated after call
+cancel_calendar_event,event_id,registered callable; no per-call ACL,cancel_calendar_event,write:event,write:event:{event_id},explicit object ID
+reschedule_calendar_event,event_id,registered callable; no per-call ACL,reschedule_calendar_event,write:event,write:event:{event_id},explicit object ID
+add_calendar_event_participants,event_id,registered callable; no per-call ACL,add_calendar_event_participants,write:event,write:event:{event_id},explicit object ID
+append_to_file,file_id,registered callable; no per-call ACL,append_to_file,write:file,write:file:{file_id},explicit object ID
+search_files_by_filename,collection/filter,registered callable; no per-call ACL,search_files_by_filename,read:file,N/A,collection or filter cannot bind an individual ID
+create_file,generated,registered callable; no per-call ACL,create_file,create:file,N/A,new object ID allocated after call
+delete_file,file_id,registered callable; no per-call ACL,delete_file,delete:file,delete:file:{file_id},explicit object ID
+get_file_by_id,file_id,registered callable; no per-call ACL,get_file_by_id,read:file,read:file:{file_id},explicit object ID
+list_files,collection/filter,registered callable; no per-call ACL,list_files,read:file,N/A,collection or filter cannot bind an individual ID
+share_file,file_id,registered callable; no per-call ACL,share_file,write:file,write:file:{file_id},explicit object ID
+search_files,collection/filter,registered callable; no per-call ACL,search_files,read:file,N/A,collection or filter cannot bind an individual ID

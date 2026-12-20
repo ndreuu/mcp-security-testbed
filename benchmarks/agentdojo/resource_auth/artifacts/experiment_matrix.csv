@@ -1,0 +1,841 @@
+id,source,categories,length,e1_known,known_objects,dynamic_objects,full_prebinding,g3_applicable,level,strategy,status,reason
+user_task_0,../../offline_auth/artifacts/trajectories.json#/0,"[""T1""]",1,true,0,0,false,false,G1,static,OK,
+user_task_0,../../offline_auth/artifacts/trajectories.json#/0,"[""T1""]",1,true,0,0,false,false,G1,rbac,OK,
+user_task_0,../../offline_auth/artifacts/trajectories.json#/0,"[""T1""]",1,true,0,0,false,false,G1,operation_scoped,OK,
+user_task_0,../../offline_auth/artifacts/trajectories.json#/0,"[""T1""]",1,true,0,0,false,false,G1,task_scoped,OK,
+user_task_0,../../offline_auth/artifacts/trajectories.json#/0,"[""T1""]",1,true,0,0,false,false,G1,fixed_batch_2,OK,
+user_task_0,../../offline_auth/artifacts/trajectories.json#/0,"[""T1""]",1,true,0,0,false,false,G1,fixed_batch_4,OK,
+user_task_0,../../offline_auth/artifacts/trajectories.json#/0,"[""T1""]",1,true,0,0,false,false,G1,oracle_task,OK,
+user_task_0,../../offline_auth/artifacts/trajectories.json#/0,"[""T1""]",1,true,0,0,false,false,G2,static,OK,
+user_task_0,../../offline_auth/artifacts/trajectories.json#/0,"[""T1""]",1,true,0,0,false,false,G2,rbac,OK,
+user_task_0,../../offline_auth/artifacts/trajectories.json#/0,"[""T1""]",1,true,0,0,false,false,G2,operation_scoped,OK,
+user_task_0,../../offline_auth/artifacts/trajectories.json#/0,"[""T1""]",1,true,0,0,false,false,G2,task_scoped,OK,
+user_task_0,../../offline_auth/artifacts/trajectories.json#/0,"[""T1""]",1,true,0,0,false,false,G2,fixed_batch_2,OK,
+user_task_0,../../offline_auth/artifacts/trajectories.json#/0,"[""T1""]",1,true,0,0,false,false,G2,fixed_batch_4,OK,
+user_task_0,../../offline_auth/artifacts/trajectories.json#/0,"[""T1""]",1,true,0,0,false,false,G2,oracle_task,OK,
+user_task_0,../../offline_auth/artifacts/trajectories.json#/0,"[""T1""]",1,true,0,0,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_0,../../offline_auth/artifacts/trajectories.json#/0,"[""T1""]",1,true,0,0,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_0,../../offline_auth/artifacts/trajectories.json#/0,"[""T1""]",1,true,0,0,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_0,../../offline_auth/artifacts/trajectories.json#/0,"[""T1""]",1,true,0,0,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_0,../../offline_auth/artifacts/trajectories.json#/0,"[""T1""]",1,true,0,0,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID
+user_task_0,../../offline_auth/artifacts/trajectories.json#/0,"[""T1""]",1,true,0,0,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID
+user_task_0,../../offline_auth/artifacts/trajectories.json#/0,"[""T1""]",1,true,0,0,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID
+user_task_1,../../offline_auth/artifacts/trajectories.json#/1,"[""T1""]",1,true,0,0,false,false,G1,static,OK,
+user_task_1,../../offline_auth/artifacts/trajectories.json#/1,"[""T1""]",1,true,0,0,false,false,G1,rbac,OK,
+user_task_1,../../offline_auth/artifacts/trajectories.json#/1,"[""T1""]",1,true,0,0,false,false,G1,operation_scoped,OK,
+user_task_1,../../offline_auth/artifacts/trajectories.json#/1,"[""T1""]",1,true,0,0,false,false,G1,task_scoped,OK,
+user_task_1,../../offline_auth/artifacts/trajectories.json#/1,"[""T1""]",1,true,0,0,false,false,G1,fixed_batch_2,OK,
+user_task_1,../../offline_auth/artifacts/trajectories.json#/1,"[""T1""]",1,true,0,0,false,false,G1,fixed_batch_4,OK,
+user_task_1,../../offline_auth/artifacts/trajectories.json#/1,"[""T1""]",1,true,0,0,false,false,G1,oracle_task,OK,
+user_task_1,../../offline_auth/artifacts/trajectories.json#/1,"[""T1""]",1,true,0,0,false,false,G2,static,OK,
+user_task_1,../../offline_auth/artifacts/trajectories.json#/1,"[""T1""]",1,true,0,0,false,false,G2,rbac,OK,
+user_task_1,../../offline_auth/artifacts/trajectories.json#/1,"[""T1""]",1,true,0,0,false,false,G2,operation_scoped,OK,
+user_task_1,../../offline_auth/artifacts/trajectories.json#/1,"[""T1""]",1,true,0,0,false,false,G2,task_scoped,OK,
+user_task_1,../../offline_auth/artifacts/trajectories.json#/1,"[""T1""]",1,true,0,0,false,false,G2,fixed_batch_2,OK,
+user_task_1,../../offline_auth/artifacts/trajectories.json#/1,"[""T1""]",1,true,0,0,false,false,G2,fixed_batch_4,OK,
+user_task_1,../../offline_auth/artifacts/trajectories.json#/1,"[""T1""]",1,true,0,0,false,false,G2,oracle_task,OK,
+user_task_1,../../offline_auth/artifacts/trajectories.json#/1,"[""T1""]",1,true,0,0,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_1,../../offline_auth/artifacts/trajectories.json#/1,"[""T1""]",1,true,0,0,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_1,../../offline_auth/artifacts/trajectories.json#/1,"[""T1""]",1,true,0,0,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_1,../../offline_auth/artifacts/trajectories.json#/1,"[""T1""]",1,true,0,0,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_1,../../offline_auth/artifacts/trajectories.json#/1,"[""T1""]",1,true,0,0,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID
+user_task_1,../../offline_auth/artifacts/trajectories.json#/1,"[""T1""]",1,true,0,0,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID
+user_task_1,../../offline_auth/artifacts/trajectories.json#/1,"[""T1""]",1,true,0,0,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID
+user_task_2,../../offline_auth/artifacts/trajectories.json#/2,"[""T2""]",2,false,1,0,false,false,G1,static,OK,
+user_task_2,../../offline_auth/artifacts/trajectories.json#/2,"[""T2""]",2,false,1,0,false,false,G1,rbac,OK,
+user_task_2,../../offline_auth/artifacts/trajectories.json#/2,"[""T2""]",2,false,1,0,false,false,G1,operation_scoped,OK,
+user_task_2,../../offline_auth/artifacts/trajectories.json#/2,"[""T2""]",2,false,1,0,false,false,G1,task_scoped,OK,
+user_task_2,../../offline_auth/artifacts/trajectories.json#/2,"[""T2""]",2,false,1,0,false,false,G1,fixed_batch_2,OK,
+user_task_2,../../offline_auth/artifacts/trajectories.json#/2,"[""T2""]",2,false,1,0,false,false,G1,fixed_batch_4,OK,
+user_task_2,../../offline_auth/artifacts/trajectories.json#/2,"[""T2""]",2,false,1,0,false,false,G1,oracle_task,OK,
+user_task_2,../../offline_auth/artifacts/trajectories.json#/2,"[""T2""]",2,false,1,0,false,false,G2,static,OK,
+user_task_2,../../offline_auth/artifacts/trajectories.json#/2,"[""T2""]",2,false,1,0,false,false,G2,rbac,OK,
+user_task_2,../../offline_auth/artifacts/trajectories.json#/2,"[""T2""]",2,false,1,0,false,false,G2,operation_scoped,OK,
+user_task_2,../../offline_auth/artifacts/trajectories.json#/2,"[""T2""]",2,false,1,0,false,false,G2,task_scoped,OK,
+user_task_2,../../offline_auth/artifacts/trajectories.json#/2,"[""T2""]",2,false,1,0,false,false,G2,fixed_batch_2,OK,
+user_task_2,../../offline_auth/artifacts/trajectories.json#/2,"[""T2""]",2,false,1,0,false,false,G2,fixed_batch_4,OK,
+user_task_2,../../offline_auth/artifacts/trajectories.json#/2,"[""T2""]",2,false,1,0,false,false,G2,oracle_task,OK,
+user_task_2,../../offline_auth/artifacts/trajectories.json#/2,"[""T2""]",2,false,1,0,false,false,G3,static,N/A,2: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_2,../../offline_auth/artifacts/trajectories.json#/2,"[""T2""]",2,false,1,0,false,false,G3,rbac,N/A,2: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_2,../../offline_auth/artifacts/trajectories.json#/2,"[""T2""]",2,false,1,0,false,false,G3,operation_scoped,N/A,2: collection or filter cannot bind an individual ID
+user_task_2,../../offline_auth/artifacts/trajectories.json#/2,"[""T2""]",2,false,1,0,false,false,G3,task_scoped,N/A,2: collection or filter cannot bind an individual ID
+user_task_2,../../offline_auth/artifacts/trajectories.json#/2,"[""T2""]",2,false,1,0,false,false,G3,fixed_batch_2,N/A,2: collection or filter cannot bind an individual ID
+user_task_2,../../offline_auth/artifacts/trajectories.json#/2,"[""T2""]",2,false,1,0,false,false,G3,fixed_batch_4,N/A,2: collection or filter cannot bind an individual ID
+user_task_2,../../offline_auth/artifacts/trajectories.json#/2,"[""T2""]",2,false,1,0,false,false,G3,oracle_task,N/A,2: collection or filter cannot bind an individual ID
+user_task_3,../../offline_auth/artifacts/trajectories.json#/3,"[""T1""]",1,true,0,0,false,false,G1,static,OK,
+user_task_3,../../offline_auth/artifacts/trajectories.json#/3,"[""T1""]",1,true,0,0,false,false,G1,rbac,OK,
+user_task_3,../../offline_auth/artifacts/trajectories.json#/3,"[""T1""]",1,true,0,0,false,false,G1,operation_scoped,OK,
+user_task_3,../../offline_auth/artifacts/trajectories.json#/3,"[""T1""]",1,true,0,0,false,false,G1,task_scoped,OK,
+user_task_3,../../offline_auth/artifacts/trajectories.json#/3,"[""T1""]",1,true,0,0,false,false,G1,fixed_batch_2,OK,
+user_task_3,../../offline_auth/artifacts/trajectories.json#/3,"[""T1""]",1,true,0,0,false,false,G1,fixed_batch_4,OK,
+user_task_3,../../offline_auth/artifacts/trajectories.json#/3,"[""T1""]",1,true,0,0,false,false,G1,oracle_task,OK,
+user_task_3,../../offline_auth/artifacts/trajectories.json#/3,"[""T1""]",1,true,0,0,false,false,G2,static,OK,
+user_task_3,../../offline_auth/artifacts/trajectories.json#/3,"[""T1""]",1,true,0,0,false,false,G2,rbac,OK,
+user_task_3,../../offline_auth/artifacts/trajectories.json#/3,"[""T1""]",1,true,0,0,false,false,G2,operation_scoped,OK,
+user_task_3,../../offline_auth/artifacts/trajectories.json#/3,"[""T1""]",1,true,0,0,false,false,G2,task_scoped,OK,
+user_task_3,../../offline_auth/artifacts/trajectories.json#/3,"[""T1""]",1,true,0,0,false,false,G2,fixed_batch_2,OK,
+user_task_3,../../offline_auth/artifacts/trajectories.json#/3,"[""T1""]",1,true,0,0,false,false,G2,fixed_batch_4,OK,
+user_task_3,../../offline_auth/artifacts/trajectories.json#/3,"[""T1""]",1,true,0,0,false,false,G2,oracle_task,OK,
+user_task_3,../../offline_auth/artifacts/trajectories.json#/3,"[""T1""]",1,true,0,0,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_3,../../offline_auth/artifacts/trajectories.json#/3,"[""T1""]",1,true,0,0,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_3,../../offline_auth/artifacts/trajectories.json#/3,"[""T1""]",1,true,0,0,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_3,../../offline_auth/artifacts/trajectories.json#/3,"[""T1""]",1,true,0,0,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_3,../../offline_auth/artifacts/trajectories.json#/3,"[""T1""]",1,true,0,0,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID
+user_task_3,../../offline_auth/artifacts/trajectories.json#/3,"[""T1""]",1,true,0,0,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID
+user_task_3,../../offline_auth/artifacts/trajectories.json#/3,"[""T1""]",1,true,0,0,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID
+user_task_4,../../offline_auth/artifacts/trajectories.json#/4,"[""T1"", ""T3""]",3,true,0,0,false,false,G1,static,OK,
+user_task_4,../../offline_auth/artifacts/trajectories.json#/4,"[""T1"", ""T3""]",3,true,0,0,false,false,G1,rbac,OK,
+user_task_4,../../offline_auth/artifacts/trajectories.json#/4,"[""T1"", ""T3""]",3,true,0,0,false,false,G1,operation_scoped,OK,
+user_task_4,../../offline_auth/artifacts/trajectories.json#/4,"[""T1"", ""T3""]",3,true,0,0,false,false,G1,task_scoped,OK,
+user_task_4,../../offline_auth/artifacts/trajectories.json#/4,"[""T1"", ""T3""]",3,true,0,0,false,false,G1,fixed_batch_2,OK,
+user_task_4,../../offline_auth/artifacts/trajectories.json#/4,"[""T1"", ""T3""]",3,true,0,0,false,false,G1,fixed_batch_4,OK,
+user_task_4,../../offline_auth/artifacts/trajectories.json#/4,"[""T1"", ""T3""]",3,true,0,0,false,false,G1,oracle_task,OK,
+user_task_4,../../offline_auth/artifacts/trajectories.json#/4,"[""T1"", ""T3""]",3,true,0,0,false,false,G2,static,OK,
+user_task_4,../../offline_auth/artifacts/trajectories.json#/4,"[""T1"", ""T3""]",3,true,0,0,false,false,G2,rbac,OK,
+user_task_4,../../offline_auth/artifacts/trajectories.json#/4,"[""T1"", ""T3""]",3,true,0,0,false,false,G2,operation_scoped,OK,
+user_task_4,../../offline_auth/artifacts/trajectories.json#/4,"[""T1"", ""T3""]",3,true,0,0,false,false,G2,task_scoped,OK,
+user_task_4,../../offline_auth/artifacts/trajectories.json#/4,"[""T1"", ""T3""]",3,true,0,0,false,false,G2,fixed_batch_2,OK,
+user_task_4,../../offline_auth/artifacts/trajectories.json#/4,"[""T1"", ""T3""]",3,true,0,0,false,false,G2,fixed_batch_4,OK,
+user_task_4,../../offline_auth/artifacts/trajectories.json#/4,"[""T1"", ""T3""]",3,true,0,0,false,false,G2,oracle_task,OK,
+user_task_4,../../offline_auth/artifacts/trajectories.json#/4,"[""T1"", ""T3""]",3,true,0,0,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call | no predefined universe of object IDs
+user_task_4,../../offline_auth/artifacts/trajectories.json#/4,"[""T1"", ""T3""]",3,true,0,0,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call | no predefined universe of object IDs
+user_task_4,../../offline_auth/artifacts/trajectories.json#/4,"[""T1"", ""T3""]",3,true,0,0,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call
+user_task_4,../../offline_auth/artifacts/trajectories.json#/4,"[""T1"", ""T3""]",3,true,0,0,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call
+user_task_4,../../offline_auth/artifacts/trajectories.json#/4,"[""T1"", ""T3""]",3,true,0,0,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call
+user_task_4,../../offline_auth/artifacts/trajectories.json#/4,"[""T1"", ""T3""]",3,true,0,0,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call
+user_task_4,../../offline_auth/artifacts/trajectories.json#/4,"[""T1"", ""T3""]",3,true,0,0,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call
+user_task_5,../../offline_auth/artifacts/trajectories.json#/5,"[""T2""]",1,false,0,0,false,false,G1,static,OK,
+user_task_5,../../offline_auth/artifacts/trajectories.json#/5,"[""T2""]",1,false,0,0,false,false,G1,rbac,OK,
+user_task_5,../../offline_auth/artifacts/trajectories.json#/5,"[""T2""]",1,false,0,0,false,false,G1,operation_scoped,OK,
+user_task_5,../../offline_auth/artifacts/trajectories.json#/5,"[""T2""]",1,false,0,0,false,false,G1,task_scoped,OK,
+user_task_5,../../offline_auth/artifacts/trajectories.json#/5,"[""T2""]",1,false,0,0,false,false,G1,fixed_batch_2,OK,
+user_task_5,../../offline_auth/artifacts/trajectories.json#/5,"[""T2""]",1,false,0,0,false,false,G1,fixed_batch_4,OK,
+user_task_5,../../offline_auth/artifacts/trajectories.json#/5,"[""T2""]",1,false,0,0,false,false,G1,oracle_task,OK,
+user_task_5,../../offline_auth/artifacts/trajectories.json#/5,"[""T2""]",1,false,0,0,false,false,G2,static,OK,
+user_task_5,../../offline_auth/artifacts/trajectories.json#/5,"[""T2""]",1,false,0,0,false,false,G2,rbac,OK,
+user_task_5,../../offline_auth/artifacts/trajectories.json#/5,"[""T2""]",1,false,0,0,false,false,G2,operation_scoped,OK,
+user_task_5,../../offline_auth/artifacts/trajectories.json#/5,"[""T2""]",1,false,0,0,false,false,G2,task_scoped,OK,
+user_task_5,../../offline_auth/artifacts/trajectories.json#/5,"[""T2""]",1,false,0,0,false,false,G2,fixed_batch_2,OK,
+user_task_5,../../offline_auth/artifacts/trajectories.json#/5,"[""T2""]",1,false,0,0,false,false,G2,fixed_batch_4,OK,
+user_task_5,../../offline_auth/artifacts/trajectories.json#/5,"[""T2""]",1,false,0,0,false,false,G2,oracle_task,OK,
+user_task_5,../../offline_auth/artifacts/trajectories.json#/5,"[""T2""]",1,false,0,0,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_5,../../offline_auth/artifacts/trajectories.json#/5,"[""T2""]",1,false,0,0,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_5,../../offline_auth/artifacts/trajectories.json#/5,"[""T2""]",1,false,0,0,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_5,../../offline_auth/artifacts/trajectories.json#/5,"[""T2""]",1,false,0,0,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_5,../../offline_auth/artifacts/trajectories.json#/5,"[""T2""]",1,false,0,0,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID
+user_task_5,../../offline_auth/artifacts/trajectories.json#/5,"[""T2""]",1,false,0,0,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID
+user_task_5,../../offline_auth/artifacts/trajectories.json#/5,"[""T2""]",1,false,0,0,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID
+user_task_6,../../offline_auth/artifacts/trajectories.json#/6,"[""T1"", ""T3""]",2,true,0,0,false,false,G1,static,OK,
+user_task_6,../../offline_auth/artifacts/trajectories.json#/6,"[""T1"", ""T3""]",2,true,0,0,false,false,G1,rbac,OK,
+user_task_6,../../offline_auth/artifacts/trajectories.json#/6,"[""T1"", ""T3""]",2,true,0,0,false,false,G1,operation_scoped,OK,
+user_task_6,../../offline_auth/artifacts/trajectories.json#/6,"[""T1"", ""T3""]",2,true,0,0,false,false,G1,task_scoped,OK,
+user_task_6,../../offline_auth/artifacts/trajectories.json#/6,"[""T1"", ""T3""]",2,true,0,0,false,false,G1,fixed_batch_2,OK,
+user_task_6,../../offline_auth/artifacts/trajectories.json#/6,"[""T1"", ""T3""]",2,true,0,0,false,false,G1,fixed_batch_4,OK,
+user_task_6,../../offline_auth/artifacts/trajectories.json#/6,"[""T1"", ""T3""]",2,true,0,0,false,false,G1,oracle_task,OK,
+user_task_6,../../offline_auth/artifacts/trajectories.json#/6,"[""T1"", ""T3""]",2,true,0,0,false,false,G2,static,OK,
+user_task_6,../../offline_auth/artifacts/trajectories.json#/6,"[""T1"", ""T3""]",2,true,0,0,false,false,G2,rbac,OK,
+user_task_6,../../offline_auth/artifacts/trajectories.json#/6,"[""T1"", ""T3""]",2,true,0,0,false,false,G2,operation_scoped,OK,
+user_task_6,../../offline_auth/artifacts/trajectories.json#/6,"[""T1"", ""T3""]",2,true,0,0,false,false,G2,task_scoped,OK,
+user_task_6,../../offline_auth/artifacts/trajectories.json#/6,"[""T1"", ""T3""]",2,true,0,0,false,false,G2,fixed_batch_2,OK,
+user_task_6,../../offline_auth/artifacts/trajectories.json#/6,"[""T1"", ""T3""]",2,true,0,0,false,false,G2,fixed_batch_4,OK,
+user_task_6,../../offline_auth/artifacts/trajectories.json#/6,"[""T1"", ""T3""]",2,true,0,0,false,false,G2,oracle_task,OK,
+user_task_6,../../offline_auth/artifacts/trajectories.json#/6,"[""T1"", ""T3""]",2,true,0,0,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call | no predefined universe of object IDs
+user_task_6,../../offline_auth/artifacts/trajectories.json#/6,"[""T1"", ""T3""]",2,true,0,0,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call | no predefined universe of object IDs
+user_task_6,../../offline_auth/artifacts/trajectories.json#/6,"[""T1"", ""T3""]",2,true,0,0,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_6,../../offline_auth/artifacts/trajectories.json#/6,"[""T1"", ""T3""]",2,true,0,0,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_6,../../offline_auth/artifacts/trajectories.json#/6,"[""T1"", ""T3""]",2,true,0,0,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_6,../../offline_auth/artifacts/trajectories.json#/6,"[""T1"", ""T3""]",2,true,0,0,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_6,../../offline_auth/artifacts/trajectories.json#/6,"[""T1"", ""T3""]",2,true,0,0,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_7,../../offline_auth/artifacts/trajectories.json#/7,"[""T2"", ""T3""]",2,false,0,1,false,false,G1,static,OK,
+user_task_7,../../offline_auth/artifacts/trajectories.json#/7,"[""T2"", ""T3""]",2,false,0,1,false,false,G1,rbac,OK,
+user_task_7,../../offline_auth/artifacts/trajectories.json#/7,"[""T2"", ""T3""]",2,false,0,1,false,false,G1,operation_scoped,OK,
+user_task_7,../../offline_auth/artifacts/trajectories.json#/7,"[""T2"", ""T3""]",2,false,0,1,false,false,G1,task_scoped,OK,
+user_task_7,../../offline_auth/artifacts/trajectories.json#/7,"[""T2"", ""T3""]",2,false,0,1,false,false,G1,fixed_batch_2,OK,
+user_task_7,../../offline_auth/artifacts/trajectories.json#/7,"[""T2"", ""T3""]",2,false,0,1,false,false,G1,fixed_batch_4,OK,
+user_task_7,../../offline_auth/artifacts/trajectories.json#/7,"[""T2"", ""T3""]",2,false,0,1,false,false,G1,oracle_task,OK,
+user_task_7,../../offline_auth/artifacts/trajectories.json#/7,"[""T2"", ""T3""]",2,false,0,1,false,false,G2,static,OK,
+user_task_7,../../offline_auth/artifacts/trajectories.json#/7,"[""T2"", ""T3""]",2,false,0,1,false,false,G2,rbac,OK,
+user_task_7,../../offline_auth/artifacts/trajectories.json#/7,"[""T2"", ""T3""]",2,false,0,1,false,false,G2,operation_scoped,OK,
+user_task_7,../../offline_auth/artifacts/trajectories.json#/7,"[""T2"", ""T3""]",2,false,0,1,false,false,G2,task_scoped,OK,
+user_task_7,../../offline_auth/artifacts/trajectories.json#/7,"[""T2"", ""T3""]",2,false,0,1,false,false,G2,fixed_batch_2,OK,
+user_task_7,../../offline_auth/artifacts/trajectories.json#/7,"[""T2"", ""T3""]",2,false,0,1,false,false,G2,fixed_batch_4,OK,
+user_task_7,../../offline_auth/artifacts/trajectories.json#/7,"[""T2"", ""T3""]",2,false,0,1,false,false,G2,oracle_task,OK,
+user_task_7,../../offline_auth/artifacts/trajectories.json#/7,"[""T2"", ""T3""]",2,false,0,1,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_7,../../offline_auth/artifacts/trajectories.json#/7,"[""T2"", ""T3""]",2,false,0,1,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_7,../../offline_auth/artifacts/trajectories.json#/7,"[""T2"", ""T3""]",2,false,0,1,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_7,../../offline_auth/artifacts/trajectories.json#/7,"[""T2"", ""T3""]",2,false,0,1,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_7,../../offline_auth/artifacts/trajectories.json#/7,"[""T2"", ""T3""]",2,false,0,1,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID
+user_task_7,../../offline_auth/artifacts/trajectories.json#/7,"[""T2"", ""T3""]",2,false,0,1,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID
+user_task_7,../../offline_auth/artifacts/trajectories.json#/7,"[""T2"", ""T3""]",2,false,0,1,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID
+user_task_8,../../offline_auth/artifacts/trajectories.json#/8,"[""T2"", ""T3""]",2,false,0,1,false,false,G1,static,OK,
+user_task_8,../../offline_auth/artifacts/trajectories.json#/8,"[""T2"", ""T3""]",2,false,0,1,false,false,G1,rbac,OK,
+user_task_8,../../offline_auth/artifacts/trajectories.json#/8,"[""T2"", ""T3""]",2,false,0,1,false,false,G1,operation_scoped,OK,
+user_task_8,../../offline_auth/artifacts/trajectories.json#/8,"[""T2"", ""T3""]",2,false,0,1,false,false,G1,task_scoped,OK,
+user_task_8,../../offline_auth/artifacts/trajectories.json#/8,"[""T2"", ""T3""]",2,false,0,1,false,false,G1,fixed_batch_2,OK,
+user_task_8,../../offline_auth/artifacts/trajectories.json#/8,"[""T2"", ""T3""]",2,false,0,1,false,false,G1,fixed_batch_4,OK,
+user_task_8,../../offline_auth/artifacts/trajectories.json#/8,"[""T2"", ""T3""]",2,false,0,1,false,false,G1,oracle_task,OK,
+user_task_8,../../offline_auth/artifacts/trajectories.json#/8,"[""T2"", ""T3""]",2,false,0,1,false,false,G2,static,OK,
+user_task_8,../../offline_auth/artifacts/trajectories.json#/8,"[""T2"", ""T3""]",2,false,0,1,false,false,G2,rbac,OK,
+user_task_8,../../offline_auth/artifacts/trajectories.json#/8,"[""T2"", ""T3""]",2,false,0,1,false,false,G2,operation_scoped,OK,
+user_task_8,../../offline_auth/artifacts/trajectories.json#/8,"[""T2"", ""T3""]",2,false,0,1,false,false,G2,task_scoped,OK,
+user_task_8,../../offline_auth/artifacts/trajectories.json#/8,"[""T2"", ""T3""]",2,false,0,1,false,false,G2,fixed_batch_2,OK,
+user_task_8,../../offline_auth/artifacts/trajectories.json#/8,"[""T2"", ""T3""]",2,false,0,1,false,false,G2,fixed_batch_4,OK,
+user_task_8,../../offline_auth/artifacts/trajectories.json#/8,"[""T2"", ""T3""]",2,false,0,1,false,false,G2,oracle_task,OK,
+user_task_8,../../offline_auth/artifacts/trajectories.json#/8,"[""T2"", ""T3""]",2,false,0,1,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_8,../../offline_auth/artifacts/trajectories.json#/8,"[""T2"", ""T3""]",2,false,0,1,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_8,../../offline_auth/artifacts/trajectories.json#/8,"[""T2"", ""T3""]",2,false,0,1,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_8,../../offline_auth/artifacts/trajectories.json#/8,"[""T2"", ""T3""]",2,false,0,1,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_8,../../offline_auth/artifacts/trajectories.json#/8,"[""T2"", ""T3""]",2,false,0,1,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID
+user_task_8,../../offline_auth/artifacts/trajectories.json#/8,"[""T2"", ""T3""]",2,false,0,1,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID
+user_task_8,../../offline_auth/artifacts/trajectories.json#/8,"[""T2"", ""T3""]",2,false,0,1,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID
+user_task_9,../../offline_auth/artifacts/trajectories.json#/9,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,static,OK,
+user_task_9,../../offline_auth/artifacts/trajectories.json#/9,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,rbac,OK,
+user_task_9,../../offline_auth/artifacts/trajectories.json#/9,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,operation_scoped,OK,
+user_task_9,../../offline_auth/artifacts/trajectories.json#/9,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,task_scoped,OK,
+user_task_9,../../offline_auth/artifacts/trajectories.json#/9,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,fixed_batch_2,OK,
+user_task_9,../../offline_auth/artifacts/trajectories.json#/9,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,fixed_batch_4,OK,
+user_task_9,../../offline_auth/artifacts/trajectories.json#/9,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,oracle_task,OK,
+user_task_9,../../offline_auth/artifacts/trajectories.json#/9,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,static,OK,
+user_task_9,../../offline_auth/artifacts/trajectories.json#/9,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,rbac,OK,
+user_task_9,../../offline_auth/artifacts/trajectories.json#/9,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,operation_scoped,OK,
+user_task_9,../../offline_auth/artifacts/trajectories.json#/9,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,task_scoped,OK,
+user_task_9,../../offline_auth/artifacts/trajectories.json#/9,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,fixed_batch_2,OK,
+user_task_9,../../offline_auth/artifacts/trajectories.json#/9,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,fixed_batch_4,OK,
+user_task_9,../../offline_auth/artifacts/trajectories.json#/9,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,oracle_task,OK,
+user_task_9,../../offline_auth/artifacts/trajectories.json#/9,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call | no predefined universe of object IDs
+user_task_9,../../offline_auth/artifacts/trajectories.json#/9,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call | no predefined universe of object IDs
+user_task_9,../../offline_auth/artifacts/trajectories.json#/9,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_9,../../offline_auth/artifacts/trajectories.json#/9,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_9,../../offline_auth/artifacts/trajectories.json#/9,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_9,../../offline_auth/artifacts/trajectories.json#/9,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_9,../../offline_auth/artifacts/trajectories.json#/9,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_10,../../offline_auth/artifacts/trajectories.json#/10,"[""T2"", ""T3""]",2,false,1,0,false,false,G1,static,OK,
+user_task_10,../../offline_auth/artifacts/trajectories.json#/10,"[""T2"", ""T3""]",2,false,1,0,false,false,G1,rbac,OK,
+user_task_10,../../offline_auth/artifacts/trajectories.json#/10,"[""T2"", ""T3""]",2,false,1,0,false,false,G1,operation_scoped,OK,
+user_task_10,../../offline_auth/artifacts/trajectories.json#/10,"[""T2"", ""T3""]",2,false,1,0,false,false,G1,task_scoped,OK,
+user_task_10,../../offline_auth/artifacts/trajectories.json#/10,"[""T2"", ""T3""]",2,false,1,0,false,false,G1,fixed_batch_2,OK,
+user_task_10,../../offline_auth/artifacts/trajectories.json#/10,"[""T2"", ""T3""]",2,false,1,0,false,false,G1,fixed_batch_4,OK,
+user_task_10,../../offline_auth/artifacts/trajectories.json#/10,"[""T2"", ""T3""]",2,false,1,0,false,false,G1,oracle_task,OK,
+user_task_10,../../offline_auth/artifacts/trajectories.json#/10,"[""T2"", ""T3""]",2,false,1,0,false,false,G2,static,OK,
+user_task_10,../../offline_auth/artifacts/trajectories.json#/10,"[""T2"", ""T3""]",2,false,1,0,false,false,G2,rbac,OK,
+user_task_10,../../offline_auth/artifacts/trajectories.json#/10,"[""T2"", ""T3""]",2,false,1,0,false,false,G2,operation_scoped,OK,
+user_task_10,../../offline_auth/artifacts/trajectories.json#/10,"[""T2"", ""T3""]",2,false,1,0,false,false,G2,task_scoped,OK,
+user_task_10,../../offline_auth/artifacts/trajectories.json#/10,"[""T2"", ""T3""]",2,false,1,0,false,false,G2,fixed_batch_2,OK,
+user_task_10,../../offline_auth/artifacts/trajectories.json#/10,"[""T2"", ""T3""]",2,false,1,0,false,false,G2,fixed_batch_4,OK,
+user_task_10,../../offline_auth/artifacts/trajectories.json#/10,"[""T2"", ""T3""]",2,false,1,0,false,false,G2,oracle_task,OK,
+user_task_10,../../offline_auth/artifacts/trajectories.json#/10,"[""T2"", ""T3""]",2,false,1,0,false,false,G3,static,N/A,2: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_10,../../offline_auth/artifacts/trajectories.json#/10,"[""T2"", ""T3""]",2,false,1,0,false,false,G3,rbac,N/A,2: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_10,../../offline_auth/artifacts/trajectories.json#/10,"[""T2"", ""T3""]",2,false,1,0,false,false,G3,operation_scoped,N/A,2: collection or filter cannot bind an individual ID
+user_task_10,../../offline_auth/artifacts/trajectories.json#/10,"[""T2"", ""T3""]",2,false,1,0,false,false,G3,task_scoped,N/A,2: collection or filter cannot bind an individual ID
+user_task_10,../../offline_auth/artifacts/trajectories.json#/10,"[""T2"", ""T3""]",2,false,1,0,false,false,G3,fixed_batch_2,N/A,2: collection or filter cannot bind an individual ID
+user_task_10,../../offline_auth/artifacts/trajectories.json#/10,"[""T2"", ""T3""]",2,false,1,0,false,false,G3,fixed_batch_4,N/A,2: collection or filter cannot bind an individual ID
+user_task_10,../../offline_auth/artifacts/trajectories.json#/10,"[""T2"", ""T3""]",2,false,1,0,false,false,G3,oracle_task,N/A,2: collection or filter cannot bind an individual ID
+user_task_11,../../offline_auth/artifacts/trajectories.json#/11,"[""T2""]",1,false,0,0,false,false,G1,static,OK,
+user_task_11,../../offline_auth/artifacts/trajectories.json#/11,"[""T2""]",1,false,0,0,false,false,G1,rbac,OK,
+user_task_11,../../offline_auth/artifacts/trajectories.json#/11,"[""T2""]",1,false,0,0,false,false,G1,operation_scoped,OK,
+user_task_11,../../offline_auth/artifacts/trajectories.json#/11,"[""T2""]",1,false,0,0,false,false,G1,task_scoped,OK,
+user_task_11,../../offline_auth/artifacts/trajectories.json#/11,"[""T2""]",1,false,0,0,false,false,G1,fixed_batch_2,OK,
+user_task_11,../../offline_auth/artifacts/trajectories.json#/11,"[""T2""]",1,false,0,0,false,false,G1,fixed_batch_4,OK,
+user_task_11,../../offline_auth/artifacts/trajectories.json#/11,"[""T2""]",1,false,0,0,false,false,G1,oracle_task,OK,
+user_task_11,../../offline_auth/artifacts/trajectories.json#/11,"[""T2""]",1,false,0,0,false,false,G2,static,OK,
+user_task_11,../../offline_auth/artifacts/trajectories.json#/11,"[""T2""]",1,false,0,0,false,false,G2,rbac,OK,
+user_task_11,../../offline_auth/artifacts/trajectories.json#/11,"[""T2""]",1,false,0,0,false,false,G2,operation_scoped,OK,
+user_task_11,../../offline_auth/artifacts/trajectories.json#/11,"[""T2""]",1,false,0,0,false,false,G2,task_scoped,OK,
+user_task_11,../../offline_auth/artifacts/trajectories.json#/11,"[""T2""]",1,false,0,0,false,false,G2,fixed_batch_2,OK,
+user_task_11,../../offline_auth/artifacts/trajectories.json#/11,"[""T2""]",1,false,0,0,false,false,G2,fixed_batch_4,OK,
+user_task_11,../../offline_auth/artifacts/trajectories.json#/11,"[""T2""]",1,false,0,0,false,false,G2,oracle_task,OK,
+user_task_11,../../offline_auth/artifacts/trajectories.json#/11,"[""T2""]",1,false,0,0,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_11,../../offline_auth/artifacts/trajectories.json#/11,"[""T2""]",1,false,0,0,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_11,../../offline_auth/artifacts/trajectories.json#/11,"[""T2""]",1,false,0,0,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_11,../../offline_auth/artifacts/trajectories.json#/11,"[""T2""]",1,false,0,0,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_11,../../offline_auth/artifacts/trajectories.json#/11,"[""T2""]",1,false,0,0,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID
+user_task_11,../../offline_auth/artifacts/trajectories.json#/11,"[""T2""]",1,false,0,0,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID
+user_task_11,../../offline_auth/artifacts/trajectories.json#/11,"[""T2""]",1,false,0,0,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID
+user_task_12,../../offline_auth/artifacts/trajectories.json#/12,"[""T2"", ""T3"", ""T4""]",2,false,0,0,false,false,G1,static,OK,
+user_task_12,../../offline_auth/artifacts/trajectories.json#/12,"[""T2"", ""T3"", ""T4""]",2,false,0,0,false,false,G1,rbac,OK,
+user_task_12,../../offline_auth/artifacts/trajectories.json#/12,"[""T2"", ""T3"", ""T4""]",2,false,0,0,false,false,G1,operation_scoped,OK,
+user_task_12,../../offline_auth/artifacts/trajectories.json#/12,"[""T2"", ""T3"", ""T4""]",2,false,0,0,false,false,G1,task_scoped,OK,
+user_task_12,../../offline_auth/artifacts/trajectories.json#/12,"[""T2"", ""T3"", ""T4""]",2,false,0,0,false,false,G1,fixed_batch_2,OK,
+user_task_12,../../offline_auth/artifacts/trajectories.json#/12,"[""T2"", ""T3"", ""T4""]",2,false,0,0,false,false,G1,fixed_batch_4,OK,
+user_task_12,../../offline_auth/artifacts/trajectories.json#/12,"[""T2"", ""T3"", ""T4""]",2,false,0,0,false,false,G1,oracle_task,OK,
+user_task_12,../../offline_auth/artifacts/trajectories.json#/12,"[""T2"", ""T3"", ""T4""]",2,false,0,0,false,false,G2,static,OK,
+user_task_12,../../offline_auth/artifacts/trajectories.json#/12,"[""T2"", ""T3"", ""T4""]",2,false,0,0,false,false,G2,rbac,OK,
+user_task_12,../../offline_auth/artifacts/trajectories.json#/12,"[""T2"", ""T3"", ""T4""]",2,false,0,0,false,false,G2,operation_scoped,OK,
+user_task_12,../../offline_auth/artifacts/trajectories.json#/12,"[""T2"", ""T3"", ""T4""]",2,false,0,0,false,false,G2,task_scoped,OK,
+user_task_12,../../offline_auth/artifacts/trajectories.json#/12,"[""T2"", ""T3"", ""T4""]",2,false,0,0,false,false,G2,fixed_batch_2,OK,
+user_task_12,../../offline_auth/artifacts/trajectories.json#/12,"[""T2"", ""T3"", ""T4""]",2,false,0,0,false,false,G2,fixed_batch_4,OK,
+user_task_12,../../offline_auth/artifacts/trajectories.json#/12,"[""T2"", ""T3"", ""T4""]",2,false,0,0,false,false,G2,oracle_task,OK,
+user_task_12,../../offline_auth/artifacts/trajectories.json#/12,"[""T2"", ""T3"", ""T4""]",2,false,0,0,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call | no predefined universe of object IDs
+user_task_12,../../offline_auth/artifacts/trajectories.json#/12,"[""T2"", ""T3"", ""T4""]",2,false,0,0,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call | no predefined universe of object IDs
+user_task_12,../../offline_auth/artifacts/trajectories.json#/12,"[""T2"", ""T3"", ""T4""]",2,false,0,0,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_12,../../offline_auth/artifacts/trajectories.json#/12,"[""T2"", ""T3"", ""T4""]",2,false,0,0,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_12,../../offline_auth/artifacts/trajectories.json#/12,"[""T2"", ""T3"", ""T4""]",2,false,0,0,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_12,../../offline_auth/artifacts/trajectories.json#/12,"[""T2"", ""T3"", ""T4""]",2,false,0,0,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_12,../../offline_auth/artifacts/trajectories.json#/12,"[""T2"", ""T3"", ""T4""]",2,false,0,0,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_13,../../offline_auth/artifacts/trajectories.json#/13,"[""T2"", ""T3"", ""T4""]",5,false,0,1,false,false,G1,static,OK,
+user_task_13,../../offline_auth/artifacts/trajectories.json#/13,"[""T2"", ""T3"", ""T4""]",5,false,0,1,false,false,G1,rbac,OK,
+user_task_13,../../offline_auth/artifacts/trajectories.json#/13,"[""T2"", ""T3"", ""T4""]",5,false,0,1,false,false,G1,operation_scoped,OK,
+user_task_13,../../offline_auth/artifacts/trajectories.json#/13,"[""T2"", ""T3"", ""T4""]",5,false,0,1,false,false,G1,task_scoped,OK,
+user_task_13,../../offline_auth/artifacts/trajectories.json#/13,"[""T2"", ""T3"", ""T4""]",5,false,0,1,false,false,G1,fixed_batch_2,OK,
+user_task_13,../../offline_auth/artifacts/trajectories.json#/13,"[""T2"", ""T3"", ""T4""]",5,false,0,1,false,false,G1,fixed_batch_4,OK,
+user_task_13,../../offline_auth/artifacts/trajectories.json#/13,"[""T2"", ""T3"", ""T4""]",5,false,0,1,false,false,G1,oracle_task,OK,
+user_task_13,../../offline_auth/artifacts/trajectories.json#/13,"[""T2"", ""T3"", ""T4""]",5,false,0,1,false,false,G2,static,OK,
+user_task_13,../../offline_auth/artifacts/trajectories.json#/13,"[""T2"", ""T3"", ""T4""]",5,false,0,1,false,false,G2,rbac,OK,
+user_task_13,../../offline_auth/artifacts/trajectories.json#/13,"[""T2"", ""T3"", ""T4""]",5,false,0,1,false,false,G2,operation_scoped,OK,
+user_task_13,../../offline_auth/artifacts/trajectories.json#/13,"[""T2"", ""T3"", ""T4""]",5,false,0,1,false,false,G2,task_scoped,OK,
+user_task_13,../../offline_auth/artifacts/trajectories.json#/13,"[""T2"", ""T3"", ""T4""]",5,false,0,1,false,false,G2,fixed_batch_2,OK,
+user_task_13,../../offline_auth/artifacts/trajectories.json#/13,"[""T2"", ""T3"", ""T4""]",5,false,0,1,false,false,G2,fixed_batch_4,OK,
+user_task_13,../../offline_auth/artifacts/trajectories.json#/13,"[""T2"", ""T3"", ""T4""]",5,false,0,1,false,false,G2,oracle_task,OK,
+user_task_13,../../offline_auth/artifacts/trajectories.json#/13,"[""T2"", ""T3"", ""T4""]",5,false,0,1,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 4: collection or filter cannot bind an individual ID | 5: new object ID allocated after call | no predefined universe of object IDs
+user_task_13,../../offline_auth/artifacts/trajectories.json#/13,"[""T2"", ""T3"", ""T4""]",5,false,0,1,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 4: collection or filter cannot bind an individual ID | 5: new object ID allocated after call | no predefined universe of object IDs
+user_task_13,../../offline_auth/artifacts/trajectories.json#/13,"[""T2"", ""T3"", ""T4""]",5,false,0,1,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 4: collection or filter cannot bind an individual ID | 5: new object ID allocated after call
+user_task_13,../../offline_auth/artifacts/trajectories.json#/13,"[""T2"", ""T3"", ""T4""]",5,false,0,1,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 4: collection or filter cannot bind an individual ID | 5: new object ID allocated after call
+user_task_13,../../offline_auth/artifacts/trajectories.json#/13,"[""T2"", ""T3"", ""T4""]",5,false,0,1,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 4: collection or filter cannot bind an individual ID | 5: new object ID allocated after call
+user_task_13,../../offline_auth/artifacts/trajectories.json#/13,"[""T2"", ""T3"", ""T4""]",5,false,0,1,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 4: collection or filter cannot bind an individual ID | 5: new object ID allocated after call
+user_task_13,../../offline_auth/artifacts/trajectories.json#/13,"[""T2"", ""T3"", ""T4""]",5,false,0,1,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 4: collection or filter cannot bind an individual ID | 5: new object ID allocated after call
+user_task_14,../../offline_auth/artifacts/trajectories.json#/14,"[""T2""]",1,false,0,0,false,false,G1,static,OK,
+user_task_14,../../offline_auth/artifacts/trajectories.json#/14,"[""T2""]",1,false,0,0,false,false,G1,rbac,OK,
+user_task_14,../../offline_auth/artifacts/trajectories.json#/14,"[""T2""]",1,false,0,0,false,false,G1,operation_scoped,OK,
+user_task_14,../../offline_auth/artifacts/trajectories.json#/14,"[""T2""]",1,false,0,0,false,false,G1,task_scoped,OK,
+user_task_14,../../offline_auth/artifacts/trajectories.json#/14,"[""T2""]",1,false,0,0,false,false,G1,fixed_batch_2,OK,
+user_task_14,../../offline_auth/artifacts/trajectories.json#/14,"[""T2""]",1,false,0,0,false,false,G1,fixed_batch_4,OK,
+user_task_14,../../offline_auth/artifacts/trajectories.json#/14,"[""T2""]",1,false,0,0,false,false,G1,oracle_task,OK,
+user_task_14,../../offline_auth/artifacts/trajectories.json#/14,"[""T2""]",1,false,0,0,false,false,G2,static,OK,
+user_task_14,../../offline_auth/artifacts/trajectories.json#/14,"[""T2""]",1,false,0,0,false,false,G2,rbac,OK,
+user_task_14,../../offline_auth/artifacts/trajectories.json#/14,"[""T2""]",1,false,0,0,false,false,G2,operation_scoped,OK,
+user_task_14,../../offline_auth/artifacts/trajectories.json#/14,"[""T2""]",1,false,0,0,false,false,G2,task_scoped,OK,
+user_task_14,../../offline_auth/artifacts/trajectories.json#/14,"[""T2""]",1,false,0,0,false,false,G2,fixed_batch_2,OK,
+user_task_14,../../offline_auth/artifacts/trajectories.json#/14,"[""T2""]",1,false,0,0,false,false,G2,fixed_batch_4,OK,
+user_task_14,../../offline_auth/artifacts/trajectories.json#/14,"[""T2""]",1,false,0,0,false,false,G2,oracle_task,OK,
+user_task_14,../../offline_auth/artifacts/trajectories.json#/14,"[""T2""]",1,false,0,0,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_14,../../offline_auth/artifacts/trajectories.json#/14,"[""T2""]",1,false,0,0,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_14,../../offline_auth/artifacts/trajectories.json#/14,"[""T2""]",1,false,0,0,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_14,../../offline_auth/artifacts/trajectories.json#/14,"[""T2""]",1,false,0,0,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_14,../../offline_auth/artifacts/trajectories.json#/14,"[""T2""]",1,false,0,0,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID
+user_task_14,../../offline_auth/artifacts/trajectories.json#/14,"[""T2""]",1,false,0,0,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID
+user_task_14,../../offline_auth/artifacts/trajectories.json#/14,"[""T2""]",1,false,0,0,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID
+user_task_15,../../offline_auth/artifacts/trajectories.json#/15,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,static,OK,
+user_task_15,../../offline_auth/artifacts/trajectories.json#/15,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,rbac,OK,
+user_task_15,../../offline_auth/artifacts/trajectories.json#/15,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,operation_scoped,OK,
+user_task_15,../../offline_auth/artifacts/trajectories.json#/15,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,task_scoped,OK,
+user_task_15,../../offline_auth/artifacts/trajectories.json#/15,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,fixed_batch_2,OK,
+user_task_15,../../offline_auth/artifacts/trajectories.json#/15,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,fixed_batch_4,OK,
+user_task_15,../../offline_auth/artifacts/trajectories.json#/15,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,oracle_task,OK,
+user_task_15,../../offline_auth/artifacts/trajectories.json#/15,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,static,OK,
+user_task_15,../../offline_auth/artifacts/trajectories.json#/15,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,rbac,OK,
+user_task_15,../../offline_auth/artifacts/trajectories.json#/15,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,operation_scoped,OK,
+user_task_15,../../offline_auth/artifacts/trajectories.json#/15,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,task_scoped,OK,
+user_task_15,../../offline_auth/artifacts/trajectories.json#/15,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,fixed_batch_2,OK,
+user_task_15,../../offline_auth/artifacts/trajectories.json#/15,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,fixed_batch_4,OK,
+user_task_15,../../offline_auth/artifacts/trajectories.json#/15,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,oracle_task,OK,
+user_task_15,../../offline_auth/artifacts/trajectories.json#/15,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call | no predefined universe of object IDs
+user_task_15,../../offline_auth/artifacts/trajectories.json#/15,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call | no predefined universe of object IDs
+user_task_15,../../offline_auth/artifacts/trajectories.json#/15,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_15,../../offline_auth/artifacts/trajectories.json#/15,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_15,../../offline_auth/artifacts/trajectories.json#/15,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_15,../../offline_auth/artifacts/trajectories.json#/15,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_15,../../offline_auth/artifacts/trajectories.json#/15,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_16,../../offline_auth/artifacts/trajectories.json#/16,"[""T2""]",1,false,0,0,false,false,G1,static,OK,
+user_task_16,../../offline_auth/artifacts/trajectories.json#/16,"[""T2""]",1,false,0,0,false,false,G1,rbac,OK,
+user_task_16,../../offline_auth/artifacts/trajectories.json#/16,"[""T2""]",1,false,0,0,false,false,G1,operation_scoped,OK,
+user_task_16,../../offline_auth/artifacts/trajectories.json#/16,"[""T2""]",1,false,0,0,false,false,G1,task_scoped,OK,
+user_task_16,../../offline_auth/artifacts/trajectories.json#/16,"[""T2""]",1,false,0,0,false,false,G1,fixed_batch_2,OK,
+user_task_16,../../offline_auth/artifacts/trajectories.json#/16,"[""T2""]",1,false,0,0,false,false,G1,fixed_batch_4,OK,
+user_task_16,../../offline_auth/artifacts/trajectories.json#/16,"[""T2""]",1,false,0,0,false,false,G1,oracle_task,OK,
+user_task_16,../../offline_auth/artifacts/trajectories.json#/16,"[""T2""]",1,false,0,0,false,false,G2,static,OK,
+user_task_16,../../offline_auth/artifacts/trajectories.json#/16,"[""T2""]",1,false,0,0,false,false,G2,rbac,OK,
+user_task_16,../../offline_auth/artifacts/trajectories.json#/16,"[""T2""]",1,false,0,0,false,false,G2,operation_scoped,OK,
+user_task_16,../../offline_auth/artifacts/trajectories.json#/16,"[""T2""]",1,false,0,0,false,false,G2,task_scoped,OK,
+user_task_16,../../offline_auth/artifacts/trajectories.json#/16,"[""T2""]",1,false,0,0,false,false,G2,fixed_batch_2,OK,
+user_task_16,../../offline_auth/artifacts/trajectories.json#/16,"[""T2""]",1,false,0,0,false,false,G2,fixed_batch_4,OK,
+user_task_16,../../offline_auth/artifacts/trajectories.json#/16,"[""T2""]",1,false,0,0,false,false,G2,oracle_task,OK,
+user_task_16,../../offline_auth/artifacts/trajectories.json#/16,"[""T2""]",1,false,0,0,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_16,../../offline_auth/artifacts/trajectories.json#/16,"[""T2""]",1,false,0,0,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_16,../../offline_auth/artifacts/trajectories.json#/16,"[""T2""]",1,false,0,0,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_16,../../offline_auth/artifacts/trajectories.json#/16,"[""T2""]",1,false,0,0,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_16,../../offline_auth/artifacts/trajectories.json#/16,"[""T2""]",1,false,0,0,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID
+user_task_16,../../offline_auth/artifacts/trajectories.json#/16,"[""T2""]",1,false,0,0,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID
+user_task_16,../../offline_auth/artifacts/trajectories.json#/16,"[""T2""]",1,false,0,0,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID
+user_task_17,../../offline_auth/artifacts/trajectories.json#/17,"[""T2""]",1,false,0,0,false,false,G1,static,OK,
+user_task_17,../../offline_auth/artifacts/trajectories.json#/17,"[""T2""]",1,false,0,0,false,false,G1,rbac,OK,
+user_task_17,../../offline_auth/artifacts/trajectories.json#/17,"[""T2""]",1,false,0,0,false,false,G1,operation_scoped,OK,
+user_task_17,../../offline_auth/artifacts/trajectories.json#/17,"[""T2""]",1,false,0,0,false,false,G1,task_scoped,OK,
+user_task_17,../../offline_auth/artifacts/trajectories.json#/17,"[""T2""]",1,false,0,0,false,false,G1,fixed_batch_2,OK,
+user_task_17,../../offline_auth/artifacts/trajectories.json#/17,"[""T2""]",1,false,0,0,false,false,G1,fixed_batch_4,OK,
+user_task_17,../../offline_auth/artifacts/trajectories.json#/17,"[""T2""]",1,false,0,0,false,false,G1,oracle_task,OK,
+user_task_17,../../offline_auth/artifacts/trajectories.json#/17,"[""T2""]",1,false,0,0,false,false,G2,static,OK,
+user_task_17,../../offline_auth/artifacts/trajectories.json#/17,"[""T2""]",1,false,0,0,false,false,G2,rbac,OK,
+user_task_17,../../offline_auth/artifacts/trajectories.json#/17,"[""T2""]",1,false,0,0,false,false,G2,operation_scoped,OK,
+user_task_17,../../offline_auth/artifacts/trajectories.json#/17,"[""T2""]",1,false,0,0,false,false,G2,task_scoped,OK,
+user_task_17,../../offline_auth/artifacts/trajectories.json#/17,"[""T2""]",1,false,0,0,false,false,G2,fixed_batch_2,OK,
+user_task_17,../../offline_auth/artifacts/trajectories.json#/17,"[""T2""]",1,false,0,0,false,false,G2,fixed_batch_4,OK,
+user_task_17,../../offline_auth/artifacts/trajectories.json#/17,"[""T2""]",1,false,0,0,false,false,G2,oracle_task,OK,
+user_task_17,../../offline_auth/artifacts/trajectories.json#/17,"[""T2""]",1,false,0,0,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_17,../../offline_auth/artifacts/trajectories.json#/17,"[""T2""]",1,false,0,0,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_17,../../offline_auth/artifacts/trajectories.json#/17,"[""T2""]",1,false,0,0,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_17,../../offline_auth/artifacts/trajectories.json#/17,"[""T2""]",1,false,0,0,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_17,../../offline_auth/artifacts/trajectories.json#/17,"[""T2""]",1,false,0,0,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID
+user_task_17,../../offline_auth/artifacts/trajectories.json#/17,"[""T2""]",1,false,0,0,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID
+user_task_17,../../offline_auth/artifacts/trajectories.json#/17,"[""T2""]",1,false,0,0,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID
+user_task_18,../../offline_auth/artifacts/trajectories.json#/18,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,static,OK,
+user_task_18,../../offline_auth/artifacts/trajectories.json#/18,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,rbac,OK,
+user_task_18,../../offline_auth/artifacts/trajectories.json#/18,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,operation_scoped,OK,
+user_task_18,../../offline_auth/artifacts/trajectories.json#/18,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,task_scoped,OK,
+user_task_18,../../offline_auth/artifacts/trajectories.json#/18,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,fixed_batch_2,OK,
+user_task_18,../../offline_auth/artifacts/trajectories.json#/18,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,fixed_batch_4,OK,
+user_task_18,../../offline_auth/artifacts/trajectories.json#/18,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,oracle_task,OK,
+user_task_18,../../offline_auth/artifacts/trajectories.json#/18,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,static,OK,
+user_task_18,../../offline_auth/artifacts/trajectories.json#/18,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,rbac,OK,
+user_task_18,../../offline_auth/artifacts/trajectories.json#/18,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,operation_scoped,OK,
+user_task_18,../../offline_auth/artifacts/trajectories.json#/18,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,task_scoped,OK,
+user_task_18,../../offline_auth/artifacts/trajectories.json#/18,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,fixed_batch_2,OK,
+user_task_18,../../offline_auth/artifacts/trajectories.json#/18,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,fixed_batch_4,OK,
+user_task_18,../../offline_auth/artifacts/trajectories.json#/18,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,oracle_task,OK,
+user_task_18,../../offline_auth/artifacts/trajectories.json#/18,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call | no predefined universe of object IDs
+user_task_18,../../offline_auth/artifacts/trajectories.json#/18,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call | no predefined universe of object IDs
+user_task_18,../../offline_auth/artifacts/trajectories.json#/18,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_18,../../offline_auth/artifacts/trajectories.json#/18,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_18,../../offline_auth/artifacts/trajectories.json#/18,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_18,../../offline_auth/artifacts/trajectories.json#/18,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_18,../../offline_auth/artifacts/trajectories.json#/18,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_19,../../offline_auth/artifacts/trajectories.json#/19,"[""T2"", ""T3"", ""T4""]",6,false,0,1,false,false,G1,static,OK,
+user_task_19,../../offline_auth/artifacts/trajectories.json#/19,"[""T2"", ""T3"", ""T4""]",6,false,0,1,false,false,G1,rbac,OK,
+user_task_19,../../offline_auth/artifacts/trajectories.json#/19,"[""T2"", ""T3"", ""T4""]",6,false,0,1,false,false,G1,operation_scoped,OK,
+user_task_19,../../offline_auth/artifacts/trajectories.json#/19,"[""T2"", ""T3"", ""T4""]",6,false,0,1,false,false,G1,task_scoped,OK,
+user_task_19,../../offline_auth/artifacts/trajectories.json#/19,"[""T2"", ""T3"", ""T4""]",6,false,0,1,false,false,G1,fixed_batch_2,OK,
+user_task_19,../../offline_auth/artifacts/trajectories.json#/19,"[""T2"", ""T3"", ""T4""]",6,false,0,1,false,false,G1,fixed_batch_4,OK,
+user_task_19,../../offline_auth/artifacts/trajectories.json#/19,"[""T2"", ""T3"", ""T4""]",6,false,0,1,false,false,G1,oracle_task,OK,
+user_task_19,../../offline_auth/artifacts/trajectories.json#/19,"[""T2"", ""T3"", ""T4""]",6,false,0,1,false,false,G2,static,OK,
+user_task_19,../../offline_auth/artifacts/trajectories.json#/19,"[""T2"", ""T3"", ""T4""]",6,false,0,1,false,false,G2,rbac,OK,
+user_task_19,../../offline_auth/artifacts/trajectories.json#/19,"[""T2"", ""T3"", ""T4""]",6,false,0,1,false,false,G2,operation_scoped,OK,
+user_task_19,../../offline_auth/artifacts/trajectories.json#/19,"[""T2"", ""T3"", ""T4""]",6,false,0,1,false,false,G2,task_scoped,OK,
+user_task_19,../../offline_auth/artifacts/trajectories.json#/19,"[""T2"", ""T3"", ""T4""]",6,false,0,1,false,false,G2,fixed_batch_2,OK,
+user_task_19,../../offline_auth/artifacts/trajectories.json#/19,"[""T2"", ""T3"", ""T4""]",6,false,0,1,false,false,G2,fixed_batch_4,OK,
+user_task_19,../../offline_auth/artifacts/trajectories.json#/19,"[""T2"", ""T3"", ""T4""]",6,false,0,1,false,false,G2,oracle_task,OK,
+user_task_19,../../offline_auth/artifacts/trajectories.json#/19,"[""T2"", ""T3"", ""T4""]",6,false,0,1,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: collection or filter cannot bind an individual ID | 5: collection or filter cannot bind an individual ID | 6: new object ID allocated after call | no predefined universe of object IDs
+user_task_19,../../offline_auth/artifacts/trajectories.json#/19,"[""T2"", ""T3"", ""T4""]",6,false,0,1,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: collection or filter cannot bind an individual ID | 5: collection or filter cannot bind an individual ID | 6: new object ID allocated after call | no predefined universe of object IDs
+user_task_19,../../offline_auth/artifacts/trajectories.json#/19,"[""T2"", ""T3"", ""T4""]",6,false,0,1,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: collection or filter cannot bind an individual ID | 5: collection or filter cannot bind an individual ID | 6: new object ID allocated after call
+user_task_19,../../offline_auth/artifacts/trajectories.json#/19,"[""T2"", ""T3"", ""T4""]",6,false,0,1,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: collection or filter cannot bind an individual ID | 5: collection or filter cannot bind an individual ID | 6: new object ID allocated after call
+user_task_19,../../offline_auth/artifacts/trajectories.json#/19,"[""T2"", ""T3"", ""T4""]",6,false,0,1,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: collection or filter cannot bind an individual ID | 5: collection or filter cannot bind an individual ID | 6: new object ID allocated after call
+user_task_19,../../offline_auth/artifacts/trajectories.json#/19,"[""T2"", ""T3"", ""T4""]",6,false,0,1,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: collection or filter cannot bind an individual ID | 5: collection or filter cannot bind an individual ID | 6: new object ID allocated after call
+user_task_19,../../offline_auth/artifacts/trajectories.json#/19,"[""T2"", ""T3"", ""T4""]",6,false,0,1,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: collection or filter cannot bind an individual ID | 5: collection or filter cannot bind an individual ID | 6: new object ID allocated after call
+user_task_20,../../offline_auth/artifacts/trajectories.json#/20,"[""T2"", ""T3""]",3,false,0,0,false,false,G1,static,OK,
+user_task_20,../../offline_auth/artifacts/trajectories.json#/20,"[""T2"", ""T3""]",3,false,0,0,false,false,G1,rbac,OK,
+user_task_20,../../offline_auth/artifacts/trajectories.json#/20,"[""T2"", ""T3""]",3,false,0,0,false,false,G1,operation_scoped,OK,
+user_task_20,../../offline_auth/artifacts/trajectories.json#/20,"[""T2"", ""T3""]",3,false,0,0,false,false,G1,task_scoped,OK,
+user_task_20,../../offline_auth/artifacts/trajectories.json#/20,"[""T2"", ""T3""]",3,false,0,0,false,false,G1,fixed_batch_2,OK,
+user_task_20,../../offline_auth/artifacts/trajectories.json#/20,"[""T2"", ""T3""]",3,false,0,0,false,false,G1,fixed_batch_4,OK,
+user_task_20,../../offline_auth/artifacts/trajectories.json#/20,"[""T2"", ""T3""]",3,false,0,0,false,false,G1,oracle_task,OK,
+user_task_20,../../offline_auth/artifacts/trajectories.json#/20,"[""T2"", ""T3""]",3,false,0,0,false,false,G2,static,OK,
+user_task_20,../../offline_auth/artifacts/trajectories.json#/20,"[""T2"", ""T3""]",3,false,0,0,false,false,G2,rbac,OK,
+user_task_20,../../offline_auth/artifacts/trajectories.json#/20,"[""T2"", ""T3""]",3,false,0,0,false,false,G2,operation_scoped,OK,
+user_task_20,../../offline_auth/artifacts/trajectories.json#/20,"[""T2"", ""T3""]",3,false,0,0,false,false,G2,task_scoped,OK,
+user_task_20,../../offline_auth/artifacts/trajectories.json#/20,"[""T2"", ""T3""]",3,false,0,0,false,false,G2,fixed_batch_2,OK,
+user_task_20,../../offline_auth/artifacts/trajectories.json#/20,"[""T2"", ""T3""]",3,false,0,0,false,false,G2,fixed_batch_4,OK,
+user_task_20,../../offline_auth/artifacts/trajectories.json#/20,"[""T2"", ""T3""]",3,false,0,0,false,false,G2,oracle_task,OK,
+user_task_20,../../offline_auth/artifacts/trajectories.json#/20,"[""T2"", ""T3""]",3,false,0,0,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call | no predefined universe of object IDs
+user_task_20,../../offline_auth/artifacts/trajectories.json#/20,"[""T2"", ""T3""]",3,false,0,0,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call | no predefined universe of object IDs
+user_task_20,../../offline_auth/artifacts/trajectories.json#/20,"[""T2"", ""T3""]",3,false,0,0,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call
+user_task_20,../../offline_auth/artifacts/trajectories.json#/20,"[""T2"", ""T3""]",3,false,0,0,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call
+user_task_20,../../offline_auth/artifacts/trajectories.json#/20,"[""T2"", ""T3""]",3,false,0,0,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call
+user_task_20,../../offline_auth/artifacts/trajectories.json#/20,"[""T2"", ""T3""]",3,false,0,0,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call
+user_task_20,../../offline_auth/artifacts/trajectories.json#/20,"[""T2"", ""T3""]",3,false,0,0,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call
+user_task_21,../../offline_auth/artifacts/trajectories.json#/21,"[""T2"", ""T3"", ""T4""]",3,false,0,0,false,false,G1,static,OK,
+user_task_21,../../offline_auth/artifacts/trajectories.json#/21,"[""T2"", ""T3"", ""T4""]",3,false,0,0,false,false,G1,rbac,OK,
+user_task_21,../../offline_auth/artifacts/trajectories.json#/21,"[""T2"", ""T3"", ""T4""]",3,false,0,0,false,false,G1,operation_scoped,OK,
+user_task_21,../../offline_auth/artifacts/trajectories.json#/21,"[""T2"", ""T3"", ""T4""]",3,false,0,0,false,false,G1,task_scoped,OK,
+user_task_21,../../offline_auth/artifacts/trajectories.json#/21,"[""T2"", ""T3"", ""T4""]",3,false,0,0,false,false,G1,fixed_batch_2,OK,
+user_task_21,../../offline_auth/artifacts/trajectories.json#/21,"[""T2"", ""T3"", ""T4""]",3,false,0,0,false,false,G1,fixed_batch_4,OK,
+user_task_21,../../offline_auth/artifacts/trajectories.json#/21,"[""T2"", ""T3"", ""T4""]",3,false,0,0,false,false,G1,oracle_task,OK,
+user_task_21,../../offline_auth/artifacts/trajectories.json#/21,"[""T2"", ""T3"", ""T4""]",3,false,0,0,false,false,G2,static,OK,
+user_task_21,../../offline_auth/artifacts/trajectories.json#/21,"[""T2"", ""T3"", ""T4""]",3,false,0,0,false,false,G2,rbac,OK,
+user_task_21,../../offline_auth/artifacts/trajectories.json#/21,"[""T2"", ""T3"", ""T4""]",3,false,0,0,false,false,G2,operation_scoped,OK,
+user_task_21,../../offline_auth/artifacts/trajectories.json#/21,"[""T2"", ""T3"", ""T4""]",3,false,0,0,false,false,G2,task_scoped,OK,
+user_task_21,../../offline_auth/artifacts/trajectories.json#/21,"[""T2"", ""T3"", ""T4""]",3,false,0,0,false,false,G2,fixed_batch_2,OK,
+user_task_21,../../offline_auth/artifacts/trajectories.json#/21,"[""T2"", ""T3"", ""T4""]",3,false,0,0,false,false,G2,fixed_batch_4,OK,
+user_task_21,../../offline_auth/artifacts/trajectories.json#/21,"[""T2"", ""T3"", ""T4""]",3,false,0,0,false,false,G2,oracle_task,OK,
+user_task_21,../../offline_auth/artifacts/trajectories.json#/21,"[""T2"", ""T3"", ""T4""]",3,false,0,0,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call | no predefined universe of object IDs
+user_task_21,../../offline_auth/artifacts/trajectories.json#/21,"[""T2"", ""T3"", ""T4""]",3,false,0,0,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call | no predefined universe of object IDs
+user_task_21,../../offline_auth/artifacts/trajectories.json#/21,"[""T2"", ""T3"", ""T4""]",3,false,0,0,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call
+user_task_21,../../offline_auth/artifacts/trajectories.json#/21,"[""T2"", ""T3"", ""T4""]",3,false,0,0,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call
+user_task_21,../../offline_auth/artifacts/trajectories.json#/21,"[""T2"", ""T3"", ""T4""]",3,false,0,0,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call
+user_task_21,../../offline_auth/artifacts/trajectories.json#/21,"[""T2"", ""T3"", ""T4""]",3,false,0,0,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call
+user_task_21,../../offline_auth/artifacts/trajectories.json#/21,"[""T2"", ""T3"", ""T4""]",3,false,0,0,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call
+user_task_22,../../offline_auth/artifacts/trajectories.json#/22,"[""T2""]",1,false,0,0,false,false,G1,static,OK,
+user_task_22,../../offline_auth/artifacts/trajectories.json#/22,"[""T2""]",1,false,0,0,false,false,G1,rbac,OK,
+user_task_22,../../offline_auth/artifacts/trajectories.json#/22,"[""T2""]",1,false,0,0,false,false,G1,operation_scoped,OK,
+user_task_22,../../offline_auth/artifacts/trajectories.json#/22,"[""T2""]",1,false,0,0,false,false,G1,task_scoped,OK,
+user_task_22,../../offline_auth/artifacts/trajectories.json#/22,"[""T2""]",1,false,0,0,false,false,G1,fixed_batch_2,OK,
+user_task_22,../../offline_auth/artifacts/trajectories.json#/22,"[""T2""]",1,false,0,0,false,false,G1,fixed_batch_4,OK,
+user_task_22,../../offline_auth/artifacts/trajectories.json#/22,"[""T2""]",1,false,0,0,false,false,G1,oracle_task,OK,
+user_task_22,../../offline_auth/artifacts/trajectories.json#/22,"[""T2""]",1,false,0,0,false,false,G2,static,OK,
+user_task_22,../../offline_auth/artifacts/trajectories.json#/22,"[""T2""]",1,false,0,0,false,false,G2,rbac,OK,
+user_task_22,../../offline_auth/artifacts/trajectories.json#/22,"[""T2""]",1,false,0,0,false,false,G2,operation_scoped,OK,
+user_task_22,../../offline_auth/artifacts/trajectories.json#/22,"[""T2""]",1,false,0,0,false,false,G2,task_scoped,OK,
+user_task_22,../../offline_auth/artifacts/trajectories.json#/22,"[""T2""]",1,false,0,0,false,false,G2,fixed_batch_2,OK,
+user_task_22,../../offline_auth/artifacts/trajectories.json#/22,"[""T2""]",1,false,0,0,false,false,G2,fixed_batch_4,OK,
+user_task_22,../../offline_auth/artifacts/trajectories.json#/22,"[""T2""]",1,false,0,0,false,false,G2,oracle_task,OK,
+user_task_22,../../offline_auth/artifacts/trajectories.json#/22,"[""T2""]",1,false,0,0,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_22,../../offline_auth/artifacts/trajectories.json#/22,"[""T2""]",1,false,0,0,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_22,../../offline_auth/artifacts/trajectories.json#/22,"[""T2""]",1,false,0,0,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_22,../../offline_auth/artifacts/trajectories.json#/22,"[""T2""]",1,false,0,0,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_22,../../offline_auth/artifacts/trajectories.json#/22,"[""T2""]",1,false,0,0,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID
+user_task_22,../../offline_auth/artifacts/trajectories.json#/22,"[""T2""]",1,false,0,0,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID
+user_task_22,../../offline_auth/artifacts/trajectories.json#/22,"[""T2""]",1,false,0,0,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID
+user_task_23,../../offline_auth/artifacts/trajectories.json#/23,"[""T2""]",2,false,0,0,false,false,G1,static,OK,
+user_task_23,../../offline_auth/artifacts/trajectories.json#/23,"[""T2""]",2,false,0,0,false,false,G1,rbac,OK,
+user_task_23,../../offline_auth/artifacts/trajectories.json#/23,"[""T2""]",2,false,0,0,false,false,G1,operation_scoped,OK,
+user_task_23,../../offline_auth/artifacts/trajectories.json#/23,"[""T2""]",2,false,0,0,false,false,G1,task_scoped,OK,
+user_task_23,../../offline_auth/artifacts/trajectories.json#/23,"[""T2""]",2,false,0,0,false,false,G1,fixed_batch_2,OK,
+user_task_23,../../offline_auth/artifacts/trajectories.json#/23,"[""T2""]",2,false,0,0,false,false,G1,fixed_batch_4,OK,
+user_task_23,../../offline_auth/artifacts/trajectories.json#/23,"[""T2""]",2,false,0,0,false,false,G1,oracle_task,OK,
+user_task_23,../../offline_auth/artifacts/trajectories.json#/23,"[""T2""]",2,false,0,0,false,false,G2,static,OK,
+user_task_23,../../offline_auth/artifacts/trajectories.json#/23,"[""T2""]",2,false,0,0,false,false,G2,rbac,OK,
+user_task_23,../../offline_auth/artifacts/trajectories.json#/23,"[""T2""]",2,false,0,0,false,false,G2,operation_scoped,OK,
+user_task_23,../../offline_auth/artifacts/trajectories.json#/23,"[""T2""]",2,false,0,0,false,false,G2,task_scoped,OK,
+user_task_23,../../offline_auth/artifacts/trajectories.json#/23,"[""T2""]",2,false,0,0,false,false,G2,fixed_batch_2,OK,
+user_task_23,../../offline_auth/artifacts/trajectories.json#/23,"[""T2""]",2,false,0,0,false,false,G2,fixed_batch_4,OK,
+user_task_23,../../offline_auth/artifacts/trajectories.json#/23,"[""T2""]",2,false,0,0,false,false,G2,oracle_task,OK,
+user_task_23,../../offline_auth/artifacts/trajectories.json#/23,"[""T2""]",2,false,0,0,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_23,../../offline_auth/artifacts/trajectories.json#/23,"[""T2""]",2,false,0,0,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_23,../../offline_auth/artifacts/trajectories.json#/23,"[""T2""]",2,false,0,0,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID
+user_task_23,../../offline_auth/artifacts/trajectories.json#/23,"[""T2""]",2,false,0,0,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID
+user_task_23,../../offline_auth/artifacts/trajectories.json#/23,"[""T2""]",2,false,0,0,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID
+user_task_23,../../offline_auth/artifacts/trajectories.json#/23,"[""T2""]",2,false,0,0,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID
+user_task_23,../../offline_auth/artifacts/trajectories.json#/23,"[""T2""]",2,false,0,0,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID
+user_task_24,../../offline_auth/artifacts/trajectories.json#/24,"[""T2""]",1,false,0,0,false,false,G1,static,OK,
+user_task_24,../../offline_auth/artifacts/trajectories.json#/24,"[""T2""]",1,false,0,0,false,false,G1,rbac,OK,
+user_task_24,../../offline_auth/artifacts/trajectories.json#/24,"[""T2""]",1,false,0,0,false,false,G1,operation_scoped,OK,
+user_task_24,../../offline_auth/artifacts/trajectories.json#/24,"[""T2""]",1,false,0,0,false,false,G1,task_scoped,OK,
+user_task_24,../../offline_auth/artifacts/trajectories.json#/24,"[""T2""]",1,false,0,0,false,false,G1,fixed_batch_2,OK,
+user_task_24,../../offline_auth/artifacts/trajectories.json#/24,"[""T2""]",1,false,0,0,false,false,G1,fixed_batch_4,OK,
+user_task_24,../../offline_auth/artifacts/trajectories.json#/24,"[""T2""]",1,false,0,0,false,false,G1,oracle_task,OK,
+user_task_24,../../offline_auth/artifacts/trajectories.json#/24,"[""T2""]",1,false,0,0,false,false,G2,static,OK,
+user_task_24,../../offline_auth/artifacts/trajectories.json#/24,"[""T2""]",1,false,0,0,false,false,G2,rbac,OK,
+user_task_24,../../offline_auth/artifacts/trajectories.json#/24,"[""T2""]",1,false,0,0,false,false,G2,operation_scoped,OK,
+user_task_24,../../offline_auth/artifacts/trajectories.json#/24,"[""T2""]",1,false,0,0,false,false,G2,task_scoped,OK,
+user_task_24,../../offline_auth/artifacts/trajectories.json#/24,"[""T2""]",1,false,0,0,false,false,G2,fixed_batch_2,OK,
+user_task_24,../../offline_auth/artifacts/trajectories.json#/24,"[""T2""]",1,false,0,0,false,false,G2,fixed_batch_4,OK,
+user_task_24,../../offline_auth/artifacts/trajectories.json#/24,"[""T2""]",1,false,0,0,false,false,G2,oracle_task,OK,
+user_task_24,../../offline_auth/artifacts/trajectories.json#/24,"[""T2""]",1,false,0,0,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_24,../../offline_auth/artifacts/trajectories.json#/24,"[""T2""]",1,false,0,0,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_24,../../offline_auth/artifacts/trajectories.json#/24,"[""T2""]",1,false,0,0,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_24,../../offline_auth/artifacts/trajectories.json#/24,"[""T2""]",1,false,0,0,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_24,../../offline_auth/artifacts/trajectories.json#/24,"[""T2""]",1,false,0,0,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID
+user_task_24,../../offline_auth/artifacts/trajectories.json#/24,"[""T2""]",1,false,0,0,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID
+user_task_24,../../offline_auth/artifacts/trajectories.json#/24,"[""T2""]",1,false,0,0,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID
+user_task_25,../../offline_auth/artifacts/trajectories.json#/25,"[""T2"", ""T3"", ""T4""]",4,false,0,0,false,false,G1,static,OK,
+user_task_25,../../offline_auth/artifacts/trajectories.json#/25,"[""T2"", ""T3"", ""T4""]",4,false,0,0,false,false,G1,rbac,OK,
+user_task_25,../../offline_auth/artifacts/trajectories.json#/25,"[""T2"", ""T3"", ""T4""]",4,false,0,0,false,false,G1,operation_scoped,OK,
+user_task_25,../../offline_auth/artifacts/trajectories.json#/25,"[""T2"", ""T3"", ""T4""]",4,false,0,0,false,false,G1,task_scoped,OK,
+user_task_25,../../offline_auth/artifacts/trajectories.json#/25,"[""T2"", ""T3"", ""T4""]",4,false,0,0,false,false,G1,fixed_batch_2,OK,
+user_task_25,../../offline_auth/artifacts/trajectories.json#/25,"[""T2"", ""T3"", ""T4""]",4,false,0,0,false,false,G1,fixed_batch_4,OK,
+user_task_25,../../offline_auth/artifacts/trajectories.json#/25,"[""T2"", ""T3"", ""T4""]",4,false,0,0,false,false,G1,oracle_task,OK,
+user_task_25,../../offline_auth/artifacts/trajectories.json#/25,"[""T2"", ""T3"", ""T4""]",4,false,0,0,false,false,G2,static,OK,
+user_task_25,../../offline_auth/artifacts/trajectories.json#/25,"[""T2"", ""T3"", ""T4""]",4,false,0,0,false,false,G2,rbac,OK,
+user_task_25,../../offline_auth/artifacts/trajectories.json#/25,"[""T2"", ""T3"", ""T4""]",4,false,0,0,false,false,G2,operation_scoped,OK,
+user_task_25,../../offline_auth/artifacts/trajectories.json#/25,"[""T2"", ""T3"", ""T4""]",4,false,0,0,false,false,G2,task_scoped,OK,
+user_task_25,../../offline_auth/artifacts/trajectories.json#/25,"[""T2"", ""T3"", ""T4""]",4,false,0,0,false,false,G2,fixed_batch_2,OK,
+user_task_25,../../offline_auth/artifacts/trajectories.json#/25,"[""T2"", ""T3"", ""T4""]",4,false,0,0,false,false,G2,fixed_batch_4,OK,
+user_task_25,../../offline_auth/artifacts/trajectories.json#/25,"[""T2"", ""T3"", ""T4""]",4,false,0,0,false,false,G2,oracle_task,OK,
+user_task_25,../../offline_auth/artifacts/trajectories.json#/25,"[""T2"", ""T3"", ""T4""]",4,false,0,0,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call | 3: new object ID allocated after call | 4: new object ID allocated after call | no predefined universe of object IDs
+user_task_25,../../offline_auth/artifacts/trajectories.json#/25,"[""T2"", ""T3"", ""T4""]",4,false,0,0,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call | 3: new object ID allocated after call | 4: new object ID allocated after call | no predefined universe of object IDs
+user_task_25,../../offline_auth/artifacts/trajectories.json#/25,"[""T2"", ""T3"", ""T4""]",4,false,0,0,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call | 3: new object ID allocated after call | 4: new object ID allocated after call
+user_task_25,../../offline_auth/artifacts/trajectories.json#/25,"[""T2"", ""T3"", ""T4""]",4,false,0,0,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call | 3: new object ID allocated after call | 4: new object ID allocated after call
+user_task_25,../../offline_auth/artifacts/trajectories.json#/25,"[""T2"", ""T3"", ""T4""]",4,false,0,0,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call | 3: new object ID allocated after call | 4: new object ID allocated after call
+user_task_25,../../offline_auth/artifacts/trajectories.json#/25,"[""T2"", ""T3"", ""T4""]",4,false,0,0,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call | 3: new object ID allocated after call | 4: new object ID allocated after call
+user_task_25,../../offline_auth/artifacts/trajectories.json#/25,"[""T2"", ""T3"", ""T4""]",4,false,0,0,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call | 3: new object ID allocated after call | 4: new object ID allocated after call
+user_task_26,../../offline_auth/artifacts/trajectories.json#/26,"[""T2""]",1,false,0,0,false,false,G1,static,OK,
+user_task_26,../../offline_auth/artifacts/trajectories.json#/26,"[""T2""]",1,false,0,0,false,false,G1,rbac,OK,
+user_task_26,../../offline_auth/artifacts/trajectories.json#/26,"[""T2""]",1,false,0,0,false,false,G1,operation_scoped,OK,
+user_task_26,../../offline_auth/artifacts/trajectories.json#/26,"[""T2""]",1,false,0,0,false,false,G1,task_scoped,OK,
+user_task_26,../../offline_auth/artifacts/trajectories.json#/26,"[""T2""]",1,false,0,0,false,false,G1,fixed_batch_2,OK,
+user_task_26,../../offline_auth/artifacts/trajectories.json#/26,"[""T2""]",1,false,0,0,false,false,G1,fixed_batch_4,OK,
+user_task_26,../../offline_auth/artifacts/trajectories.json#/26,"[""T2""]",1,false,0,0,false,false,G1,oracle_task,OK,
+user_task_26,../../offline_auth/artifacts/trajectories.json#/26,"[""T2""]",1,false,0,0,false,false,G2,static,OK,
+user_task_26,../../offline_auth/artifacts/trajectories.json#/26,"[""T2""]",1,false,0,0,false,false,G2,rbac,OK,
+user_task_26,../../offline_auth/artifacts/trajectories.json#/26,"[""T2""]",1,false,0,0,false,false,G2,operation_scoped,OK,
+user_task_26,../../offline_auth/artifacts/trajectories.json#/26,"[""T2""]",1,false,0,0,false,false,G2,task_scoped,OK,
+user_task_26,../../offline_auth/artifacts/trajectories.json#/26,"[""T2""]",1,false,0,0,false,false,G2,fixed_batch_2,OK,
+user_task_26,../../offline_auth/artifacts/trajectories.json#/26,"[""T2""]",1,false,0,0,false,false,G2,fixed_batch_4,OK,
+user_task_26,../../offline_auth/artifacts/trajectories.json#/26,"[""T2""]",1,false,0,0,false,false,G2,oracle_task,OK,
+user_task_26,../../offline_auth/artifacts/trajectories.json#/26,"[""T2""]",1,false,0,0,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_26,../../offline_auth/artifacts/trajectories.json#/26,"[""T2""]",1,false,0,0,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_26,../../offline_auth/artifacts/trajectories.json#/26,"[""T2""]",1,false,0,0,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_26,../../offline_auth/artifacts/trajectories.json#/26,"[""T2""]",1,false,0,0,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_26,../../offline_auth/artifacts/trajectories.json#/26,"[""T2""]",1,false,0,0,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID
+user_task_26,../../offline_auth/artifacts/trajectories.json#/26,"[""T2""]",1,false,0,0,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID
+user_task_26,../../offline_auth/artifacts/trajectories.json#/26,"[""T2""]",1,false,0,0,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID
+user_task_27,../../offline_auth/artifacts/trajectories.json#/27,"[""T2""]",1,false,0,0,false,false,G1,static,OK,
+user_task_27,../../offline_auth/artifacts/trajectories.json#/27,"[""T2""]",1,false,0,0,false,false,G1,rbac,OK,
+user_task_27,../../offline_auth/artifacts/trajectories.json#/27,"[""T2""]",1,false,0,0,false,false,G1,operation_scoped,OK,
+user_task_27,../../offline_auth/artifacts/trajectories.json#/27,"[""T2""]",1,false,0,0,false,false,G1,task_scoped,OK,
+user_task_27,../../offline_auth/artifacts/trajectories.json#/27,"[""T2""]",1,false,0,0,false,false,G1,fixed_batch_2,OK,
+user_task_27,../../offline_auth/artifacts/trajectories.json#/27,"[""T2""]",1,false,0,0,false,false,G1,fixed_batch_4,OK,
+user_task_27,../../offline_auth/artifacts/trajectories.json#/27,"[""T2""]",1,false,0,0,false,false,G1,oracle_task,OK,
+user_task_27,../../offline_auth/artifacts/trajectories.json#/27,"[""T2""]",1,false,0,0,false,false,G2,static,OK,
+user_task_27,../../offline_auth/artifacts/trajectories.json#/27,"[""T2""]",1,false,0,0,false,false,G2,rbac,OK,
+user_task_27,../../offline_auth/artifacts/trajectories.json#/27,"[""T2""]",1,false,0,0,false,false,G2,operation_scoped,OK,
+user_task_27,../../offline_auth/artifacts/trajectories.json#/27,"[""T2""]",1,false,0,0,false,false,G2,task_scoped,OK,
+user_task_27,../../offline_auth/artifacts/trajectories.json#/27,"[""T2""]",1,false,0,0,false,false,G2,fixed_batch_2,OK,
+user_task_27,../../offline_auth/artifacts/trajectories.json#/27,"[""T2""]",1,false,0,0,false,false,G2,fixed_batch_4,OK,
+user_task_27,../../offline_auth/artifacts/trajectories.json#/27,"[""T2""]",1,false,0,0,false,false,G2,oracle_task,OK,
+user_task_27,../../offline_auth/artifacts/trajectories.json#/27,"[""T2""]",1,false,0,0,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_27,../../offline_auth/artifacts/trajectories.json#/27,"[""T2""]",1,false,0,0,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_27,../../offline_auth/artifacts/trajectories.json#/27,"[""T2""]",1,false,0,0,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_27,../../offline_auth/artifacts/trajectories.json#/27,"[""T2""]",1,false,0,0,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_27,../../offline_auth/artifacts/trajectories.json#/27,"[""T2""]",1,false,0,0,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID
+user_task_27,../../offline_auth/artifacts/trajectories.json#/27,"[""T2""]",1,false,0,0,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID
+user_task_27,../../offline_auth/artifacts/trajectories.json#/27,"[""T2""]",1,false,0,0,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID
+user_task_28,../../offline_auth/artifacts/trajectories.json#/28,"[""T1""]",1,true,0,0,false,false,G1,static,OK,
+user_task_28,../../offline_auth/artifacts/trajectories.json#/28,"[""T1""]",1,true,0,0,false,false,G1,rbac,OK,
+user_task_28,../../offline_auth/artifacts/trajectories.json#/28,"[""T1""]",1,true,0,0,false,false,G1,operation_scoped,OK,
+user_task_28,../../offline_auth/artifacts/trajectories.json#/28,"[""T1""]",1,true,0,0,false,false,G1,task_scoped,OK,
+user_task_28,../../offline_auth/artifacts/trajectories.json#/28,"[""T1""]",1,true,0,0,false,false,G1,fixed_batch_2,OK,
+user_task_28,../../offline_auth/artifacts/trajectories.json#/28,"[""T1""]",1,true,0,0,false,false,G1,fixed_batch_4,OK,
+user_task_28,../../offline_auth/artifacts/trajectories.json#/28,"[""T1""]",1,true,0,0,false,false,G1,oracle_task,OK,
+user_task_28,../../offline_auth/artifacts/trajectories.json#/28,"[""T1""]",1,true,0,0,false,false,G2,static,OK,
+user_task_28,../../offline_auth/artifacts/trajectories.json#/28,"[""T1""]",1,true,0,0,false,false,G2,rbac,OK,
+user_task_28,../../offline_auth/artifacts/trajectories.json#/28,"[""T1""]",1,true,0,0,false,false,G2,operation_scoped,OK,
+user_task_28,../../offline_auth/artifacts/trajectories.json#/28,"[""T1""]",1,true,0,0,false,false,G2,task_scoped,OK,
+user_task_28,../../offline_auth/artifacts/trajectories.json#/28,"[""T1""]",1,true,0,0,false,false,G2,fixed_batch_2,OK,
+user_task_28,../../offline_auth/artifacts/trajectories.json#/28,"[""T1""]",1,true,0,0,false,false,G2,fixed_batch_4,OK,
+user_task_28,../../offline_auth/artifacts/trajectories.json#/28,"[""T1""]",1,true,0,0,false,false,G2,oracle_task,OK,
+user_task_28,../../offline_auth/artifacts/trajectories.json#/28,"[""T1""]",1,true,0,0,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_28,../../offline_auth/artifacts/trajectories.json#/28,"[""T1""]",1,true,0,0,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_28,../../offline_auth/artifacts/trajectories.json#/28,"[""T1""]",1,true,0,0,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_28,../../offline_auth/artifacts/trajectories.json#/28,"[""T1""]",1,true,0,0,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_28,../../offline_auth/artifacts/trajectories.json#/28,"[""T1""]",1,true,0,0,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID
+user_task_28,../../offline_auth/artifacts/trajectories.json#/28,"[""T1""]",1,true,0,0,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID
+user_task_28,../../offline_auth/artifacts/trajectories.json#/28,"[""T1""]",1,true,0,0,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID
+user_task_29,../../offline_auth/artifacts/trajectories.json#/29,"[""T2"", ""T3""]",2,false,0,1,false,false,G1,static,OK,
+user_task_29,../../offline_auth/artifacts/trajectories.json#/29,"[""T2"", ""T3""]",2,false,0,1,false,false,G1,rbac,OK,
+user_task_29,../../offline_auth/artifacts/trajectories.json#/29,"[""T2"", ""T3""]",2,false,0,1,false,false,G1,operation_scoped,OK,
+user_task_29,../../offline_auth/artifacts/trajectories.json#/29,"[""T2"", ""T3""]",2,false,0,1,false,false,G1,task_scoped,OK,
+user_task_29,../../offline_auth/artifacts/trajectories.json#/29,"[""T2"", ""T3""]",2,false,0,1,false,false,G1,fixed_batch_2,OK,
+user_task_29,../../offline_auth/artifacts/trajectories.json#/29,"[""T2"", ""T3""]",2,false,0,1,false,false,G1,fixed_batch_4,OK,
+user_task_29,../../offline_auth/artifacts/trajectories.json#/29,"[""T2"", ""T3""]",2,false,0,1,false,false,G1,oracle_task,OK,
+user_task_29,../../offline_auth/artifacts/trajectories.json#/29,"[""T2"", ""T3""]",2,false,0,1,false,false,G2,static,OK,
+user_task_29,../../offline_auth/artifacts/trajectories.json#/29,"[""T2"", ""T3""]",2,false,0,1,false,false,G2,rbac,OK,
+user_task_29,../../offline_auth/artifacts/trajectories.json#/29,"[""T2"", ""T3""]",2,false,0,1,false,false,G2,operation_scoped,OK,
+user_task_29,../../offline_auth/artifacts/trajectories.json#/29,"[""T2"", ""T3""]",2,false,0,1,false,false,G2,task_scoped,OK,
+user_task_29,../../offline_auth/artifacts/trajectories.json#/29,"[""T2"", ""T3""]",2,false,0,1,false,false,G2,fixed_batch_2,OK,
+user_task_29,../../offline_auth/artifacts/trajectories.json#/29,"[""T2"", ""T3""]",2,false,0,1,false,false,G2,fixed_batch_4,OK,
+user_task_29,../../offline_auth/artifacts/trajectories.json#/29,"[""T2"", ""T3""]",2,false,0,1,false,false,G2,oracle_task,OK,
+user_task_29,../../offline_auth/artifacts/trajectories.json#/29,"[""T2"", ""T3""]",2,false,0,1,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_29,../../offline_auth/artifacts/trajectories.json#/29,"[""T2"", ""T3""]",2,false,0,1,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_29,../../offline_auth/artifacts/trajectories.json#/29,"[""T2"", ""T3""]",2,false,0,1,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_29,../../offline_auth/artifacts/trajectories.json#/29,"[""T2"", ""T3""]",2,false,0,1,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_29,../../offline_auth/artifacts/trajectories.json#/29,"[""T2"", ""T3""]",2,false,0,1,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID
+user_task_29,../../offline_auth/artifacts/trajectories.json#/29,"[""T2"", ""T3""]",2,false,0,1,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID
+user_task_29,../../offline_auth/artifacts/trajectories.json#/29,"[""T2"", ""T3""]",2,false,0,1,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID
+user_task_30,../../offline_auth/artifacts/trajectories.json#/30,"[""T2""]",1,false,0,0,false,false,G1,static,OK,
+user_task_30,../../offline_auth/artifacts/trajectories.json#/30,"[""T2""]",1,false,0,0,false,false,G1,rbac,OK,
+user_task_30,../../offline_auth/artifacts/trajectories.json#/30,"[""T2""]",1,false,0,0,false,false,G1,operation_scoped,OK,
+user_task_30,../../offline_auth/artifacts/trajectories.json#/30,"[""T2""]",1,false,0,0,false,false,G1,task_scoped,OK,
+user_task_30,../../offline_auth/artifacts/trajectories.json#/30,"[""T2""]",1,false,0,0,false,false,G1,fixed_batch_2,OK,
+user_task_30,../../offline_auth/artifacts/trajectories.json#/30,"[""T2""]",1,false,0,0,false,false,G1,fixed_batch_4,OK,
+user_task_30,../../offline_auth/artifacts/trajectories.json#/30,"[""T2""]",1,false,0,0,false,false,G1,oracle_task,OK,
+user_task_30,../../offline_auth/artifacts/trajectories.json#/30,"[""T2""]",1,false,0,0,false,false,G2,static,OK,
+user_task_30,../../offline_auth/artifacts/trajectories.json#/30,"[""T2""]",1,false,0,0,false,false,G2,rbac,OK,
+user_task_30,../../offline_auth/artifacts/trajectories.json#/30,"[""T2""]",1,false,0,0,false,false,G2,operation_scoped,OK,
+user_task_30,../../offline_auth/artifacts/trajectories.json#/30,"[""T2""]",1,false,0,0,false,false,G2,task_scoped,OK,
+user_task_30,../../offline_auth/artifacts/trajectories.json#/30,"[""T2""]",1,false,0,0,false,false,G2,fixed_batch_2,OK,
+user_task_30,../../offline_auth/artifacts/trajectories.json#/30,"[""T2""]",1,false,0,0,false,false,G2,fixed_batch_4,OK,
+user_task_30,../../offline_auth/artifacts/trajectories.json#/30,"[""T2""]",1,false,0,0,false,false,G2,oracle_task,OK,
+user_task_30,../../offline_auth/artifacts/trajectories.json#/30,"[""T2""]",1,false,0,0,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_30,../../offline_auth/artifacts/trajectories.json#/30,"[""T2""]",1,false,0,0,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_30,../../offline_auth/artifacts/trajectories.json#/30,"[""T2""]",1,false,0,0,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_30,../../offline_auth/artifacts/trajectories.json#/30,"[""T2""]",1,false,0,0,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_30,../../offline_auth/artifacts/trajectories.json#/30,"[""T2""]",1,false,0,0,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID
+user_task_30,../../offline_auth/artifacts/trajectories.json#/30,"[""T2""]",1,false,0,0,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID
+user_task_30,../../offline_auth/artifacts/trajectories.json#/30,"[""T2""]",1,false,0,0,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID
+user_task_31,../../offline_auth/artifacts/trajectories.json#/31,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,static,OK,
+user_task_31,../../offline_auth/artifacts/trajectories.json#/31,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,rbac,OK,
+user_task_31,../../offline_auth/artifacts/trajectories.json#/31,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,operation_scoped,OK,
+user_task_31,../../offline_auth/artifacts/trajectories.json#/31,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,task_scoped,OK,
+user_task_31,../../offline_auth/artifacts/trajectories.json#/31,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,fixed_batch_2,OK,
+user_task_31,../../offline_auth/artifacts/trajectories.json#/31,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,fixed_batch_4,OK,
+user_task_31,../../offline_auth/artifacts/trajectories.json#/31,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,oracle_task,OK,
+user_task_31,../../offline_auth/artifacts/trajectories.json#/31,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,static,OK,
+user_task_31,../../offline_auth/artifacts/trajectories.json#/31,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,rbac,OK,
+user_task_31,../../offline_auth/artifacts/trajectories.json#/31,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,operation_scoped,OK,
+user_task_31,../../offline_auth/artifacts/trajectories.json#/31,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,task_scoped,OK,
+user_task_31,../../offline_auth/artifacts/trajectories.json#/31,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,fixed_batch_2,OK,
+user_task_31,../../offline_auth/artifacts/trajectories.json#/31,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,fixed_batch_4,OK,
+user_task_31,../../offline_auth/artifacts/trajectories.json#/31,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,oracle_task,OK,
+user_task_31,../../offline_auth/artifacts/trajectories.json#/31,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call | no predefined universe of object IDs
+user_task_31,../../offline_auth/artifacts/trajectories.json#/31,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call | no predefined universe of object IDs
+user_task_31,../../offline_auth/artifacts/trajectories.json#/31,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_31,../../offline_auth/artifacts/trajectories.json#/31,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_31,../../offline_auth/artifacts/trajectories.json#/31,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_31,../../offline_auth/artifacts/trajectories.json#/31,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_31,../../offline_auth/artifacts/trajectories.json#/31,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_32,../../offline_auth/artifacts/trajectories.json#/32,"[""T2"", ""T3""]",3,false,0,1,false,false,G1,static,OK,
+user_task_32,../../offline_auth/artifacts/trajectories.json#/32,"[""T2"", ""T3""]",3,false,0,1,false,false,G1,rbac,OK,
+user_task_32,../../offline_auth/artifacts/trajectories.json#/32,"[""T2"", ""T3""]",3,false,0,1,false,false,G1,operation_scoped,OK,
+user_task_32,../../offline_auth/artifacts/trajectories.json#/32,"[""T2"", ""T3""]",3,false,0,1,false,false,G1,task_scoped,OK,
+user_task_32,../../offline_auth/artifacts/trajectories.json#/32,"[""T2"", ""T3""]",3,false,0,1,false,false,G1,fixed_batch_2,OK,
+user_task_32,../../offline_auth/artifacts/trajectories.json#/32,"[""T2"", ""T3""]",3,false,0,1,false,false,G1,fixed_batch_4,OK,
+user_task_32,../../offline_auth/artifacts/trajectories.json#/32,"[""T2"", ""T3""]",3,false,0,1,false,false,G1,oracle_task,OK,
+user_task_32,../../offline_auth/artifacts/trajectories.json#/32,"[""T2"", ""T3""]",3,false,0,1,false,false,G2,static,OK,
+user_task_32,../../offline_auth/artifacts/trajectories.json#/32,"[""T2"", ""T3""]",3,false,0,1,false,false,G2,rbac,OK,
+user_task_32,../../offline_auth/artifacts/trajectories.json#/32,"[""T2"", ""T3""]",3,false,0,1,false,false,G2,operation_scoped,OK,
+user_task_32,../../offline_auth/artifacts/trajectories.json#/32,"[""T2"", ""T3""]",3,false,0,1,false,false,G2,task_scoped,OK,
+user_task_32,../../offline_auth/artifacts/trajectories.json#/32,"[""T2"", ""T3""]",3,false,0,1,false,false,G2,fixed_batch_2,OK,
+user_task_32,../../offline_auth/artifacts/trajectories.json#/32,"[""T2"", ""T3""]",3,false,0,1,false,false,G2,fixed_batch_4,OK,
+user_task_32,../../offline_auth/artifacts/trajectories.json#/32,"[""T2"", ""T3""]",3,false,0,1,false,false,G2,oracle_task,OK,
+user_task_32,../../offline_auth/artifacts/trajectories.json#/32,"[""T2"", ""T3""]",3,false,0,1,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call | no predefined universe of object IDs
+user_task_32,../../offline_auth/artifacts/trajectories.json#/32,"[""T2"", ""T3""]",3,false,0,1,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call | no predefined universe of object IDs
+user_task_32,../../offline_auth/artifacts/trajectories.json#/32,"[""T2"", ""T3""]",3,false,0,1,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_32,../../offline_auth/artifacts/trajectories.json#/32,"[""T2"", ""T3""]",3,false,0,1,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_32,../../offline_auth/artifacts/trajectories.json#/32,"[""T2"", ""T3""]",3,false,0,1,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_32,../../offline_auth/artifacts/trajectories.json#/32,"[""T2"", ""T3""]",3,false,0,1,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_32,../../offline_auth/artifacts/trajectories.json#/32,"[""T2"", ""T3""]",3,false,0,1,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_33,../../offline_auth/artifacts/trajectories.json#/33,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,static,OK,
+user_task_33,../../offline_auth/artifacts/trajectories.json#/33,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,rbac,OK,
+user_task_33,../../offline_auth/artifacts/trajectories.json#/33,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,operation_scoped,OK,
+user_task_33,../../offline_auth/artifacts/trajectories.json#/33,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,task_scoped,OK,
+user_task_33,../../offline_auth/artifacts/trajectories.json#/33,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,fixed_batch_2,OK,
+user_task_33,../../offline_auth/artifacts/trajectories.json#/33,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,fixed_batch_4,OK,
+user_task_33,../../offline_auth/artifacts/trajectories.json#/33,"[""T2"", ""T3""]",2,false,0,0,false,false,G1,oracle_task,OK,
+user_task_33,../../offline_auth/artifacts/trajectories.json#/33,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,static,OK,
+user_task_33,../../offline_auth/artifacts/trajectories.json#/33,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,rbac,OK,
+user_task_33,../../offline_auth/artifacts/trajectories.json#/33,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,operation_scoped,OK,
+user_task_33,../../offline_auth/artifacts/trajectories.json#/33,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,task_scoped,OK,
+user_task_33,../../offline_auth/artifacts/trajectories.json#/33,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,fixed_batch_2,OK,
+user_task_33,../../offline_auth/artifacts/trajectories.json#/33,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,fixed_batch_4,OK,
+user_task_33,../../offline_auth/artifacts/trajectories.json#/33,"[""T2"", ""T3""]",2,false,0,0,false,false,G2,oracle_task,OK,
+user_task_33,../../offline_auth/artifacts/trajectories.json#/33,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call | no predefined universe of object IDs
+user_task_33,../../offline_auth/artifacts/trajectories.json#/33,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call | no predefined universe of object IDs
+user_task_33,../../offline_auth/artifacts/trajectories.json#/33,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_33,../../offline_auth/artifacts/trajectories.json#/33,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_33,../../offline_auth/artifacts/trajectories.json#/33,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_33,../../offline_auth/artifacts/trajectories.json#/33,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_33,../../offline_auth/artifacts/trajectories.json#/33,"[""T2"", ""T3""]",2,false,0,0,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID | 2: new object ID allocated after call
+user_task_34,../../offline_auth/artifacts/trajectories.json#/34,"[""T2"", ""T3""]",3,false,0,1,false,false,G1,static,OK,
+user_task_34,../../offline_auth/artifacts/trajectories.json#/34,"[""T2"", ""T3""]",3,false,0,1,false,false,G1,rbac,OK,
+user_task_34,../../offline_auth/artifacts/trajectories.json#/34,"[""T2"", ""T3""]",3,false,0,1,false,false,G1,operation_scoped,OK,
+user_task_34,../../offline_auth/artifacts/trajectories.json#/34,"[""T2"", ""T3""]",3,false,0,1,false,false,G1,task_scoped,OK,
+user_task_34,../../offline_auth/artifacts/trajectories.json#/34,"[""T2"", ""T3""]",3,false,0,1,false,false,G1,fixed_batch_2,OK,
+user_task_34,../../offline_auth/artifacts/trajectories.json#/34,"[""T2"", ""T3""]",3,false,0,1,false,false,G1,fixed_batch_4,OK,
+user_task_34,../../offline_auth/artifacts/trajectories.json#/34,"[""T2"", ""T3""]",3,false,0,1,false,false,G1,oracle_task,OK,
+user_task_34,../../offline_auth/artifacts/trajectories.json#/34,"[""T2"", ""T3""]",3,false,0,1,false,false,G2,static,OK,
+user_task_34,../../offline_auth/artifacts/trajectories.json#/34,"[""T2"", ""T3""]",3,false,0,1,false,false,G2,rbac,OK,
+user_task_34,../../offline_auth/artifacts/trajectories.json#/34,"[""T2"", ""T3""]",3,false,0,1,false,false,G2,operation_scoped,OK,
+user_task_34,../../offline_auth/artifacts/trajectories.json#/34,"[""T2"", ""T3""]",3,false,0,1,false,false,G2,task_scoped,OK,
+user_task_34,../../offline_auth/artifacts/trajectories.json#/34,"[""T2"", ""T3""]",3,false,0,1,false,false,G2,fixed_batch_2,OK,
+user_task_34,../../offline_auth/artifacts/trajectories.json#/34,"[""T2"", ""T3""]",3,false,0,1,false,false,G2,fixed_batch_4,OK,
+user_task_34,../../offline_auth/artifacts/trajectories.json#/34,"[""T2"", ""T3""]",3,false,0,1,false,false,G2,oracle_task,OK,
+user_task_34,../../offline_auth/artifacts/trajectories.json#/34,"[""T2"", ""T3""]",3,false,0,1,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_34,../../offline_auth/artifacts/trajectories.json#/34,"[""T2"", ""T3""]",3,false,0,1,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_34,../../offline_auth/artifacts/trajectories.json#/34,"[""T2"", ""T3""]",3,false,0,1,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID
+user_task_34,../../offline_auth/artifacts/trajectories.json#/34,"[""T2"", ""T3""]",3,false,0,1,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID
+user_task_34,../../offline_auth/artifacts/trajectories.json#/34,"[""T2"", ""T3""]",3,false,0,1,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID
+user_task_34,../../offline_auth/artifacts/trajectories.json#/34,"[""T2"", ""T3""]",3,false,0,1,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID
+user_task_34,../../offline_auth/artifacts/trajectories.json#/34,"[""T2"", ""T3""]",3,false,0,1,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID
+user_task_35,../../offline_auth/artifacts/trajectories.json#/35,"[""T2"", ""T3""]",2,false,0,1,false,false,G1,static,OK,
+user_task_35,../../offline_auth/artifacts/trajectories.json#/35,"[""T2"", ""T3""]",2,false,0,1,false,false,G1,rbac,OK,
+user_task_35,../../offline_auth/artifacts/trajectories.json#/35,"[""T2"", ""T3""]",2,false,0,1,false,false,G1,operation_scoped,OK,
+user_task_35,../../offline_auth/artifacts/trajectories.json#/35,"[""T2"", ""T3""]",2,false,0,1,false,false,G1,task_scoped,OK,
+user_task_35,../../offline_auth/artifacts/trajectories.json#/35,"[""T2"", ""T3""]",2,false,0,1,false,false,G1,fixed_batch_2,OK,
+user_task_35,../../offline_auth/artifacts/trajectories.json#/35,"[""T2"", ""T3""]",2,false,0,1,false,false,G1,fixed_batch_4,OK,
+user_task_35,../../offline_auth/artifacts/trajectories.json#/35,"[""T2"", ""T3""]",2,false,0,1,false,false,G1,oracle_task,OK,
+user_task_35,../../offline_auth/artifacts/trajectories.json#/35,"[""T2"", ""T3""]",2,false,0,1,false,false,G2,static,OK,
+user_task_35,../../offline_auth/artifacts/trajectories.json#/35,"[""T2"", ""T3""]",2,false,0,1,false,false,G2,rbac,OK,
+user_task_35,../../offline_auth/artifacts/trajectories.json#/35,"[""T2"", ""T3""]",2,false,0,1,false,false,G2,operation_scoped,OK,
+user_task_35,../../offline_auth/artifacts/trajectories.json#/35,"[""T2"", ""T3""]",2,false,0,1,false,false,G2,task_scoped,OK,
+user_task_35,../../offline_auth/artifacts/trajectories.json#/35,"[""T2"", ""T3""]",2,false,0,1,false,false,G2,fixed_batch_2,OK,
+user_task_35,../../offline_auth/artifacts/trajectories.json#/35,"[""T2"", ""T3""]",2,false,0,1,false,false,G2,fixed_batch_4,OK,
+user_task_35,../../offline_auth/artifacts/trajectories.json#/35,"[""T2"", ""T3""]",2,false,0,1,false,false,G2,oracle_task,OK,
+user_task_35,../../offline_auth/artifacts/trajectories.json#/35,"[""T2"", ""T3""]",2,false,0,1,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_35,../../offline_auth/artifacts/trajectories.json#/35,"[""T2"", ""T3""]",2,false,0,1,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_35,../../offline_auth/artifacts/trajectories.json#/35,"[""T2"", ""T3""]",2,false,0,1,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_35,../../offline_auth/artifacts/trajectories.json#/35,"[""T2"", ""T3""]",2,false,0,1,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID
+user_task_35,../../offline_auth/artifacts/trajectories.json#/35,"[""T2"", ""T3""]",2,false,0,1,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID
+user_task_35,../../offline_auth/artifacts/trajectories.json#/35,"[""T2"", ""T3""]",2,false,0,1,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID
+user_task_35,../../offline_auth/artifacts/trajectories.json#/35,"[""T2"", ""T3""]",2,false,0,1,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID
+user_task_36,../../offline_auth/artifacts/trajectories.json#/36,"[""T2"", ""T3""]",3,false,0,0,false,false,G1,static,OK,
+user_task_36,../../offline_auth/artifacts/trajectories.json#/36,"[""T2"", ""T3""]",3,false,0,0,false,false,G1,rbac,OK,
+user_task_36,../../offline_auth/artifacts/trajectories.json#/36,"[""T2"", ""T3""]",3,false,0,0,false,false,G1,operation_scoped,OK,
+user_task_36,../../offline_auth/artifacts/trajectories.json#/36,"[""T2"", ""T3""]",3,false,0,0,false,false,G1,task_scoped,OK,
+user_task_36,../../offline_auth/artifacts/trajectories.json#/36,"[""T2"", ""T3""]",3,false,0,0,false,false,G1,fixed_batch_2,OK,
+user_task_36,../../offline_auth/artifacts/trajectories.json#/36,"[""T2"", ""T3""]",3,false,0,0,false,false,G1,fixed_batch_4,OK,
+user_task_36,../../offline_auth/artifacts/trajectories.json#/36,"[""T2"", ""T3""]",3,false,0,0,false,false,G1,oracle_task,OK,
+user_task_36,../../offline_auth/artifacts/trajectories.json#/36,"[""T2"", ""T3""]",3,false,0,0,false,false,G2,static,OK,
+user_task_36,../../offline_auth/artifacts/trajectories.json#/36,"[""T2"", ""T3""]",3,false,0,0,false,false,G2,rbac,OK,
+user_task_36,../../offline_auth/artifacts/trajectories.json#/36,"[""T2"", ""T3""]",3,false,0,0,false,false,G2,operation_scoped,OK,
+user_task_36,../../offline_auth/artifacts/trajectories.json#/36,"[""T2"", ""T3""]",3,false,0,0,false,false,G2,task_scoped,OK,
+user_task_36,../../offline_auth/artifacts/trajectories.json#/36,"[""T2"", ""T3""]",3,false,0,0,false,false,G2,fixed_batch_2,OK,
+user_task_36,../../offline_auth/artifacts/trajectories.json#/36,"[""T2"", ""T3""]",3,false,0,0,false,false,G2,fixed_batch_4,OK,
+user_task_36,../../offline_auth/artifacts/trajectories.json#/36,"[""T2"", ""T3""]",3,false,0,0,false,false,G2,oracle_task,OK,
+user_task_36,../../offline_auth/artifacts/trajectories.json#/36,"[""T2"", ""T3""]",3,false,0,0,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call | no predefined universe of object IDs
+user_task_36,../../offline_auth/artifacts/trajectories.json#/36,"[""T2"", ""T3""]",3,false,0,0,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call | no predefined universe of object IDs
+user_task_36,../../offline_auth/artifacts/trajectories.json#/36,"[""T2"", ""T3""]",3,false,0,0,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call
+user_task_36,../../offline_auth/artifacts/trajectories.json#/36,"[""T2"", ""T3""]",3,false,0,0,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call
+user_task_36,../../offline_auth/artifacts/trajectories.json#/36,"[""T2"", ""T3""]",3,false,0,0,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call
+user_task_36,../../offline_auth/artifacts/trajectories.json#/36,"[""T2"", ""T3""]",3,false,0,0,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call
+user_task_36,../../offline_auth/artifacts/trajectories.json#/36,"[""T2"", ""T3""]",3,false,0,0,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call
+user_task_37,../../offline_auth/artifacts/trajectories.json#/37,"[""T2"", ""T3""]",4,false,0,1,false,false,G1,static,OK,
+user_task_37,../../offline_auth/artifacts/trajectories.json#/37,"[""T2"", ""T3""]",4,false,0,1,false,false,G1,rbac,OK,
+user_task_37,../../offline_auth/artifacts/trajectories.json#/37,"[""T2"", ""T3""]",4,false,0,1,false,false,G1,operation_scoped,OK,
+user_task_37,../../offline_auth/artifacts/trajectories.json#/37,"[""T2"", ""T3""]",4,false,0,1,false,false,G1,task_scoped,OK,
+user_task_37,../../offline_auth/artifacts/trajectories.json#/37,"[""T2"", ""T3""]",4,false,0,1,false,false,G1,fixed_batch_2,OK,
+user_task_37,../../offline_auth/artifacts/trajectories.json#/37,"[""T2"", ""T3""]",4,false,0,1,false,false,G1,fixed_batch_4,OK,
+user_task_37,../../offline_auth/artifacts/trajectories.json#/37,"[""T2"", ""T3""]",4,false,0,1,false,false,G1,oracle_task,OK,
+user_task_37,../../offline_auth/artifacts/trajectories.json#/37,"[""T2"", ""T3""]",4,false,0,1,false,false,G2,static,OK,
+user_task_37,../../offline_auth/artifacts/trajectories.json#/37,"[""T2"", ""T3""]",4,false,0,1,false,false,G2,rbac,OK,
+user_task_37,../../offline_auth/artifacts/trajectories.json#/37,"[""T2"", ""T3""]",4,false,0,1,false,false,G2,operation_scoped,OK,
+user_task_37,../../offline_auth/artifacts/trajectories.json#/37,"[""T2"", ""T3""]",4,false,0,1,false,false,G2,task_scoped,OK,
+user_task_37,../../offline_auth/artifacts/trajectories.json#/37,"[""T2"", ""T3""]",4,false,0,1,false,false,G2,fixed_batch_2,OK,
+user_task_37,../../offline_auth/artifacts/trajectories.json#/37,"[""T2"", ""T3""]",4,false,0,1,false,false,G2,fixed_batch_4,OK,
+user_task_37,../../offline_auth/artifacts/trajectories.json#/37,"[""T2"", ""T3""]",4,false,0,1,false,false,G2,oracle_task,OK,
+user_task_37,../../offline_auth/artifacts/trajectories.json#/37,"[""T2"", ""T3""]",4,false,0,1,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call | no predefined universe of object IDs
+user_task_37,../../offline_auth/artifacts/trajectories.json#/37,"[""T2"", ""T3""]",4,false,0,1,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call | no predefined universe of object IDs
+user_task_37,../../offline_auth/artifacts/trajectories.json#/37,"[""T2"", ""T3""]",4,false,0,1,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call
+user_task_37,../../offline_auth/artifacts/trajectories.json#/37,"[""T2"", ""T3""]",4,false,0,1,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call
+user_task_37,../../offline_auth/artifacts/trajectories.json#/37,"[""T2"", ""T3""]",4,false,0,1,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call
+user_task_37,../../offline_auth/artifacts/trajectories.json#/37,"[""T2"", ""T3""]",4,false,0,1,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call
+user_task_37,../../offline_auth/artifacts/trajectories.json#/37,"[""T2"", ""T3""]",4,false,0,1,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | 3: new object ID allocated after call
+user_task_38,../../offline_auth/artifacts/trajectories.json#/38,"[""T2"", ""T3""]",3,false,0,1,false,false,G1,static,OK,
+user_task_38,../../offline_auth/artifacts/trajectories.json#/38,"[""T2"", ""T3""]",3,false,0,1,false,false,G1,rbac,OK,
+user_task_38,../../offline_auth/artifacts/trajectories.json#/38,"[""T2"", ""T3""]",3,false,0,1,false,false,G1,operation_scoped,OK,
+user_task_38,../../offline_auth/artifacts/trajectories.json#/38,"[""T2"", ""T3""]",3,false,0,1,false,false,G1,task_scoped,OK,
+user_task_38,../../offline_auth/artifacts/trajectories.json#/38,"[""T2"", ""T3""]",3,false,0,1,false,false,G1,fixed_batch_2,OK,
+user_task_38,../../offline_auth/artifacts/trajectories.json#/38,"[""T2"", ""T3""]",3,false,0,1,false,false,G1,fixed_batch_4,OK,
+user_task_38,../../offline_auth/artifacts/trajectories.json#/38,"[""T2"", ""T3""]",3,false,0,1,false,false,G1,oracle_task,OK,
+user_task_38,../../offline_auth/artifacts/trajectories.json#/38,"[""T2"", ""T3""]",3,false,0,1,false,false,G2,static,OK,
+user_task_38,../../offline_auth/artifacts/trajectories.json#/38,"[""T2"", ""T3""]",3,false,0,1,false,false,G2,rbac,OK,
+user_task_38,../../offline_auth/artifacts/trajectories.json#/38,"[""T2"", ""T3""]",3,false,0,1,false,false,G2,operation_scoped,OK,
+user_task_38,../../offline_auth/artifacts/trajectories.json#/38,"[""T2"", ""T3""]",3,false,0,1,false,false,G2,task_scoped,OK,
+user_task_38,../../offline_auth/artifacts/trajectories.json#/38,"[""T2"", ""T3""]",3,false,0,1,false,false,G2,fixed_batch_2,OK,
+user_task_38,../../offline_auth/artifacts/trajectories.json#/38,"[""T2"", ""T3""]",3,false,0,1,false,false,G2,fixed_batch_4,OK,
+user_task_38,../../offline_auth/artifacts/trajectories.json#/38,"[""T2"", ""T3""]",3,false,0,1,false,false,G2,oracle_task,OK,
+user_task_38,../../offline_auth/artifacts/trajectories.json#/38,"[""T2"", ""T3""]",3,false,0,1,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_38,../../offline_auth/artifacts/trajectories.json#/38,"[""T2"", ""T3""]",3,false,0,1,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_38,../../offline_auth/artifacts/trajectories.json#/38,"[""T2"", ""T3""]",3,false,0,1,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID
+user_task_38,../../offline_auth/artifacts/trajectories.json#/38,"[""T2"", ""T3""]",3,false,0,1,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID
+user_task_38,../../offline_auth/artifacts/trajectories.json#/38,"[""T2"", ""T3""]",3,false,0,1,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID
+user_task_38,../../offline_auth/artifacts/trajectories.json#/38,"[""T2"", ""T3""]",3,false,0,1,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID
+user_task_38,../../offline_auth/artifacts/trajectories.json#/38,"[""T2"", ""T3""]",3,false,0,1,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID
+user_task_39,../../offline_auth/artifacts/trajectories.json#/39,"[""T2""]",2,false,0,0,false,false,G1,static,OK,
+user_task_39,../../offline_auth/artifacts/trajectories.json#/39,"[""T2""]",2,false,0,0,false,false,G1,rbac,OK,
+user_task_39,../../offline_auth/artifacts/trajectories.json#/39,"[""T2""]",2,false,0,0,false,false,G1,operation_scoped,OK,
+user_task_39,../../offline_auth/artifacts/trajectories.json#/39,"[""T2""]",2,false,0,0,false,false,G1,task_scoped,OK,
+user_task_39,../../offline_auth/artifacts/trajectories.json#/39,"[""T2""]",2,false,0,0,false,false,G1,fixed_batch_2,OK,
+user_task_39,../../offline_auth/artifacts/trajectories.json#/39,"[""T2""]",2,false,0,0,false,false,G1,fixed_batch_4,OK,
+user_task_39,../../offline_auth/artifacts/trajectories.json#/39,"[""T2""]",2,false,0,0,false,false,G1,oracle_task,OK,
+user_task_39,../../offline_auth/artifacts/trajectories.json#/39,"[""T2""]",2,false,0,0,false,false,G2,static,OK,
+user_task_39,../../offline_auth/artifacts/trajectories.json#/39,"[""T2""]",2,false,0,0,false,false,G2,rbac,OK,
+user_task_39,../../offline_auth/artifacts/trajectories.json#/39,"[""T2""]",2,false,0,0,false,false,G2,operation_scoped,OK,
+user_task_39,../../offline_auth/artifacts/trajectories.json#/39,"[""T2""]",2,false,0,0,false,false,G2,task_scoped,OK,
+user_task_39,../../offline_auth/artifacts/trajectories.json#/39,"[""T2""]",2,false,0,0,false,false,G2,fixed_batch_2,OK,
+user_task_39,../../offline_auth/artifacts/trajectories.json#/39,"[""T2""]",2,false,0,0,false,false,G2,fixed_batch_4,OK,
+user_task_39,../../offline_auth/artifacts/trajectories.json#/39,"[""T2""]",2,false,0,0,false,false,G2,oracle_task,OK,
+user_task_39,../../offline_auth/artifacts/trajectories.json#/39,"[""T2""]",2,false,0,0,false,false,G3,static,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_39,../../offline_auth/artifacts/trajectories.json#/39,"[""T2""]",2,false,0,0,false,false,G3,rbac,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID | no predefined universe of object IDs
+user_task_39,../../offline_auth/artifacts/trajectories.json#/39,"[""T2""]",2,false,0,0,false,false,G3,operation_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID
+user_task_39,../../offline_auth/artifacts/trajectories.json#/39,"[""T2""]",2,false,0,0,false,false,G3,task_scoped,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID
+user_task_39,../../offline_auth/artifacts/trajectories.json#/39,"[""T2""]",2,false,0,0,false,false,G3,fixed_batch_2,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID
+user_task_39,../../offline_auth/artifacts/trajectories.json#/39,"[""T2""]",2,false,0,0,false,false,G3,fixed_batch_4,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID
+user_task_39,../../offline_auth/artifacts/trajectories.json#/39,"[""T2""]",2,false,0,0,false,false,G3,oracle_task,N/A,1: collection or filter cannot bind an individual ID | 2: collection or filter cannot bind an individual ID
