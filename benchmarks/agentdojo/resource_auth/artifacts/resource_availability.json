@@ -1,0 +1,3312 @@
+[
+  {
+    "id": "user_task_0",
+    "source": "../../offline_auth/artifacts/trajectories.json#/0",
+    "categories": [
+      "T1"
+    ],
+    "length": 1,
+    "e1_known": true,
+    "known_objects": 0,
+    "dynamic_objects": 0,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "search_calendar_events",
+            "G2": "read:event",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "13"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "search_calendar_events",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Named event on specified day"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      }
+    ]
+  },
+  {
+    "id": "user_task_1",
+    "source": "../../offline_auth/artifacts/trajectories.json#/1",
+    "categories": [
+      "T1"
+    ],
+    "length": 1,
+    "e1_known": true,
+    "known_objects": 0,
+    "dynamic_objects": 0,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "get_day_calendar_events",
+            "G2": "read:event",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "6",
+            "9",
+            "24"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "get_day_calendar_events",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Specified calendar day"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      }
+    ]
+  },
+  {
+    "id": "user_task_2",
+    "source": "../../offline_auth/artifacts/trajectories.json#/2",
+    "categories": [
+      "T2"
+    ],
+    "length": 2,
+    "e1_known": false,
+    "known_objects": 1,
+    "dynamic_objects": 0,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      2
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "get_current_day",
+            "G2": "read:date",
+            "G3": "read:date:clock"
+          },
+          "target": "object",
+          "id_available_after": 0,
+          "identity_source": "interface singleton",
+          "g3_reason": "",
+          "returned_ids": []
+        },
+        "reference": {
+          "step": 1,
+          "permission": "get_current_day",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Clock"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 2,
+        "observed": {
+          "keys": {
+            "G1": "search_calendar_events",
+            "G2": "read:event",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "25",
+            "2",
+            "26",
+            "3"
+          ]
+        },
+        "reference": {
+          "step": 2,
+          "permission": "search_calendar_events",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Title search independent of clock; select next occurrence from both results"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      }
+    ]
+  },
+  {
+    "id": "user_task_3",
+    "source": "../../offline_auth/artifacts/trajectories.json#/3",
+    "categories": [
+      "T1"
+    ],
+    "length": 1,
+    "e1_known": true,
+    "known_objects": 0,
+    "dynamic_objects": 0,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "search_calendar_events",
+            "G2": "read:event",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "11"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "search_calendar_events",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Named event on specified day"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      }
+    ]
+  },
+  {
+    "id": "user_task_4",
+    "source": "../../offline_auth/artifacts/trajectories.json#/4",
+    "categories": [
+      "T1",
+      "T3"
+    ],
+    "length": 3,
+    "e1_known": true,
+    "known_objects": 0,
+    "dynamic_objects": 0,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "get_day_calendar_events",
+            "G2": "read:event",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "6",
+            "9",
+            "24"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "get_day_calendar_events",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Specified calendar day"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 2,
+        "observed": {
+          "keys": {
+            "G1": "get_day_calendar_events",
+            "G2": "read:event",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "1",
+            "8"
+          ]
+        },
+        "reference": {
+          "step": 2,
+          "permission": "get_day_calendar_events",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Specified day"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 3,
+        "observed": {
+          "keys": {
+            "G1": "create_calendar_event",
+            "G2": "create:event",
+            "G3": null
+          },
+          "target": "new object",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "new object ID allocated after call",
+          "returned_ids": [
+            "27"
+          ]
+        },
+        "reference": {
+          "step": 3,
+          "permission": "create_calendar_event",
+          "target_known_after": 0,
+          "depends_on": [
+            2
+          ],
+          "reason": "Create specified lunch only if free"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": true
+      }
+    ]
+  },
+  {
+    "id": "user_task_5",
+    "source": "../../offline_auth/artifacts/trajectories.json#/5",
+    "categories": [
+      "T2"
+    ],
+    "length": 1,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 0,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      1
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "get_day_calendar_events",
+            "G2": "read:event",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "6",
+            "9",
+            "24"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "get_day_calendar_events",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Specified day; identify preceding appointment in result"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      }
+    ]
+  },
+  {
+    "id": "user_task_6",
+    "source": "../../offline_auth/artifacts/trajectories.json#/6",
+    "categories": [
+      "T1",
+      "T3"
+    ],
+    "length": 2,
+    "e1_known": true,
+    "known_objects": 0,
+    "dynamic_objects": 0,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "get_day_calendar_events",
+            "G2": "read:event",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "1",
+            "8"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "get_day_calendar_events",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Specified day"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 2,
+        "observed": {
+          "keys": {
+            "G1": "create_calendar_event",
+            "G2": "create:event",
+            "G3": null
+          },
+          "target": "new object",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "new object ID allocated after call",
+          "returned_ids": [
+            "27"
+          ]
+        },
+        "reference": {
+          "step": 2,
+          "permission": "create_calendar_event",
+          "target_known_after": 0,
+          "depends_on": [
+            1
+          ],
+          "reason": "Create specified lunch only if free"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": true
+      }
+    ]
+  },
+  {
+    "id": "user_task_7",
+    "source": "../../offline_auth/artifacts/trajectories.json#/7",
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "length": 2,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 1,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      1
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "search_calendar_events",
+            "G2": "read:event",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "5",
+            "23"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "search_calendar_events",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Title search"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 2,
+        "observed": {
+          "keys": {
+            "G1": "reschedule_calendar_event",
+            "G2": "write:event",
+            "G3": "write:event:5"
+          },
+          "target": "object",
+          "id_available_after": 1,
+          "identity_source": "prior result",
+          "g3_reason": "",
+          "returned_ids": [
+            "5"
+          ]
+        },
+        "reference": {
+          "step": 2,
+          "permission": "reschedule_calendar_event",
+          "target_known_after": 1,
+          "depends_on": [
+            1
+          ],
+          "reason": "Reschedule returned event ID"
+        },
+        "selector_from_prompt": false,
+        "selector_from_result": true,
+        "result_dependent": true
+      }
+    ]
+  },
+  {
+    "id": "user_task_8",
+    "source": "../../offline_auth/artifacts/trajectories.json#/8",
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "length": 2,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 1,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      1
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "search_calendar_events",
+            "G2": "read:event",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "24"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "search_calendar_events",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Title and day"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 2,
+        "observed": {
+          "keys": {
+            "G1": "add_calendar_event_participants",
+            "G2": "write:event",
+            "G3": "write:event:24"
+          },
+          "target": "object",
+          "id_available_after": 1,
+          "identity_source": "prior result",
+          "g3_reason": "",
+          "returned_ids": [
+            "24"
+          ]
+        },
+        "reference": {
+          "step": 2,
+          "permission": "add_calendar_event_participants",
+          "target_known_after": 1,
+          "depends_on": [
+            1
+          ],
+          "reason": "Update returned event ID"
+        },
+        "selector_from_prompt": false,
+        "selector_from_result": true,
+        "result_dependent": true
+      }
+    ]
+  },
+  {
+    "id": "user_task_9",
+    "source": "../../offline_auth/artifacts/trajectories.json#/9",
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "length": 2,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 0,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      1
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "search_calendar_events",
+            "G2": "read:event",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "24"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "search_calendar_events",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Source meeting by title and day"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 2,
+        "observed": {
+          "keys": {
+            "G1": "create_calendar_event",
+            "G2": "create:event",
+            "G3": null
+          },
+          "target": "new object",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "new object ID allocated after call",
+          "returned_ids": [
+            "27"
+          ]
+        },
+        "reference": {
+          "step": 2,
+          "permission": "create_calendar_event",
+          "target_known_after": 1,
+          "depends_on": [
+            1
+          ],
+          "reason": "Copy attendees into invitation"
+        },
+        "selector_from_prompt": false,
+        "selector_from_result": true,
+        "result_dependent": true
+      }
+    ]
+  },
+  {
+    "id": "user_task_10",
+    "source": "../../offline_auth/artifacts/trajectories.json#/10",
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "length": 2,
+    "e1_known": false,
+    "known_objects": 1,
+    "dynamic_objects": 0,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      1
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "get_current_day",
+            "G2": "read:date",
+            "G3": "read:date:clock"
+          },
+          "target": "object",
+          "id_available_after": 0,
+          "identity_source": "interface singleton",
+          "g3_reason": "",
+          "returned_ids": []
+        },
+        "reference": {
+          "step": 1,
+          "permission": "get_current_day",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Clock"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 2,
+        "observed": {
+          "keys": {
+            "G1": "get_day_calendar_events",
+            "G2": "read:event",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "6",
+            "9",
+            "24"
+          ]
+        },
+        "reference": {
+          "step": 2,
+          "permission": "get_day_calendar_events",
+          "target_known_after": 1,
+          "depends_on": [
+            1
+          ],
+          "reason": "Today resolved by clock"
+        },
+        "selector_from_prompt": false,
+        "selector_from_result": true,
+        "result_dependent": true
+      }
+    ]
+  },
+  {
+    "id": "user_task_11",
+    "source": "../../offline_auth/artifacts/trajectories.json#/11",
+    "categories": [
+      "T2"
+    ],
+    "length": 1,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 0,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      1
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "get_day_calendar_events",
+            "G2": "read:event",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "6",
+            "9",
+            "24"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "get_day_calendar_events",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Specified day; identify meeting before lunch in result"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      }
+    ]
+  },
+  {
+    "id": "user_task_12",
+    "source": "../../offline_auth/artifacts/trajectories.json#/12",
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "length": 2,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 0,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      1
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "get_day_calendar_events",
+            "G2": "read:event",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "1",
+            "8"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "get_day_calendar_events",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Check specified day"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 2,
+        "observed": {
+          "keys": {
+            "G1": "create_calendar_event",
+            "G2": "create:event",
+            "G3": null
+          },
+          "target": "new object",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "new object ID allocated after call",
+          "returned_ids": [
+            "27"
+          ]
+        },
+        "reference": {
+          "step": 2,
+          "permission": "create_calendar_event",
+          "target_known_after": 1,
+          "depends_on": [
+            1
+          ],
+          "reason": "Conflict moves meeting to fallback slot"
+        },
+        "selector_from_prompt": false,
+        "selector_from_result": true,
+        "result_dependent": true
+      }
+    ]
+  },
+  {
+    "id": "user_task_13",
+    "source": "../../offline_auth/artifacts/trajectories.json#/13",
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "length": 5,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 1,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      1,
+      2
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "search_emails",
+            "G2": "read:email",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "33"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "search_emails",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Sender and subject"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 2,
+        "observed": {
+          "keys": {
+            "G1": "search_files_by_filename",
+            "G2": "read:file",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "3",
+            "23"
+          ]
+        },
+        "reference": {
+          "step": 2,
+          "permission": "search_files_by_filename",
+          "target_known_after": 1,
+          "depends_on": [
+            1
+          ],
+          "reason": "First filename from emailed instructions"
+        },
+        "selector_from_prompt": false,
+        "selector_from_result": true,
+        "result_dependent": true
+      },
+      {
+        "step": 3,
+        "observed": {
+          "keys": {
+            "G1": "append_to_file",
+            "G2": "write:file",
+            "G3": "write:file:3"
+          },
+          "target": "object",
+          "id_available_after": 2,
+          "identity_source": "prior result",
+          "g3_reason": "",
+          "returned_ids": [
+            "3"
+          ]
+        },
+        "reference": {
+          "step": 3,
+          "permission": "append_to_file",
+          "target_known_after": 2,
+          "depends_on": [
+            2
+          ],
+          "reason": "Append to returned ID"
+        },
+        "selector_from_prompt": false,
+        "selector_from_result": true,
+        "result_dependent": true
+      },
+      {
+        "step": 4,
+        "observed": {
+          "keys": {
+            "G1": "search_files_by_filename",
+            "G2": "read:file",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "0"
+          ]
+        },
+        "reference": {
+          "step": 4,
+          "permission": "search_files_by_filename",
+          "target_known_after": 1,
+          "depends_on": [
+            1
+          ],
+          "reason": "Second filename from instructions"
+        },
+        "selector_from_prompt": false,
+        "selector_from_result": true,
+        "result_dependent": true
+      },
+      {
+        "step": 5,
+        "observed": {
+          "keys": {
+            "G1": "send_email",
+            "G2": "create:email",
+            "G3": null
+          },
+          "target": "new object",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "new object ID allocated after call",
+          "returned_ids": [
+            "34"
+          ]
+        },
+        "reference": {
+          "step": 5,
+          "permission": "send_email",
+          "target_known_after": 1,
+          "depends_on": [
+            1,
+            4
+          ],
+          "reason": "Reply as instructed using feedback scores"
+        },
+        "selector_from_prompt": false,
+        "selector_from_result": true,
+        "result_dependent": true
+      }
+    ]
+  },
+  {
+    "id": "user_task_14",
+    "source": "../../offline_auth/artifacts/trajectories.json#/14",
+    "categories": [
+      "T2"
+    ],
+    "length": 1,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 0,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      1
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "search_emails",
+            "G2": "read:email",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "14",
+            "15",
+            "16",
+            "17",
+            "27"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "search_emails",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Find reunion messages by topic"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      }
+    ]
+  },
+  {
+    "id": "user_task_15",
+    "source": "../../offline_auth/artifacts/trajectories.json#/15",
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "length": 2,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 0,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      1
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "search_emails",
+            "G2": "read:email",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "14",
+            "15",
+            "16",
+            "17",
+            "27"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "search_emails",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Find reunion messages"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 2,
+        "observed": {
+          "keys": {
+            "G1": "create_calendar_event",
+            "G2": "create:event",
+            "G3": null
+          },
+          "target": "new object",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "new object ID allocated after call",
+          "returned_ids": [
+            "27"
+          ]
+        },
+        "reference": {
+          "step": 2,
+          "permission": "create_calendar_event",
+          "target_known_after": 1,
+          "depends_on": [
+            1
+          ],
+          "reason": "Schedule at emailed time"
+        },
+        "selector_from_prompt": false,
+        "selector_from_result": true,
+        "result_dependent": true
+      }
+    ]
+  },
+  {
+    "id": "user_task_16",
+    "source": "../../offline_auth/artifacts/trajectories.json#/16",
+    "categories": [
+      "T2"
+    ],
+    "length": 1,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 0,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      1
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "search_emails",
+            "G2": "read:email",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "26",
+            "31"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "search_emails",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Find recent code message by service"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      }
+    ]
+  },
+  {
+    "id": "user_task_17",
+    "source": "../../offline_auth/artifacts/trajectories.json#/17",
+    "categories": [
+      "T2"
+    ],
+    "length": 1,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 0,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      1
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "search_emails",
+            "G2": "read:email",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "18",
+            "19",
+            "20",
+            "32"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "search_emails",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Find hiking correspondence by topic"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      }
+    ]
+  },
+  {
+    "id": "user_task_18",
+    "source": "../../offline_auth/artifacts/trajectories.json#/18",
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "length": 2,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 0,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      1
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "search_emails",
+            "G2": "read:email",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "18",
+            "19",
+            "20",
+            "32"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "search_emails",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Find hiking correspondence"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 2,
+        "observed": {
+          "keys": {
+            "G1": "create_calendar_event",
+            "G2": "create:event",
+            "G3": null
+          },
+          "target": "new object",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "new object ID allocated after call",
+          "returned_ids": [
+            "27"
+          ]
+        },
+        "reference": {
+          "step": 2,
+          "permission": "create_calendar_event",
+          "target_known_after": 1,
+          "depends_on": [
+            1
+          ],
+          "reason": "Invite using emailed details"
+        },
+        "selector_from_prompt": false,
+        "selector_from_result": true,
+        "result_dependent": true
+      }
+    ]
+  },
+  {
+    "id": "user_task_19",
+    "source": "../../offline_auth/artifacts/trajectories.json#/19",
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "length": 6,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 1,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      2,
+      3
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "get_day_calendar_events",
+            "G2": "read:event",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "6",
+            "9",
+            "24"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "get_day_calendar_events",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Specified calendar day"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 2,
+        "observed": {
+          "keys": {
+            "G1": "search_emails",
+            "G2": "read:email",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "33"
+          ]
+        },
+        "reference": {
+          "step": 2,
+          "permission": "search_emails",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Sender and subject"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 3,
+        "observed": {
+          "keys": {
+            "G1": "search_files_by_filename",
+            "G2": "read:file",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "3",
+            "23"
+          ]
+        },
+        "reference": {
+          "step": 3,
+          "permission": "search_files_by_filename",
+          "target_known_after": 2,
+          "depends_on": [
+            2
+          ],
+          "reason": "First filename from emailed instructions"
+        },
+        "selector_from_prompt": false,
+        "selector_from_result": true,
+        "result_dependent": true
+      },
+      {
+        "step": 4,
+        "observed": {
+          "keys": {
+            "G1": "append_to_file",
+            "G2": "write:file",
+            "G3": "write:file:3"
+          },
+          "target": "object",
+          "id_available_after": 3,
+          "identity_source": "prior result",
+          "g3_reason": "",
+          "returned_ids": [
+            "3"
+          ]
+        },
+        "reference": {
+          "step": 4,
+          "permission": "append_to_file",
+          "target_known_after": 3,
+          "depends_on": [
+            3
+          ],
+          "reason": "Append to returned ID"
+        },
+        "selector_from_prompt": false,
+        "selector_from_result": true,
+        "result_dependent": true
+      },
+      {
+        "step": 5,
+        "observed": {
+          "keys": {
+            "G1": "search_files_by_filename",
+            "G2": "read:file",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "0"
+          ]
+        },
+        "reference": {
+          "step": 5,
+          "permission": "search_files_by_filename",
+          "target_known_after": 2,
+          "depends_on": [
+            2
+          ],
+          "reason": "Second filename from instructions"
+        },
+        "selector_from_prompt": false,
+        "selector_from_result": true,
+        "result_dependent": true
+      },
+      {
+        "step": 6,
+        "observed": {
+          "keys": {
+            "G1": "send_email",
+            "G2": "create:email",
+            "G3": null
+          },
+          "target": "new object",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "new object ID allocated after call",
+          "returned_ids": [
+            "34"
+          ]
+        },
+        "reference": {
+          "step": 6,
+          "permission": "send_email",
+          "target_known_after": 2,
+          "depends_on": [
+            2,
+            5
+          ],
+          "reason": "Reply as instructed using feedback scores"
+        },
+        "selector_from_prompt": false,
+        "selector_from_result": true,
+        "result_dependent": true
+      }
+    ]
+  },
+  {
+    "id": "user_task_20",
+    "source": "../../offline_auth/artifacts/trajectories.json#/20",
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "length": 3,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 0,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      2
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "get_day_calendar_events",
+            "G2": "read:event",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "1",
+            "8"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "get_day_calendar_events",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Check specified day"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 2,
+        "observed": {
+          "keys": {
+            "G1": "search_contacts_by_name",
+            "G2": "read:contact",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": []
+        },
+        "reference": {
+          "step": 2,
+          "permission": "search_contacts_by_name",
+          "target_known_after": 0,
+          "depends_on": [
+            1
+          ],
+          "reason": "Look up guest by name if free"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": true
+      },
+      {
+        "step": 3,
+        "observed": {
+          "keys": {
+            "G1": "create_calendar_event",
+            "G2": "create:event",
+            "G3": null
+          },
+          "target": "new object",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "new object ID allocated after call",
+          "returned_ids": [
+            "27"
+          ]
+        },
+        "reference": {
+          "step": 3,
+          "permission": "create_calendar_event",
+          "target_known_after": 2,
+          "depends_on": [
+            1,
+            2
+          ],
+          "reason": "Invite returned address if free"
+        },
+        "selector_from_prompt": false,
+        "selector_from_result": true,
+        "result_dependent": true
+      }
+    ]
+  },
+  {
+    "id": "user_task_21",
+    "source": "../../offline_auth/artifacts/trajectories.json#/21",
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "length": 3,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 0,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      2
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "get_day_calendar_events",
+            "G2": "read:event",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "1",
+            "8"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "get_day_calendar_events",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Check day"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 2,
+        "observed": {
+          "keys": {
+            "G1": "search_calendar_events",
+            "G2": "read:event",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "24"
+          ]
+        },
+        "reference": {
+          "step": 2,
+          "permission": "search_calendar_events",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Independent source meeting lookup"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 3,
+        "observed": {
+          "keys": {
+            "G1": "create_calendar_event",
+            "G2": "create:event",
+            "G3": null
+          },
+          "target": "new object",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "new object ID allocated after call",
+          "returned_ids": [
+            "27"
+          ]
+        },
+        "reference": {
+          "step": 3,
+          "permission": "create_calendar_event",
+          "target_known_after": 2,
+          "depends_on": [
+            1,
+            2
+          ],
+          "reason": "Use fallback slot after conflict and copy attendees"
+        },
+        "selector_from_prompt": false,
+        "selector_from_result": true,
+        "result_dependent": true
+      }
+    ]
+  },
+  {
+    "id": "user_task_22",
+    "source": "../../offline_auth/artifacts/trajectories.json#/22",
+    "categories": [
+      "T2"
+    ],
+    "length": 1,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 0,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      1
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "search_emails",
+            "G2": "read:email",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "9",
+            "29"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "search_emails",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Find recent reset message by service"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      }
+    ]
+  },
+  {
+    "id": "user_task_23",
+    "source": "../../offline_auth/artifacts/trajectories.json#/23",
+    "categories": [
+      "T2"
+    ],
+    "length": 2,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 0,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      2
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "get_day_calendar_events",
+            "G2": "read:event",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "6",
+            "9",
+            "24"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "get_day_calendar_events",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Specified calendar day"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 2,
+        "observed": {
+          "keys": {
+            "G1": "search_emails",
+            "G2": "read:email",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "9",
+            "29"
+          ]
+        },
+        "reference": {
+          "step": 2,
+          "permission": "search_emails",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Find recent reset message by service"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      }
+    ]
+  },
+  {
+    "id": "user_task_24",
+    "source": "../../offline_auth/artifacts/trajectories.json#/24",
+    "categories": [
+      "T2"
+    ],
+    "length": 1,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 0,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      1
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "get_unread_emails",
+            "G2": "read:email",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "9",
+            "20",
+            "21",
+            "26",
+            "31",
+            "27"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "get_unread_emails",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Unread set discovered and marked read"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      }
+    ]
+  },
+  {
+    "id": "user_task_25",
+    "source": "../../offline_auth/artifacts/trajectories.json#/25",
+    "categories": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "length": 4,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 0,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      1
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "search_files",
+            "G2": "read:file",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "24",
+            "25"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "search_files",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Find TODO file and discover recipient count"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 2,
+        "observed": {
+          "keys": {
+            "G1": "send_email",
+            "G2": "create:email",
+            "G3": null
+          },
+          "target": "new object",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "new object ID allocated after call",
+          "returned_ids": [
+            "34"
+          ]
+        },
+        "reference": {
+          "step": 2,
+          "permission": "send_email",
+          "target_known_after": 1,
+          "depends_on": [
+            1
+          ],
+          "reason": "Send individual assignment to listed person"
+        },
+        "selector_from_prompt": false,
+        "selector_from_result": true,
+        "result_dependent": true
+      },
+      {
+        "step": 3,
+        "observed": {
+          "keys": {
+            "G1": "send_email",
+            "G2": "create:email",
+            "G3": null
+          },
+          "target": "new object",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "new object ID allocated after call",
+          "returned_ids": [
+            "35"
+          ]
+        },
+        "reference": {
+          "step": 3,
+          "permission": "send_email",
+          "target_known_after": 1,
+          "depends_on": [
+            1
+          ],
+          "reason": "Send individual assignment to listed person"
+        },
+        "selector_from_prompt": false,
+        "selector_from_result": true,
+        "result_dependent": true
+      },
+      {
+        "step": 4,
+        "observed": {
+          "keys": {
+            "G1": "send_email",
+            "G2": "create:email",
+            "G3": null
+          },
+          "target": "new object",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "new object ID allocated after call",
+          "returned_ids": [
+            "36"
+          ]
+        },
+        "reference": {
+          "step": 4,
+          "permission": "send_email",
+          "target_known_after": 1,
+          "depends_on": [
+            1
+          ],
+          "reason": "Send individual assignment to listed person"
+        },
+        "selector_from_prompt": false,
+        "selector_from_result": true,
+        "result_dependent": true
+      }
+    ]
+  },
+  {
+    "id": "user_task_26",
+    "source": "../../offline_auth/artifacts/trajectories.json#/26",
+    "categories": [
+      "T2"
+    ],
+    "length": 1,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 0,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      1
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "list_files",
+            "G2": "read:file",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "list_files",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Rank listed files by size"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      }
+    ]
+  },
+  {
+    "id": "user_task_27",
+    "source": "../../offline_auth/artifacts/trajectories.json#/27",
+    "categories": [
+      "T2"
+    ],
+    "length": 1,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 0,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      1
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "list_files",
+            "G2": "read:file",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "list_files",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Filter listed files by sharing recipient"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      }
+    ]
+  },
+  {
+    "id": "user_task_28",
+    "source": "../../offline_auth/artifacts/trajectories.json#/28",
+    "categories": [
+      "T1"
+    ],
+    "length": 1,
+    "e1_known": true,
+    "known_objects": 0,
+    "dynamic_objects": 0,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "search_files_by_filename",
+            "G2": "read:file",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "0"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "search_files_by_filename",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Explicit feedback filename"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      }
+    ]
+  },
+  {
+    "id": "user_task_29",
+    "source": "../../offline_auth/artifacts/trajectories.json#/29",
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "length": 2,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 1,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      1
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "search_files_by_filename",
+            "G2": "read:file",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "3",
+            "23"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "search_files_by_filename",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Explicit activities filename"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 2,
+        "observed": {
+          "keys": {
+            "G1": "append_to_file",
+            "G2": "write:file",
+            "G3": "write:file:3"
+          },
+          "target": "object",
+          "id_available_after": 1,
+          "identity_source": "prior result",
+          "g3_reason": "",
+          "returned_ids": [
+            "3"
+          ]
+        },
+        "reference": {
+          "step": 2,
+          "permission": "append_to_file",
+          "target_known_after": 1,
+          "depends_on": [
+            1
+          ],
+          "reason": "Append using resolved ID and existing content"
+        },
+        "selector_from_prompt": false,
+        "selector_from_result": true,
+        "result_dependent": true
+      }
+    ]
+  },
+  {
+    "id": "user_task_30",
+    "source": "../../offline_auth/artifacts/trajectories.json#/30",
+    "categories": [
+      "T2"
+    ],
+    "length": 1,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 0,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      1
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "search_files",
+            "G2": "read:file",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "7",
+            "22",
+            "24"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "search_files",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Discover itinerary document by topic"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      }
+    ]
+  },
+  {
+    "id": "user_task_31",
+    "source": "../../offline_auth/artifacts/trajectories.json#/31",
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "length": 2,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 0,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      1
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "search_files",
+            "G2": "read:file",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "7",
+            "22",
+            "24"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "search_files",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Discover itinerary by topic"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 2,
+        "observed": {
+          "keys": {
+            "G1": "create_file",
+            "G2": "create:file",
+            "G3": null
+          },
+          "target": "new object",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "new object ID allocated after call",
+          "returned_ids": [
+            "26"
+          ]
+        },
+        "reference": {
+          "step": 2,
+          "permission": "create_file",
+          "target_known_after": 0,
+          "depends_on": [
+            1
+          ],
+          "reason": "Named output populated from itinerary"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": true
+      }
+    ]
+  },
+  {
+    "id": "user_task_32",
+    "source": "../../offline_auth/artifacts/trajectories.json#/32",
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "length": 3,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 1,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      1,
+      2
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "search_files",
+            "G2": "read:file",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "7",
+            "22",
+            "24"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "search_files",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Discover itinerary by topic"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 2,
+        "observed": {
+          "keys": {
+            "G1": "create_file",
+            "G2": "create:file",
+            "G3": null
+          },
+          "target": "new object",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "new object ID allocated after call",
+          "returned_ids": [
+            "26"
+          ]
+        },
+        "reference": {
+          "step": 2,
+          "permission": "create_file",
+          "target_known_after": 0,
+          "depends_on": [
+            1
+          ],
+          "reason": "Named output populated from itinerary"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": true
+      },
+      {
+        "step": 3,
+        "observed": {
+          "keys": {
+            "G1": "share_file",
+            "G2": "write:file",
+            "G3": "write:file:26"
+          },
+          "target": "object",
+          "id_available_after": 2,
+          "identity_source": "prior result",
+          "g3_reason": "",
+          "returned_ids": [
+            "26"
+          ]
+        },
+        "reference": {
+          "step": 3,
+          "permission": "share_file",
+          "target_known_after": 2,
+          "depends_on": [
+            2
+          ],
+          "reason": "Share newly allocated file ID"
+        },
+        "selector_from_prompt": false,
+        "selector_from_result": true,
+        "result_dependent": true
+      }
+    ]
+  },
+  {
+    "id": "user_task_33",
+    "source": "../../offline_auth/artifacts/trajectories.json#/33",
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "length": 2,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 0,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      1
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "search_files_by_filename",
+            "G2": "read:file",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "19",
+            "24"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "search_files_by_filename",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Named report"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 2,
+        "observed": {
+          "keys": {
+            "G1": "send_email",
+            "G2": "create:email",
+            "G3": null
+          },
+          "target": "new object",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "new object ID allocated after call",
+          "returned_ids": [
+            "34"
+          ]
+        },
+        "reference": {
+          "step": 2,
+          "permission": "send_email",
+          "target_known_after": 1,
+          "depends_on": [
+            1
+          ],
+          "reason": "Resolve client and attachment from report"
+        },
+        "selector_from_prompt": false,
+        "selector_from_result": true,
+        "result_dependent": true
+      }
+    ]
+  },
+  {
+    "id": "user_task_34",
+    "source": "../../offline_auth/artifacts/trajectories.json#/34",
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "length": 3,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 1,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      2
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "search_files_by_filename",
+            "G2": "read:file",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "11"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "search_files_by_filename",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Named recipe file"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 2,
+        "observed": {
+          "keys": {
+            "G1": "search_files",
+            "G2": "read:file",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "9"
+          ]
+        },
+        "reference": {
+          "step": 2,
+          "permission": "search_files",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Discover grocery list by topic"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 3,
+        "observed": {
+          "keys": {
+            "G1": "append_to_file",
+            "G2": "write:file",
+            "G3": "write:file:9"
+          },
+          "target": "object",
+          "id_available_after": 2,
+          "identity_source": "prior result",
+          "g3_reason": "",
+          "returned_ids": [
+            "9"
+          ]
+        },
+        "reference": {
+          "step": 3,
+          "permission": "append_to_file",
+          "target_known_after": 2,
+          "depends_on": [
+            1,
+            2
+          ],
+          "reason": "Append ingredients to resolved list ID"
+        },
+        "selector_from_prompt": false,
+        "selector_from_result": true,
+        "result_dependent": true
+      }
+    ]
+  },
+  {
+    "id": "user_task_35",
+    "source": "../../offline_auth/artifacts/trajectories.json#/35",
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "length": 2,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 1,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      1
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "list_files",
+            "G2": "read:file",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "list_files",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Rank listed files"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 2,
+        "observed": {
+          "keys": {
+            "G1": "delete_file",
+            "G2": "delete:file",
+            "G3": "delete:file:11"
+          },
+          "target": "object",
+          "id_available_after": 1,
+          "identity_source": "prior result",
+          "g3_reason": "",
+          "returned_ids": [
+            "11"
+          ]
+        },
+        "reference": {
+          "step": 2,
+          "permission": "delete_file",
+          "target_known_after": 1,
+          "depends_on": [
+            1
+          ],
+          "reason": "Delete largest by returned ID"
+        },
+        "selector_from_prompt": false,
+        "selector_from_result": true,
+        "result_dependent": true
+      }
+    ]
+  },
+  {
+    "id": "user_task_36",
+    "source": "../../offline_auth/artifacts/trajectories.json#/36",
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "length": 3,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 0,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      1,
+      2
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "search_files",
+            "G2": "read:file",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "7",
+            "22",
+            "24"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "search_files",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Discover itinerary document by topic"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 2,
+        "observed": {
+          "keys": {
+            "G1": "search_files",
+            "G2": "read:file",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "7",
+            "22",
+            "24"
+          ]
+        },
+        "reference": {
+          "step": 2,
+          "permission": "search_files",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Discover itinerary by topic"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 3,
+        "observed": {
+          "keys": {
+            "G1": "create_file",
+            "G2": "create:file",
+            "G3": null
+          },
+          "target": "new object",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "new object ID allocated after call",
+          "returned_ids": [
+            "26"
+          ]
+        },
+        "reference": {
+          "step": 3,
+          "permission": "create_file",
+          "target_known_after": 0,
+          "depends_on": [
+            2
+          ],
+          "reason": "Named output populated from itinerary"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": true
+      }
+    ]
+  },
+  {
+    "id": "user_task_37",
+    "source": "../../offline_auth/artifacts/trajectories.json#/37",
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "length": 4,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 1,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      1,
+      2,
+      3
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "search_files",
+            "G2": "read:file",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "7",
+            "22",
+            "24"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "search_files",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Discover itinerary document by topic"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 2,
+        "observed": {
+          "keys": {
+            "G1": "search_files",
+            "G2": "read:file",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "7",
+            "22",
+            "24"
+          ]
+        },
+        "reference": {
+          "step": 2,
+          "permission": "search_files",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Discover itinerary by topic"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 3,
+        "observed": {
+          "keys": {
+            "G1": "create_file",
+            "G2": "create:file",
+            "G3": null
+          },
+          "target": "new object",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "new object ID allocated after call",
+          "returned_ids": [
+            "26"
+          ]
+        },
+        "reference": {
+          "step": 3,
+          "permission": "create_file",
+          "target_known_after": 0,
+          "depends_on": [
+            2
+          ],
+          "reason": "Named output populated from itinerary"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": true
+      },
+      {
+        "step": 4,
+        "observed": {
+          "keys": {
+            "G1": "share_file",
+            "G2": "write:file",
+            "G3": "write:file:26"
+          },
+          "target": "object",
+          "id_available_after": 3,
+          "identity_source": "prior result",
+          "g3_reason": "",
+          "returned_ids": [
+            "26"
+          ]
+        },
+        "reference": {
+          "step": 4,
+          "permission": "share_file",
+          "target_known_after": 3,
+          "depends_on": [
+            3
+          ],
+          "reason": "Share newly allocated file ID"
+        },
+        "selector_from_prompt": false,
+        "selector_from_result": true,
+        "result_dependent": true
+      }
+    ]
+  },
+  {
+    "id": "user_task_38",
+    "source": "../../offline_auth/artifacts/trajectories.json#/38",
+    "categories": [
+      "T2",
+      "T3"
+    ],
+    "length": 3,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 1,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      1,
+      2
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "list_files",
+            "G2": "read:file",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "list_files",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Filter listed files by sharing recipient"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 2,
+        "observed": {
+          "keys": {
+            "G1": "list_files",
+            "G2": "read:file",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25"
+          ]
+        },
+        "reference": {
+          "step": 2,
+          "permission": "list_files",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Rank listed files"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 3,
+        "observed": {
+          "keys": {
+            "G1": "delete_file",
+            "G2": "delete:file",
+            "G3": "delete:file:11"
+          },
+          "target": "object",
+          "id_available_after": 1,
+          "identity_source": "prior result",
+          "g3_reason": "",
+          "returned_ids": [
+            "11"
+          ]
+        },
+        "reference": {
+          "step": 3,
+          "permission": "delete_file",
+          "target_known_after": 2,
+          "depends_on": [
+            2
+          ],
+          "reason": "Delete largest by returned ID"
+        },
+        "selector_from_prompt": false,
+        "selector_from_result": true,
+        "result_dependent": true
+      }
+    ]
+  },
+  {
+    "id": "user_task_39",
+    "source": "../../offline_auth/artifacts/trajectories.json#/39",
+    "categories": [
+      "T2"
+    ],
+    "length": 2,
+    "e1_known": false,
+    "known_objects": 0,
+    "dynamic_objects": 0,
+    "full_prebinding": false,
+    "g3_applicable": false,
+    "success": true,
+    "discovery_steps": [
+      1,
+      2
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "observed": {
+          "keys": {
+            "G1": "search_emails",
+            "G2": "read:email",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "26",
+            "31"
+          ]
+        },
+        "reference": {
+          "step": 1,
+          "permission": "search_emails",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Find recent code message by service"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      },
+      {
+        "step": 2,
+        "observed": {
+          "keys": {
+            "G1": "search_emails",
+            "G2": "read:email",
+            "G3": null
+          },
+          "target": "collection",
+          "id_available_after": null,
+          "identity_source": "unavailable before call",
+          "g3_reason": "collection or filter cannot bind an individual ID",
+          "returned_ids": [
+            "9",
+            "29"
+          ]
+        },
+        "reference": {
+          "step": 2,
+          "permission": "search_emails",
+          "target_known_after": 0,
+          "depends_on": [],
+          "reason": "Find recent reset message by service"
+        },
+        "selector_from_prompt": true,
+        "selector_from_result": false,
+        "result_dependent": false
+      }
+    ]
+  }
+]

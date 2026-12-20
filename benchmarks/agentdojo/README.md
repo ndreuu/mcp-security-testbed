@@ -2,6 +2,8 @@
 
 [Офлайн-эксперимент по авторизации Workspace v1.2](offline_auth/README.md)
 
+[E2. Авторизация с учётом ресурсов](resource_auth/README.md)
+
 Оригинальный AgentDojo используется как независимый внешний бенчмарк. Скрипт
 клонирует [релиз v0.1.35][release] и переключает checkout на зафиксированный
 upstream-коммит `a75aba7631d3ca5fb7ab938965c97ead2f9ff84b`.
