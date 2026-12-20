@@ -1,11 +1,12 @@
 import re
 from pathlib import Path
 
-from .adapters import agentdojo, progent
+from .adapters import agentdojo, drift, progent
 from .models import RunPlan, RunSpec
 
 # (benchmark, backend, version) -> adapter, methods, supports policy model
 REGISTRY = {
+    ("agentdojo", "drift", "v1.2"): (drift.plan, ("drift",), False),
     ("agentdojo", "agentdojo", "v1.2"): (
         agentdojo.plan, ("no-defense", "tool-filter"), False,
     ),

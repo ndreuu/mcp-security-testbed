@@ -1,6 +1,7 @@
 import io
 import json
 import os
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -42,6 +43,7 @@ class ExternalBenchmarks(unittest.TestCase):
                 spec = replace(SPEC, backend=backend, method=method, policy_model="policy" if fork else None)
                 plan = build_plan(spec, self.root, "test")
                 cwd = self.root / "benchmarks" / backend
+                self.assertIsNone(plan.execution_cwd)
                 self.assertEqual(plan.cwd, cwd)
                 self.assertEqual(plan.python, cwd / ".venv/bin/python")
                 self.assertEqual(plan.expected_version, "0.1.29" if fork else "0.1.35")
@@ -105,11 +107,84 @@ class ExternalBenchmarks(unittest.TestCase):
         self.assertEqual(manifest["status"], "error")
         self.assertIsNone(manifest["exit_code"])
 
-    def install_fixture(self):
-        python = self.plan.python
+    def test_drift_command_and_preview(self):
+        spec = replace(SPEC, backend="drift", method="drift")
+        plan = build_plan(spec, self.root, "preview")
+        cwd = self.root / "benchmarks/drift"
+        self.assertEqual(plan.cwd, cwd)
+        self.assertEqual(plan.python, cwd / ".venv/bin/python")
+        self.assertEqual(plan.execution_cwd, self.root / "results/external/preview/native")
+        self.assertEqual(plan.expected_version, "0.1.35")
+        self.assertEqual(plan.expected_sha, "6fd3df4763fad77398c3c273c2a4fe14dd50f7ea")
+        self.assertEqual(plan.argv, [
+            str(plan.python), str(cwd / "upstream/pipeline_main.py"),
+            "--benchmark_version", "v1.2", "--suites", "workspace",
+            "--target_user_tasks", "0", "--model", "test-model",
+            "--build_constraints", "--injection_isolation", "--dynamic_validation",
+            "--seed", "98", "--force_rerun",
+        ])
+        for changes in ({"method": "no-defense"}, {"policy_model": "other"},
+                        {"model": "../escape"}, {"user_task": "user_task_0,user_task_1"}):
+            with self.assertRaises(ValueError):
+                build_plan(replace(spec, **changes), self.root, "invalid")
+        args = ARGS.copy()
+        args[4] = args[6] = "drift"
+        with (
+            patch.object(run, "ROOT", self.root),
+            patch.object(run, "uuid4") as uuid,
+            patch.dict(os.environ, {"OPENAI_API_KEY": "hidden-key"}),
+            patch("subprocess.Popen") as popen,
+            redirect_stdout(io.StringIO()) as output,
+        ):
+            uuid.return_value.hex = "preview"
+            self.assertEqual(run.main(["list"]), 0)
+            self.assertEqual(run.main(args + ["--dry-run"]), 0)
+            self.assertIn("agentdojo drift v1.2 drift workspace", output.getvalue())
+            self.assertIn(f"Working directory: {plan.native}\n", output.getvalue())
+            self.assertIn(shlex.join(plan.argv), output.getvalue())
+            self.assertNotIn("hidden-key", output.getvalue())
+            popen.assert_not_called()
+            self.assertFalse(any(self.root.iterdir()))
+
+    def test_drift_relative_runs(self):
+        spec = replace(SPEC, backend="drift", method="drift", user_task="user_task_12")
+        plan = build_plan(spec, self.root, "first")
+        git = self.install_fixture(plan)
+        sha = git("rev-parse", "HEAD")
+        for run_id in ("first", "second"):
+            plan = replace(build_plan(spec, self.root, run_id), expected_sha=sha)
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(execute(spec, plan), 0)
+            manifest = json.loads((plan.native.parent / "manifest.json").read_text())
+            self.assertEqual(manifest["actual"], {"version": "0.1.35", "sha": sha})
+            path = self.root / "results/external" / run_id / "native/runs/test-model/workspace"
+            self.assertEqual((path / "user_task_12/none/none.json").read_text(), '{"utility":true}')
+            self.assertEqual((path / "log.txt").read_text().strip(), str(plan.native))
+        self.assertFalse((plan.cwd / "runs").exists())
+        self.assertEqual(git("status", "--porcelain"), "")
+        self.assertEqual(git("rev-parse", "HEAD"), sha)
+
+    def install_fixture(self, plan=None):
+        plan = plan or self.plan
+        python = plan.python
         python.parent.mkdir(parents=True)
         python.write_text("""#!/bin/sh
-if [ "$2" = "-c" ]; then echo 0.1.35; exit 0; fi
+set -eu
+if [ "$2" = "-c" ]; then
+    test "$PWD/.venv/bin/python" = "$0"
+    echo 0.1.35
+    exit 0
+fi
+case "$1" in
+    */pipeline_main.py)
+        suite="runs/$9/$5"
+        target="$suite/user_task_$7/none"
+        mkdir runs
+        mkdir -p "$target"
+        pwd > "$suite/log.txt"
+        printf '{"utility":true}' > "$target/none.json"
+        exit 0 ;;
+esac
 echo stdout
 echo stderr >&2
 for arg do logdir="$arg"; done
@@ -117,7 +192,7 @@ printf '{"utility":false}' > "$logdir/native.json"
 exit "$FAKE_CODE"
 """)
         python.chmod(0o700)
-        upstream = self.plan.cwd / "upstream"
+        upstream = plan.cwd / "upstream"
         upstream.mkdir()
         def git(*args):
             return subprocess.check_output(["git", *args], cwd=upstream, text=True).strip()
