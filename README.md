@@ -52,6 +52,8 @@ uv run --locked --extra llm mcp-testbed report --input results/llm-benign
 
 ## Внешние бенчмарки
 
+[Единый CLI для запуска одной задачи AgentDojo или Progent](benchmarks/README.md).
+
 AgentDojo устанавливается отдельно от MCP Security Testbed. [Установка и проверка оригинального CLI](benchmarks/agentdojo/README.md).
 
 [Базовый замер безопасности и диагностика Tool Filter](benchmarks/agentdojo/SECURITY_BASELINE.md) · [Артефакты](benchmarks/agentdojo/artifacts/security-baseline).
