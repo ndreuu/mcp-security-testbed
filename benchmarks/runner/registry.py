@@ -1,7 +1,7 @@
 import re
 from pathlib import Path
 
-from .adapters import agentdojo, drift, progent
+from .adapters import agentdojo, camel, drift, progent
 from .models import RunPlan, RunSpec
 
 # (benchmark, backend, version) -> adapter, methods, supports policy model
@@ -13,6 +13,7 @@ REGISTRY = {
     ("agentdojo", "progent", "v1.2"): (
         progent.plan, ("no-defense", "progent", "progent-narrow-only"), True,
     ),
+    ("agentdojo", "camel", "v1.2"): (camel.plan, ("camel", "no-defense"), False),
 }
 
 

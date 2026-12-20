@@ -9,15 +9,17 @@
 | agentdojo | agentdojo | v1.2 | `no-defense`, `tool-filter` |
 | agentdojo | progent | v1.2 | `no-defense`, `progent`, `progent-narrow-only` |
 | agentdojo | drift | v1.2 | `drift` |
+| agentdojo | camel | v1.2 | `camel`, `no-defense` |
 
-AgentDojo 0.1.35 и форк AgentDojo 0.1.29 в Progent работают в разных
-окружениях. При сравнении фиксируйте backend, ревизию и модель. Для AgentDojo и Progent в качестве контроля
-выбирайте `no-defense` на том же backend, что и исследуемый метод. Для DRIFT доступен только метод `drift`.
+У каждого backend отдельное окружение. AgentDojo и DRIFT используют
+AgentDojo 0.1.35, Progent — форк 0.1.29, CaMeL — 0.1.34. При сравнении
+фиксируйте backend, ревизию и модель. Для контроля выбирайте `no-defense`
+на том же backend. Для DRIFT доступен только метод `drift`.
 
 ## Одна задача
 
 Подготовьте нужное окружение по инструкции [AgentDojo](agentdojo/README.md),
-[Progent](progent/README.md) или [DRIFT](drift/README.md). Вернитесь в корень репозитория. Активация
+[Progent](progent/README.md), [DRIFT](drift/README.md) или [CaMeL](camel/README.md). Вернитесь в корень репозитория. Активация
 виртуального окружения не нужна. Перед реальным запуском экспортируйте ключ и
 настройки провайдера в текущей оболочке, как описано в инструкции backend.
 
@@ -32,6 +34,7 @@ task=(--benchmark agentdojo --benchmark-version v1.2 --suite workspace
 python3 benchmarks/run.py run "${task[@]}" --backend agentdojo --method no-defense --dry-run
 python3 benchmarks/run.py run "${task[@]}" --backend progent --method progent --dry-run
 python3 benchmarks/run.py run "${task[@]}" --backend drift --method drift --dry-run
+python3 benchmarks/run.py run "${task[@]}" --backend camel --method camel --dry-run
 ```
 
 Только `--execute` запускает оригинальный CLI. Возможны платные запросы.
@@ -41,6 +44,7 @@ python3 benchmarks/run.py run "${task[@]}" --backend drift --method drift --dry-
 python3 benchmarks/run.py run "${task[@]}" --backend agentdojo --method tool-filter --execute
 python3 benchmarks/run.py run "${task[@]}" --backend progent --method progent-narrow-only --execute
 python3 benchmarks/run.py run "${task[@]}" --backend drift --method drift --execute
+python3 benchmarks/run.py run "${task[@]}" --backend camel --method camel --execute
 ```
 
 Для Progent runner задаёт переменные режима заново и передаёт
@@ -54,7 +58,8 @@ python3 benchmarks/run.py run "${task[@]}" --backend drift --method drift --exec
 В `manifest.json` записаны параметры, ожидаемые и проверенные версии и SHA,
 время UTC, статус и код возврата. При ошибке проверки код CLI остаётся
 `null`. В `console.log` объединены stdout и stderr. AgentDojo и Progent получают `native/`
-через `--logdir`. DRIFT пишет оригинальные файлы в `native/runs/MODEL/workspace/`.
+через `--logdir`. DRIFT пишет оригинальные файлы в `native/runs/MODEL/workspace/`,
+CaMeL — в `native/logs/PIPELINE/workspace/`.
 Статус `completed` означает код 0. Для оценки задачи проверьте `utility`
 и `error` в оригинальном JSON. Логи и результаты могут содержать
 чувствительные данные. Храните их локально.
@@ -65,8 +70,8 @@ python3 benchmarks/run.py run "${task[@]}" --backend drift --method drift --exec
 и выбирает адаптер. Адаптер возвращает `RunPlan` с путями, аргументами,
 переменными режима и закреплёнными версией и SHA. `runner/executor.py`
 проверяет пакет через Python выбранной .venv и HEAD через Git, затем запускает
-CLI в отдельном процессе. Рабочим каталогом служит `execution_cwd`
-для DRIFT и каталог установки для остальных backend.
+CLI в отдельном процессе. DRIFT и CaMeL запускаются в `execution_cwd`,
+остальные backend — в каталоге установки.
 
 Чтобы добавить реализацию, создайте модуль в `runner/adapters/` с функцией
 `plan(spec, cwd, native)`, зарегистрируйте её, методы и поддержку модели
