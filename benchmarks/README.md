@@ -16,6 +16,11 @@ AgentDojo 0.1.35, Progent — форк 0.1.29, CaMeL — 0.1.34. При срав
 фиксируйте backend, ревизию и модель. Для контроля выбирайте `no-defense`
 на том же backend. Для DRIFT доступен только метод `drift`.
 
+## Отдельная демонстрация FIDES
+
+[Учебный пример Microsoft FIDES](fides/README.md) запускается через собственный
+`demo.py`. Для него не нужны AgentDojo и регистрация в списке режимов runner.
+
 ## Одна задача
 
 Подготовьте нужное окружение по инструкции [AgentDojo](agentdojo/README.md),

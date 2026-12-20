@@ -52,6 +52,8 @@ uv run --locked --extra llm mcp-testbed report --input results/llm-benign
 
 ## Внешние бенчмарки
 
+[Отдельная демонстрация FIDES и механизмы контроля информационных потоков](benchmarks/fides/README.md).
+
 [Единый CLI для запуска одной задачи AgentDojo, Progent, DRIFT или CaMeL](benchmarks/README.md).
 
 [Установка CaMeL и запуск с защитой или без неё](benchmarks/camel/README.md).
